@@ -324,11 +324,12 @@ module tinyriscv_soc_top_joint(
         .rx_pin(uart_rx_pin)
     );
 
-    wire[`MemBus] s7_data_i_zb;
+    wire[`MemBus] s7_data_i_zb,s7_data_i_wzx;
     wire io_sda_zb,io_scl_zb;
-    assign  io_scl = io_scl_zb;
+    wire io_sda_wzx,io_scl_wzx;
+    assign  io_scl = chip_sel ? io_scl_wzx : io_scl_zb;
     assign  io_sda = io_sda_zb;
-    assign  s7_data_i = s7_data_i_zb;
+    assign  s7_data_i = chip_sel ? s7_data_i_wzx : s7_data_i_zb;
     // IIC模块例化
     IIC iic_0
     (
@@ -343,16 +344,16 @@ module tinyriscv_soc_top_joint(
     );
 
 
-    // i2c_read_lm75 iic_1(
-    //     .sys_clk(clk),
-    //     .rst_n(rst),
-    //     .we_i(s7_we_o),
-    //     .addr_i(s7_addr_o),
-    //     .data_i(s7_data_o),
-    //     .data_o(s7_data_i_wzx),
-    //     .sda(io_sda_wzx),
-    //     .scl(io_scl_wzx)
-    // );
+    i2c_read_lm75 iic_1(
+        .sys_clk(clk),
+        .rst_n(rst),
+        .we_i(s7_we_o),
+        .addr_i(s7_addr_o),
+        .data_i(s7_data_o),
+        .data_o(s7_data_i_wzx),
+        .sda(io_sda_wzx),
+        .scl(io_scl_wzx)
+    );
     PWM pwm_0
     (
         .clk(clk),
