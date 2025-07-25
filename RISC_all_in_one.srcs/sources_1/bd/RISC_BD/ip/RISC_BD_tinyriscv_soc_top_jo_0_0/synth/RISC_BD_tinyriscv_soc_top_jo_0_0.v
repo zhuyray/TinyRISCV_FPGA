@@ -47,15 +47,15 @@
 // DO NOT MODIFY THIS FILE.
 
 
-// IP VLNV: xilinx.com:module_ref:tinyriscv_top_IO:1.0
+// IP VLNV: xilinx.com:module_ref:tinyriscv_soc_top_joint:1.0
 // IP Revision: 1
 
-(* X_CORE_INFO = "tinyriscv_top_IO,Vivado 2018.3" *)
-(* CHECK_LICENSE_TYPE = "design_1_tinyriscv_top_IO_0_0,tinyriscv_top_IO,{}" *)
-(* CORE_GENERATION_INFO = "design_1_tinyriscv_top_IO_0_0,tinyriscv_top_IO,{x_ipProduct=Vivado 2018.3,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=tinyriscv_top_IO,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED}" *)
+(* X_CORE_INFO = "tinyriscv_soc_top_joint,Vivado 2018.3" *)
+(* CHECK_LICENSE_TYPE = "RISC_BD_tinyriscv_soc_top_jo_0_0,tinyriscv_soc_top_joint,{}" *)
+(* CORE_GENERATION_INFO = "RISC_BD_tinyriscv_soc_top_jo_0_0,tinyriscv_soc_top_joint,{x_ipProduct=Vivado 2018.3,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=tinyriscv_soc_top_joint,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED}" *)
 (* IP_DEFINITION_SOURCE = "module_ref" *)
 (* DowngradeIPIdentifiedWarnings = "yes" *)
-module design_1_tinyriscv_top_IO_0_0 (
+module RISC_BD_tinyriscv_soc_top_jo_0_0 (
   clk,
   rst,
   over,
@@ -64,25 +64,17 @@ module design_1_tinyriscv_top_IO_0_0 (
   uart_debug_pin,
   uart_tx_pin,
   uart_rx_pin,
-  gpio,
-  io_sda,
-  io_scl,
+  gpio_core,
   pwm_out0,
   pwm_out1,
   pwm_out2,
   pwm_out3,
-  jtag_TCK,
-  jtag_TMS,
-  jtag_TDI,
-  jtag_TDO,
-  spi_miso,
-  spi_mosi,
-  spi_ss,
-  spi_clk,
+  io_scl,
+  io_sda,
   chip_sel
 );
 
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, FREQ_HZ 100000000, PHASE 0.000, CLK_DOMAIN design_1_clk, INSERT_VIP 0" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_RESET rst, FREQ_HZ 100000000, PHASE 0.000, CLK_DOMAIN RISC_BD_clk, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk CLK" *)
 input wire clk;
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
@@ -94,26 +86,16 @@ output wire halted_ind;
 input wire uart_debug_pin;
 output wire uart_tx_pin;
 input wire uart_rx_pin;
-inout wire [15 : 0] gpio;
-inout wire io_sda;
-output wire io_scl;
+inout wire [15 : 0] gpio_core;
 output wire pwm_out0;
 output wire pwm_out1;
 output wire pwm_out2;
 output wire pwm_out3;
-input wire jtag_TCK;
-input wire jtag_TMS;
-input wire jtag_TDI;
-output wire jtag_TDO;
-input wire spi_miso;
-output wire spi_mosi;
-output wire spi_ss;
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME spi_clk, FREQ_HZ 100000000, PHASE 0.000, CLK_DOMAIN design_1_tinyriscv_top_IO_0_0_spi_clk, INSERT_VIP 0" *)
-(* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 spi_clk CLK" *)
-output wire spi_clk;
+output wire io_scl;
+inout wire io_sda;
 input wire chip_sel;
 
-  tinyriscv_top_IO inst (
+  tinyriscv_soc_top_joint inst (
     .clk(clk),
     .rst(rst),
     .over(over),
@@ -122,21 +104,13 @@ input wire chip_sel;
     .uart_debug_pin(uart_debug_pin),
     .uart_tx_pin(uart_tx_pin),
     .uart_rx_pin(uart_rx_pin),
-    .gpio(gpio),
-    .io_sda(io_sda),
-    .io_scl(io_scl),
+    .gpio_core(gpio_core),
     .pwm_out0(pwm_out0),
     .pwm_out1(pwm_out1),
     .pwm_out2(pwm_out2),
     .pwm_out3(pwm_out3),
-    .jtag_TCK(jtag_TCK),
-    .jtag_TMS(jtag_TMS),
-    .jtag_TDI(jtag_TDI),
-    .jtag_TDO(jtag_TDO),
-    .spi_miso(spi_miso),
-    .spi_mosi(spi_mosi),
-    .spi_ss(spi_ss),
-    .spi_clk(spi_clk),
+    .io_scl(io_scl),
+    .io_sda(io_sda),
     .chip_sel(chip_sel)
   );
 endmodule

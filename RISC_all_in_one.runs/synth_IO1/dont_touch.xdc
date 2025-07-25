@@ -5,16 +5,13 @@
 
 # XDC: new/constIO.xdc
 
-# Block Designs: bd/design_1/design_1.bd
-set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==design_1 || ORIG_REF_NAME==design_1} -quiet] -quiet
+# Block Designs: bd/RISC_BD/RISC_BD.bd
+set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==RISC_BD || ORIG_REF_NAME==RISC_BD} -quiet] -quiet
 
-# IP: bd/design_1/ip/design_1_xlconstant_0_1/design_1_xlconstant_0_1.xci
-set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==design_1_xlconstant_0_1 || ORIG_REF_NAME==design_1_xlconstant_0_1} -quiet] -quiet
+# IP: bd/RISC_BD/ip/RISC_BD_tinyriscv_soc_top_jo_0_0/RISC_BD_tinyriscv_soc_top_jo_0_0.xci
+set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==RISC_BD_tinyriscv_soc_top_jo_0_0 || ORIG_REF_NAME==RISC_BD_tinyriscv_soc_top_jo_0_0} -quiet] -quiet
 
-# IP: bd/design_1/ip/design_1_xlconstant_1_1/design_1_xlconstant_1_1.xci
-set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==design_1_xlconstant_1_1 || ORIG_REF_NAME==design_1_xlconstant_1_1} -quiet] -quiet
+# IP: bd/RISC_BD/ip/RISC_BD_xlconstant_0_1/RISC_BD_xlconstant_0_1.xci
+set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==RISC_BD_xlconstant_0_1 || ORIG_REF_NAME==RISC_BD_xlconstant_0_1} -quiet] -quiet
 
-# IP: bd/design_1/ip/design_1_tinyriscv_top_IO_0_0/design_1_tinyriscv_top_IO_0_0.xci
-set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==design_1_tinyriscv_top_IO_0_0 || ORIG_REF_NAME==design_1_tinyriscv_top_IO_0_0} -quiet] -quiet
-
-# XDC: bd/design_1/design_1_ooc.xdc
+# XDC: bd/RISC_BD/RISC_BD_ooc.xdc

@@ -1,4 +1,4 @@
-// (c) Copyright 1995-2024 Xilinx, Inc. All rights reserved.
+// (c) Copyright 1995-2025 Xilinx, Inc. All rights reserved.
 // 
 // This file contains confidential and proprietary information
 // of Xilinx, Inc. and is protected under U.S. and
@@ -47,23 +47,69 @@
 // DO NOT MODIFY THIS FILE.
 
 
-// IP VLNV: xilinx.com:ip:xlconstant:1.1
-// IP Revision: 5
+// IP VLNV: xilinx.com:module_ref:tinyriscv_soc_top_joint:1.0
+// IP Revision: 1
 
-(* X_CORE_INFO = "xlconstant_v1_1_5_xlconstant,Vivado 2018.3" *)
-(* CHECK_LICENSE_TYPE = "RISC_BD_xlconstant_0_0,xlconstant_v1_1_5_xlconstant,{}" *)
-(* CORE_GENERATION_INFO = "RISC_BD_xlconstant_0_0,xlconstant_v1_1_5_xlconstant,{x_ipProduct=Vivado 2018.3,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=xlconstant,x_ipVersion=1.1,x_ipCoreRevision=5,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,CONST_WIDTH=1,CONST_VAL=0x0}" *)
+`timescale 1ns/1ps
+
+(* IP_DEFINITION_SOURCE = "module_ref" *)
 (* DowngradeIPIdentifiedWarnings = "yes" *)
-module RISC_BD_xlconstant_0_0 (
-  dout
+module RISC_BD_tinyriscv_soc_top_jo_0_0 (
+  clk,
+  rst,
+  over,
+  succ,
+  halted_ind,
+  uart_debug_pin,
+  uart_tx_pin,
+  uart_rx_pin,
+  gpio_core,
+  pwm_out0,
+  pwm_out1,
+  pwm_out2,
+  pwm_out3,
+  io_scl,
+  io_sda,
+  chip_sel
 );
 
-output wire [0 : 0] dout;
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_RESET rst, FREQ_HZ 100000000, PHASE 0.000, CLK_DOMAIN RISC_BD_clk, INSERT_VIP 0" *)
+(* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk CLK" *)
+input wire clk;
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
+(* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 rst RST" *)
+input wire rst;
+output wire over;
+output wire succ;
+output wire halted_ind;
+input wire uart_debug_pin;
+output wire uart_tx_pin;
+input wire uart_rx_pin;
+inout wire [15 : 0] gpio_core;
+output wire pwm_out0;
+output wire pwm_out1;
+output wire pwm_out2;
+output wire pwm_out3;
+output wire io_scl;
+inout wire io_sda;
+input wire chip_sel;
 
-  xlconstant_v1_1_5_xlconstant #(
-    .CONST_WIDTH(1),
-    .CONST_VAL('H0)
-  ) inst (
-    .dout(dout)
+  tinyriscv_soc_top_joint inst (
+    .clk(clk),
+    .rst(rst),
+    .over(over),
+    .succ(succ),
+    .halted_ind(halted_ind),
+    .uart_debug_pin(uart_debug_pin),
+    .uart_tx_pin(uart_tx_pin),
+    .uart_rx_pin(uart_rx_pin),
+    .gpio_core(gpio_core),
+    .pwm_out0(pwm_out0),
+    .pwm_out1(pwm_out1),
+    .pwm_out2(pwm_out2),
+    .pwm_out3(pwm_out3),
+    .io_scl(io_scl),
+    .io_sda(io_sda),
+    .chip_sel(chip_sel)
   );
 endmodule

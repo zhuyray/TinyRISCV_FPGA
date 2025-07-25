@@ -22,8 +22,8 @@ module tinyriscv_soc_top_joint(
     input wire clk,
     input wire rst,
 
-    output reg over,         // 测试是否完成信号
-    output reg succ,         // 测试是否成功信号
+    output wire over,         // 测试是否完成信号
+    output wire succ,         // 测试是否成功信号
 
     output wire halted_ind,  // jtag是否已经halt住CPU信号
 
@@ -31,17 +31,7 @@ module tinyriscv_soc_top_joint(
 
     output wire uart_tx_pin, // UART发�?�引�?
     input wire uart_rx_pin,  // UART接收引脚
-    inout wire[15:0] gpio_out,    // GPIO引脚
-
-    input wire jtag_TCK,     // JTAG TCK引脚
-    input wire jtag_TMS,     // JTAG TMS引脚
-    input wire jtag_TDI,     // JTAG TDI引脚
-    output wire jtag_TDO,    // JTAG TDO引脚
-
-    input wire spi_miso,     // SPI MISO引脚
-    output wire spi_mosi,    // SPI MOSI引脚
-    output wire spi_ss,      // SPI SS引脚
-    output wire spi_clk,     // SPI CLK引脚
+    inout wire[15:0] gpio_core,    // GPIO引脚
 
     output wire pwm_out0,  // PWM 引脚
     output wire pwm_out1,  // PWM 引脚
@@ -49,17 +39,55 @@ module tinyriscv_soc_top_joint(
     output wire pwm_out3,  // PWM 引脚
 
 	output wire io_scl,      // IIC SCL引脚
-    //inout io_sda,         // IIC SDA引脚
+    inout wire io_sda,         // IIC SDA引脚
     // inout io_sda_wzx, 
-    input wire iic_sda_in,
-    output wire iic_sda_ctrl_wzx,
-    output wire iic_sda_out_wzx,
-    output wire iic_sda_ctrl_zb,
-    output wire iic_sda_out_zb,
 
     input wire	chip_sel    //core select signal
     );
 
+    wire	clk_core, rst_core, halted_ind_core, uart_debug_pin_core;
+	wire	uart_rx_pin_core, uart_tx_pin_core;
+	// wire	jtag_TCK_core, jtag_TMS_core, jtag_TDI_core, jtag_TDO_core;
+	// wire	spi_miso_core, spi_mosi_core, spi_ss_core, spi_clk_core;
+	// wire	[15:0]	gpio_out_core, gpio_in_core;
+	// wire	[31:0]	gpio_io_ctrl;
+	// reg		OEN_inout, IE_inout, DS_inout;
+    //core signal
+    reg     succ_core,over_core;
+
+    //PWM output
+	wire pwm_out0_core,pwm_out1_core,pwm_out2_core,pwm_out3_core;
+    wire chip_sel_core;
+
+    // // Input Ports	
+PDDW0204CDG 	mclk		(.OEN(1'b1),.I(1'b0),.PAD(clk),				.C(clk_core),				.DS(1'b0),.PE(1'b0),.IE(1'b1));
+PDDW0204CDG 	mrst		(.OEN(1'b1),.I(1'b0),.PAD(rst),				.C(rst_core),				.DS(1'b0),.PE(1'b0),.IE(1'b1));
+PDDW0204CDG 	muart_d		(.OEN(1'b1),.I(1'b0),.PAD(uart_debug_pin),	.C(uart_debug_pin_core),	.DS(1'b0),.PE(1'b0),.IE(1'b1));
+PDDW0204CDG 	muart_rx	(.OEN(1'b1),.I(1'b0),.PAD(uart_rx_pin),		.C(uart_rx_pin_core),		.DS(1'b0),.PE(1'b0),.IE(1'b1));
+// PDDW0204CDG 	mjtag_TCK	(.OEN(1'b1),.I(1'b0),.PAD(jtag_TCK),		.C(jtag_TCK_core),			.DS(1'b0),.PE(1'b0),.IE(1'b1));
+// PDDW0204CDG 	mjtag_TMS	(.OEN(1'b1),.I(1'b0),.PAD(jtag_TMS),		.C(jtag_TMS_core),			.DS(1'b0),.PE(1'b0),.IE(1'b1));
+// PDDW0204CDG 	mjtag_TDI	(.OEN(1'b1),.I(1'b0),.PAD(jtag_TDI),		.C(jtag_TDI_core),			.DS(1'b0),.PE(1'b0),.IE(1'b1));
+// PDDW0204CDG 	mspi_miso	(.OEN(1'b1),.I(1'b0),.PAD(spi_miso),		.C(spi_miso_core),			.DS(1'b0),.PE(1'b0),.IE(1'b1));
+// PDDW0204CDG 	mchip_sel	(.OEN(1'b1),.I(1'b0),.PAD(chip_sel),		.C(chip_sel_core),			.DS(1'b0),.PE(1'b0),.IE(1'b1));
+
+// Output Ports	
+PDDW0204CDG 	mover		(.OEN(1'b0),.I(over_core),			.PAD(over),			.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
+PDDW0204CDG 	msucc		(.OEN(1'b0),.I(succ_core),			.PAD(succ),			.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
+PDDW0204CDG 	mhalt		(.OEN(1'b0),.I(halted_ind_core),	.PAD(halted_ind),	.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
+PDDW0204CDG 	muart_tx	(.OEN(1'b0),.I(uart_tx_pin_core),	.PAD(uart_tx_pin),	.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
+// PDDW0204CDG 	mjtag_TDO	(.OEN(1'b0),.I(jtag_TDO_core),		.PAD(jtag_TDO),		.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
+// PDDW0204CDG 	mspi_mosi	(.OEN(1'b0),.I(spi_mosi_core),		.PAD(spi_mosi),		.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
+// PDDW0204CDG 	mspi_ss		(.OEN(1'b0),.I(spi_ss_core),		.PAD(spi_ss),		.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
+// PDDW0204CDG 	mspi_clk	(.OEN(1'b0),.I(spi_clk_core),		.PAD(spi_clk),		.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
+    
+    //iic_scl output
+PDDW0204CDG 	miic_clk	(.OEN(1'b0),.I(io_scl_core),		.PAD(io_scl),		.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
+
+// PWM����˿�
+PDDW0204CDG 	mpwm_out0	(.OEN(1'b0),.I(pwm_out0_core), .PAD(pwm_out0), .C(), .DS(1'b1), .PE(1'b0), .IE(1'b0));
+PDDW0204CDG 	mpwm_out1	(.OEN(1'b0),.I(pwm_out1_core), .PAD(pwm_out1), .C(), .DS(1'b1), .PE(1'b0), .IE(1'b0));
+PDDW0204CDG 	mpwm_out2	(.OEN(1'b0),.I(pwm_out2_core), .PAD(pwm_out2), .C(), .DS(1'b1), .PE(1'b0), .IE(1'b0));
+PDDW0204CDG 	mpwm_out3	(.OEN(1'b0),.I(pwm_out3_core), .PAD(pwm_out3), .C(), .DS(1'b1), .PE(1'b0), .IE(1'b0));
     // core 1 interface
     wire[`MemAddrBus] m0_addr_i_wzx;
     wire[`MemBus] m0_data_i_wzx;
@@ -181,19 +209,19 @@ module tinyriscv_soc_top_joint(
 
     // i2c
     wire iic_sda_in_zb;
-    // wire iic_sda_ctrl_zb;
-    // wire iic_sda_out_zb;
+    wire iic_sda_ctrl_zb;
+    wire iic_sda_out_zb;
 
     // i2c wzx
     wire iic_sda_in_wzx;
-    // wire iic_sda_ctrl_wzx;
-    // wire iic_sda_out_wzx;
+    wire iic_sda_ctrl_wzx;
+    wire iic_sda_out_wzx;
 
     assign int_flag = {7'h0, timer0_int};
 
     // 低电平点亮LED
     // 低电平表示已经halt住CPU
-    assign halted_ind = ~jtag_halt_req_o;
+    assign halted_ind_core = ~jtag_halt_req_o;
 
 
     wire[`RegBus] reg26_zb,reg27_zb;
@@ -201,27 +229,27 @@ module tinyriscv_soc_top_joint(
 
     always @ (posedge clk) begin
         if (rst == `RstEnable) begin
-            over <= 1'b1;
-            succ <= 1'b1;
+            over_core <= 1'b1;
+            succ_core <= 1'b1;
         end else begin
-            if(chip_sel==1'b0) begin
-                over <= ~reg26_zb;  // when = 1, run over
-                succ <= ~reg27_zb;  // when = 1, run succ, otherwise fail
+            if(chip_sel_core==1'b0) begin
+                over_core <= ~reg26_zb;  // when = 1, run over_core
+                succ_core <= ~reg27_zb;  // when = 1, run succ_core, otherwise fail
             end
             else begin
-            over <= ~reg26_wzx;  // when = 1, run over
-            succ <= ~reg27_wzx;  // when = 1, run succ, otherwise fail
+            over_core <= ~reg26_wzx;  // when = 1, run over_core
+            succ_core <= ~reg27_wzx;  // when = 1, run succ_core, otherwise fail
             end
         end
     end
 
     // s7 selected wire
-    assign m0_addr_i=(chip_sel)?(m0_addr_i_wzx):(m0_addr_i_zb);
-    assign m0_data_i=(chip_sel)?(m0_data_i_wzx):(m0_data_i_zb);
-    assign m0_req_i=(chip_sel)?(m0_req_i_wzx):(m0_req_i_zb);
-    assign m0_we_i=(chip_sel)?(m0_we_i_wzx):(m0_we_i_zb);
-    assign m1_addr_i=(chip_sel)?(m1_addr_i_wzx):(m1_addr_i_zb);
-    assign jtag_reg_data_i=(chip_sel)?(jtag_reg_data_i_wzx):(jtag_reg_data_i_zb);
+    assign m0_addr_i=(chip_sel_core)?(m0_addr_i_wzx):(m0_addr_i_zb);
+    assign m0_data_i=(chip_sel_core)?(m0_data_i_wzx):(m0_data_i_zb);
+    assign m0_req_i=(chip_sel_core)?(m0_req_i_wzx):(m0_req_i_zb);
+    assign m0_we_i=(chip_sel_core)?(m0_we_i_wzx):(m0_we_i_zb);
+    assign m1_addr_i=(chip_sel_core)?(m1_addr_i_wzx):(m1_addr_i_zb);
+    assign jtag_reg_data_i=(chip_sel_core)?(jtag_reg_data_i_wzx):(jtag_reg_data_i_zb);
     assign m0_data_o_wzx=m0_data_o;
     assign m0_data_o_zb=m0_data_o;
     assign m1_data_o_wzx=m1_data_o;
@@ -315,9 +343,12 @@ module tinyriscv_soc_top_joint(
 
     wire[`MemBus] s3_data_i_wzx,s3_data_i_zb;
     wire uart_tx_pin_wzx , uart_tx_pin_zb;
-    
-    assign  s3_data_i = chip_sel ? s3_data_i_wzx : s3_data_i_zb;
-    assign  uart_tx_pin = chip_sel ? uart_tx_pin_wzx : uart_tx_pin_zb;
+    wire uart_rx_pin_core_wzx , uart_rx_pin_core_zb;
+    assign  uart_rx_pin_core_wzx = uart_rx_pin_core ;
+    assign  uart_rx_pin_core_zb = uart_rx_pin_core ;
+
+    assign  s3_data_i = chip_sel_core ? s3_data_i_wzx : s3_data_i_zb;
+    assign  uart_tx_pin_core = chip_sel_core ? uart_tx_pin_wzx : uart_tx_pin_zb;
 
     // uart模块例化
     uart_zb uart_0(
@@ -328,7 +359,7 @@ module tinyriscv_soc_top_joint(
         .data_i(s3_data_o),
         .data_o(s3_data_i_zb),
         .tx_pin(uart_tx_pin_zb),
-        .rx_pin(uart_rx_pin)
+        .rx_pin(uart_rx_pin_core_zb)
     );
 
 
@@ -340,21 +371,21 @@ module tinyriscv_soc_top_joint(
         .data_i(s3_data_o),
         .data_o(s3_data_i_wzx),
         .tx_pin(uart_tx_pin_wzx),
-        .rx_pin(uart_rx_pin)
+        .rx_pin(uart_rx_pin_core_wzx)
     );
 
     wire[`MemBus] s7_data_i_zb,s7_data_i_wzx;
     wire io_scl_zb;
     wire io_scl_wzx;
-    assign  io_scl = chip_sel ? io_scl_wzx : io_scl_zb;
+    assign  io_scl_core = chip_sel_core ? io_scl_wzx : io_scl_zb;
     // assign  io_sda = io_sda_zb;
-    assign  s7_data_i = chip_sel ? s7_data_i_wzx : s7_data_i_zb;
+    assign  s7_data_i = chip_sel_core ? s7_data_i_wzx : s7_data_i_zb;
 
-    //assign io_sda  = (chip_sel)? ((iic_sda_ctrl_wzx)? iic_sda_out_wzx: 1'bz):((iic_sda_ctrl_zb)? iic_sda_out_zb: 1'bz);
-    //assign io_sda  = ((chip_sel && iic_sda_ctrl_wzx)||(!chip_sel && iic_sda_ctrl_zb))? ((chip_sel)?iic_sda_out_wzx:iic_sda_out_zb):1'bz;
-    assign iic_sda_in_zb = iic_sda_in;
+    //assign io_sda  = (chip_sel_core)? ((iic_sda_ctrl_wzx)? iic_sda_out_wzx: 1'bz):((iic_sda_ctrl_zb)? iic_sda_out_zb: 1'bz);
+    assign io_sda  = ((chip_sel_core && iic_sda_ctrl_wzx)||(!chip_sel_core && iic_sda_ctrl_zb))? ((chip_sel_core)?iic_sda_out_wzx:iic_sda_out_zb):1'bz;
+    assign iic_sda_in_zb = io_sda;
     //assign io_sda_wzx  = (iic_sda_ctrl_wzx)? iic_sda_out_wzx: 1'bz;
-    assign iic_sda_in_wzx = iic_sda_in;
+    assign iic_sda_in_wzx = io_sda;
 
 
     // IIC模块例化
@@ -393,61 +424,61 @@ module tinyriscv_soc_top_joint(
         .addr_i(s6_addr_o),
         .data_i(s6_data_o),
         .data_o(s6_data_i),
-        .PWM_0_o(pwm_out0),
-        .PWM_1_o(pwm_out1),
-        .PWM_2_o(pwm_out2),
-        .PWM_3_o(pwm_out3)
+        .PWM_0_o(pwm_out0_core),
+        .PWM_1_o(pwm_out1_core),
+        .PWM_2_o(pwm_out2_core),
+        .PWM_3_o(pwm_out3_core)
     );
 
 
     // io0
-    assign gpio_out[0] = (gpio_ctrl[1:0] == 2'b01)? gpio_data[0]: 1'bz;
-    assign io_in[0] = gpio_out[0];
+    assign gpio_core[0] = (gpio_ctrl[1:0] == 2'b01)? gpio_data[0]: 1'bz;
+    assign io_in[0] = gpio_core[0];
     // io1
-    assign gpio_out[1] = (gpio_ctrl[3:2] == 2'b01)? gpio_data[1]: 1'bz;
-    assign io_in[1] = gpio_out[1];
+    assign gpio_core[1] = (gpio_ctrl[3:2] == 2'b01)? gpio_data[1]: 1'bz;
+    assign io_in[1] = gpio_core[1];
 
-    assign gpio_out[2] = (gpio_ctrl[5:4] == 2'b01)? gpio_data[2]: 1'bz;
-    assign io_in[2] = gpio_out[2];
+    assign gpio_core[2] = (gpio_ctrl[5:4] == 2'b01)? gpio_data[2]: 1'bz;
+    assign io_in[2] = gpio_core[2];
 
-    assign gpio_out[3] = (gpio_ctrl[7:6] == 2'b01)? gpio_data[3]: 1'bz;
-    assign io_in[3] = gpio_out[3];
+    assign gpio_core[3] = (gpio_ctrl[7:6] == 2'b01)? gpio_data[3]: 1'bz;
+    assign io_in[3] = gpio_core[3];
 
-    assign gpio_out[4] = (gpio_ctrl[9:8] == 2'b01)? gpio_data[4]: 1'bz;
-    assign io_in[4] = gpio_out[4];
+    assign gpio_core[4] = (gpio_ctrl[9:8] == 2'b01)? gpio_data[4]: 1'bz;
+    assign io_in[4] = gpio_core[4];
 
-    assign gpio_out[5] = (gpio_ctrl[11:10] == 2'b01)? gpio_data[5]: 1'bz;
-    assign io_in[5] = gpio_out[5];
+    assign gpio_core[5] = (gpio_ctrl[11:10] == 2'b01)? gpio_data[5]: 1'bz;
+    assign io_in[5] = gpio_core[5];
 
-    assign gpio_out[6] = (gpio_ctrl[13:12] == 2'b01)? gpio_data[6]: 1'bz;
-    assign io_in[6] = gpio_out[6];
+    assign gpio_core[6] = (gpio_ctrl[13:12] == 2'b01)? gpio_data[6]: 1'bz;
+    assign io_in[6] = gpio_core[6];
 
-    assign gpio_out[7] = (gpio_ctrl[15:14] == 2'b01)? gpio_data[7]: 1'bz;
-    assign io_in[7] = gpio_out[7];
+    assign gpio_core[7] = (gpio_ctrl[15:14] == 2'b01)? gpio_data[7]: 1'bz;
+    assign io_in[7] = gpio_core[7];
 
-    assign gpio_out[8] = (gpio_ctrl[17:16] == 2'b01)? gpio_data[8]: 1'bz;
-    assign io_in[8] = gpio_out[8];
+    assign gpio_core[8] = (gpio_ctrl[17:16] == 2'b01)? gpio_data[8]: 1'bz;
+    assign io_in[8] = gpio_core[8];
 
-    assign gpio_out[9] = (gpio_ctrl[19:18] == 2'b01)? gpio_data[9]: 1'bz;
-    assign io_in[9] = gpio_out[9];
+    assign gpio_core[9] = (gpio_ctrl[19:18] == 2'b01)? gpio_data[9]: 1'bz;
+    assign io_in[9] = gpio_core[9];
 
-    assign gpio_out[10] = (gpio_ctrl[21:20] == 2'b01)? gpio_data[10]: 1'bz;
-    assign io_in[10] = gpio_out[10];
+    assign gpio_core[10] = (gpio_ctrl[21:20] == 2'b01)? gpio_data[10]: 1'bz;
+    assign io_in[10] = gpio_core[10];
 
-    assign gpio_out[11] = (gpio_ctrl[23:22] == 2'b01)? gpio_data[11]: 1'bz;
-    assign io_in[11] = gpio_out[11];
+    assign gpio_core[11] = (gpio_ctrl[23:22] == 2'b01)? gpio_data[11]: 1'bz;
+    assign io_in[11] = gpio_core[11];
 
-    assign gpio_out[12] = (gpio_ctrl[25:24] == 2'b01)? gpio_data[12]: 1'bz;
-    assign io_in[12] = gpio_out[12];
+    assign gpio_core[12] = (gpio_ctrl[25:24] == 2'b01)? gpio_data[12]: 1'bz;
+    assign io_in[12] = gpio_core[12];
 
-    assign gpio_out[13] = (gpio_ctrl[27:26] == 2'b01)? gpio_data[13]: 1'bz;
-    assign io_in[13] = gpio_out[13];
+    assign gpio_core[13] = (gpio_ctrl[27:26] == 2'b01)? gpio_data[13]: 1'bz;
+    assign io_in[13] = gpio_core[13];
 
-    assign gpio_out[14] = (gpio_ctrl[29:28] == 2'b01)? gpio_data[14]: 1'bz;
-    assign io_in[14] = gpio_out[14];
+    assign gpio_core[14] = (gpio_ctrl[29:28] == 2'b01)? gpio_data[14]: 1'bz;
+    assign io_in[14] = gpio_core[14];
 
-    assign gpio_out[15] = (gpio_ctrl[31:30] == 2'b01)? gpio_data[15]: 1'bz;
-    assign io_in[15] = gpio_out[15];
+    assign gpio_core[15] = (gpio_ctrl[31:30] == 2'b01)? gpio_data[15]: 1'bz;
+    assign io_in[15] = gpio_core[15];
     // gpio模块例化
     gpio gpio_0(
         .clk(clk),
@@ -461,19 +492,20 @@ module tinyriscv_soc_top_joint(
         .reg_data(gpio_data)
     );
 
-    // spi模块例化
-    spi spi_0(
-        .clk(clk),
-        .rst(rst),
-        .data_i(s5_data_o),
-        .addr_i(s5_addr_o),
-        .we_i(s5_we_o),
-        .data_o(s5_data_i),
-        .spi_mosi(spi_mosi),
-        .spi_miso(spi_miso),
-        .spi_ss(spi_ss),
-        .spi_clk(spi_clk)
-    );
+    assign s5_data_i = 32'h0000;
+    // // spi模块例化
+    // spi spi_0(
+    //     .clk(clk),
+    //     .rst(rst),
+    //     .data_i(s5_data_o),
+    //     .addr_i(s5_addr_o),
+    //     .we_i(s5_we_o),
+    //     .data_o(s5_data_i),
+    //     .spi_mosi(spi_mosi_core),
+    //     .spi_miso(spi_miso_core),
+    //     .spi_ss(spi_ss_core),
+    //     .spi_clk(spi_clk_core)
+    // );
 
     // rib模块例化
     rib_zb u_rib(
@@ -563,7 +595,7 @@ module tinyriscv_soc_top_joint(
     uart_debug u_uart_debug(
         .clk(clk),
         .rst(rst),
-        .debug_en_i(uart_debug_pin),
+        .debug_en_i(uart_debug_pin_core),
         .req_o(m3_req_i),
         .mem_we_o(m3_we_i),
         .mem_addr_o(m3_addr_i),
@@ -571,29 +603,38 @@ module tinyriscv_soc_top_joint(
         .mem_rdata_i(m3_data_o)
     );
 
-    // jtag模块例化
-    jtag_top #(
-        .DMI_ADDR_BITS(6),
-        .DMI_DATA_BITS(32),
-        .DMI_OP_BITS(2)
-    ) u_jtag_top(
-        .clk(clk),
-        .jtag_rst_n(rst),
-        .jtag_pin_TCK(jtag_TCK),
-        .jtag_pin_TMS(jtag_TMS),
-        .jtag_pin_TDI(jtag_TDI),
-        .jtag_pin_TDO(jtag_TDO),
-        .reg_we_o(jtag_reg_we_o),
-        .reg_addr_o(jtag_reg_addr_o),
-        .reg_wdata_o(jtag_reg_data_o),
-        .reg_rdata_i(jtag_reg_data_i),
-        .mem_we_o(m2_we_i),
-        .mem_addr_o(m2_addr_i),
-        .mem_wdata_o(m2_data_i),
-        .mem_rdata_i(m2_data_o),
-        .op_req_o(m2_req_i),
-        .halt_req_o(jtag_halt_req_o),
-        .reset_req_o(jtag_reset_req_o)
-    );
+    assign jtag_reg_we_o=1'b0;
+    assign jtag_reg_addr_o=5'b00000;
+    assign jtag_reg_data_o=32'h0000;
+    assign m2_we_i=1'b0;
+    assign m2_addr_i=32'h0000;
+    assign m2_data_o=32'h0000;
+    assign m2_req_i=1'b0;
+    assign jtag_halt_req_o=1'b0;
+    assign jtag_reset_req_o=1'b0;
+    // // jtag模块例化
+    // jtag_top #(
+    //     .DMI_ADDR_BITS(6),
+    //     .DMI_DATA_BITS(32),
+    //     .DMI_OP_BITS(2)
+    // ) u_jtag_top(
+    //     .clk(clk),
+    //     .jtag_rst_n(rst),
+    //     .jtag_pin_TCK(jtag_TCK_core),
+    //     .jtag_pin_TMS(jtag_TMS_core),
+    //     .jtag_pin_TDI(jtag_TDI_core),
+    //     .jtag_pin_TDO(jtag_TDO_core),
+    //     .reg_we_o(jtag_reg_we_o),
+    //     .reg_addr_o(jtag_reg_addr_o),
+    //     .reg_wdata_o(jtag_reg_data_o),
+    //     .reg_rdata_i(jtag_reg_data_i),
+    //     .mem_we_o(m2_we_i),
+    //     .mem_addr_o(m2_addr_i),
+    //     .mem_wdata_o(m2_data_i),
+    //     .mem_rdata_i(m2_data_o),
+    //     .op_req_o(m2_req_i),
+    //     .halt_req_o(jtag_halt_req_o),
+    //     .reset_req_o(jtag_reset_req_o)
+    // );
 
 endmodule
