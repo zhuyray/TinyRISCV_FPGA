@@ -59,6 +59,13 @@ module tinyriscv_soc_top_joint(
 	wire pwm_out0_core,pwm_out1_core,pwm_out2_core,pwm_out3_core;
     wire chip_sel_core;
 
+    	// I2C SDA信号添加（类似GPIO控制）
+	wire iic_sda_out;     // SDA输出数据（来自核心）
+	wire iic_sda_in;      // SDA输入数据（到核心）
+	wire iic_sda_ctrl;    // SDA方向控制（来自核心）
+	reg  iic_sda_oen, iic_sda_ie, iic_sda_ds;  // SDA控制信号
+	// wire iic_scl;
+
     // // Input Ports	
 PDDW0204CDG 	mclk		(.OEN(1'b1),.I(1'b0),.PAD(clk),				.C(clk_core),				.DS(1'b0),.PE(1'b0),.IE(1'b1));
 PDDW0204CDG 	mrst		(.OEN(1'b1),.I(1'b0),.PAD(rst),				.C(rst_core),				.DS(1'b0),.PE(1'b0),.IE(1'b1));
@@ -382,11 +389,40 @@ PDDW0204CDG 	mpwm_out3	(.OEN(1'b0),.I(pwm_out3_core), .PAD(pwm_out3), .C(), .DS(
     assign  s7_data_i = chip_sel_core ? s7_data_i_wzx : s7_data_i_zb;
 
     //assign io_sda  = (chip_sel_core)? ((iic_sda_ctrl_wzx)? iic_sda_out_wzx: 1'bz):((iic_sda_ctrl_zb)? iic_sda_out_zb: 1'bz);
-    assign io_sda  = ((chip_sel_core && iic_sda_ctrl_wzx)||(!chip_sel_core && iic_sda_ctrl_zb))? ((chip_sel_core)?iic_sda_out_wzx:iic_sda_out_zb):1'bz;
-    assign iic_sda_in_zb = io_sda;
+    //assign io_sda  = ((chip_sel_core && iic_sda_ctrl_wzx)||(!chip_sel_core && iic_sda_ctrl_zb))? ((chip_sel_core)?iic_sda_out_wzx:iic_sda_out_zb):1'bz;
+    assign iic_sda_in_zb = iic_sda_in;
     //assign io_sda_wzx  = (iic_sda_ctrl_wzx)? iic_sda_out_wzx: 1'bz;
-    assign iic_sda_in_wzx = io_sda;
+    assign iic_sda_in_wzx = iic_sda_in;
 
+    // I2C SDA方向控制逻辑
+
+    assign iic_sda_ctrl = (chip_sel_core && iic_sda_ctrl_wzx)||(!chip_sel_core && iic_sda_ctrl_zb);
+	always@ (*) begin
+		case(iic_sda_ctrl)
+			1'b0:	begin //输入
+					iic_sda_oen = 1;
+					iic_sda_ie  = 1;
+					iic_sda_ds  = 0;
+					end
+			1'b1:	begin //输出
+					iic_sda_oen = 0;
+					iic_sda_ie  = 0;
+					iic_sda_ds  = 1;
+					end
+		endcase
+	end
+
+    // I2C SDA实例化
+    assign iic_sda_out = (chip_sel_core)?iic_sda_out_wzx:iic_sda_out_zb;
+PDDW0204CDG 	miic_sda (
+	.OEN(iic_sda_oen), 
+	.I(iic_sda_out), 
+	.PAD(io_sda), 
+	.C(iic_sda_in),
+	.DS(iic_sda_ds), 
+	.PE(1'b0), 
+	.IE(iic_sda_ie)
+);
 
     // IIC妯″潡渚嬪寲
     IIC iic_0
