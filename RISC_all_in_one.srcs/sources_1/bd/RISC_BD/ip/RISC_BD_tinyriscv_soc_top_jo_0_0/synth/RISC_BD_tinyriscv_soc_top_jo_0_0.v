@@ -75,7 +75,8 @@ module RISC_BD_tinyriscv_soc_top_jo_0_0 (
   spi_clk,
   PWM_o,
   io_sda,
-  io_scl
+  io_scl,
+  chip_sel
 );
 
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, FREQ_HZ 100000000, PHASE 0.000, CLK_DOMAIN RISC_BD_clk, INSERT_VIP 0" *)
@@ -104,6 +105,7 @@ output wire spi_clk;
 output wire [3 : 0] PWM_o;
 inout wire io_sda;
 output wire io_scl;
+input wire chip_sel;
 
   tinyriscv_soc_top_joint inst (
     .clk(clk),
@@ -125,6 +127,7 @@ output wire io_scl;
     .spi_clk(spi_clk),
     .PWM_o(PWM_o),
     .io_sda(io_sda),
-    .io_scl(io_scl)
+    .io_scl(io_scl),
+    .chip_sel(chip_sel)
   );
 endmodule

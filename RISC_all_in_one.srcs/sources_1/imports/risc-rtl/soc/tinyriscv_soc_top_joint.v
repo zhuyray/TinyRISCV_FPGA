@@ -46,9 +46,30 @@ module tinyriscv_soc_top_joint(
     output wire [3:0] PWM_o,  // PWM 引脚
 
     inout io_sda,           // IIC SDA引脚
-	output wire io_scl      // IIC SCL引脚
+	output wire io_scl,      // IIC SCL引脚
+
+    input wire	chip_sel    //core select signal
     );
 
+    // core 1 interface
+    wire[`MemAddrBus] m0_addr_i_wzx;
+    wire[`MemBus] m0_data_i_wzx;
+    wire[`MemBus] m0_data_o_wzx;
+    wire m0_req_i_wzx;
+    wire m0_we_i_wzx;
+    wire[`MemAddrBus] m1_addr_i_wzx;
+    wire[`MemBus] m1_data_o_wzx;
+    wire[`RegBus] jtag_reg_data_i_wzx;
+
+    // core 0 interface
+    wire[`MemAddrBus] m0_addr_i_zb;
+    wire[`MemBus] m0_data_i_zb;
+    wire[`MemBus] m0_data_o_zb;
+    wire m0_req_i_zb;
+    wire m0_we_i_zb;
+    wire[`MemAddrBus] m1_addr_i_zb;
+    wire[`MemBus] m1_data_o_zb;
+    wire[`RegBus] jtag_reg_data_i_zb;
 
     // master 0 interface
     wire[`MemAddrBus] m0_addr_i;
@@ -156,39 +177,90 @@ module tinyriscv_soc_top_joint(
     assign halted_ind = ~jtag_halt_req_o;
 
 
+    wire[`RegBus] reg26_zb,reg27_zb;
+    wire[`RegBus] reg26_wzx,reg27_wzx;
+
     always @ (posedge clk) begin
         if (rst == `RstEnable) begin
             over <= 1'b1;
             succ <= 1'b1;
         end else begin
-            over <= ~u_tinyriscv_zb.u_regs.regs[26];  // when = 1, run over
-            succ <= ~u_tinyriscv_zb.u_regs.regs[27];  // when = 1, run succ, otherwise fail
+            if(chip_sel==1'b0) begin
+                over <= ~reg26_zb;  // when = 1, run over
+                succ <= ~reg27_zb;  // when = 1, run succ, otherwise fail
+            end
+            else begin
+            over <= ~reg26_wzx;  // when = 1, run over
+            succ <= ~reg27_wzx;  // when = 1, run succ, otherwise fail
+            end
         end
     end
+
+    // s7 selected wire
+    assign m0_addr_i=(chip_sel)?(m0_addr_i_wzx):(m0_addr_i_zb);
+    assign m0_data_i=(chip_sel)?(m0_data_i_wzx):(m0_data_i_zb);
+    assign m0_req_i=(chip_sel)?(m0_req_i_wzx):(m0_req_i_zb);
+    assign m0_we_i=(chip_sel)?(m0_we_i_wzx):(m0_we_i_zb);
+    assign m1_addr_i=(chip_sel)?(m1_addr_i_wzx):(m1_addr_i_zb);
+    assign jtag_reg_data_i=(chip_sel)?(jtag_reg_data_i_wzx):(jtag_reg_data_i_zb);
+    assign m0_data_o_wzx=m0_data_o;
+    assign m0_data_o_zb=m0_data_o;
+    assign m1_data_o_wzx=m1_data_o;
+    assign m1_data_o_zb=m1_data_o;
+
 
     // tinyriscv处理器核模块例化
     tinyriscv_zb u_tinyriscv_zb(
         .clk(clk),
         .rst(rst),
-        .rib_ex_addr_o(m0_addr_i),
-        .rib_ex_data_i(m0_data_o),
-        .rib_ex_data_o(m0_data_i),
-        .rib_ex_req_o(m0_req_i),
-        .rib_ex_we_o(m0_we_i),
+        .rib_ex_addr_o(m0_addr_i_zb),
+        .rib_ex_data_i(m0_data_o_zb),
+        .rib_ex_data_o(m0_data_i_zb),
+        .rib_ex_req_o(m0_req_i_zb),
+        .rib_ex_we_o(m0_we_i_zb),
 
-        .rib_pc_addr_o(m1_addr_i),
-        .rib_pc_data_i(m1_data_o),
+        .rib_pc_addr_o(m1_addr_i_zb),
+        .rib_pc_data_i(m1_data_o_zb),
 
         .jtag_reg_addr_i(jtag_reg_addr_o),
         .jtag_reg_data_i(jtag_reg_data_o),
         .jtag_reg_we_i(jtag_reg_we_o),
-        .jtag_reg_data_o(jtag_reg_data_i),
+        .jtag_reg_data_o(jtag_reg_data_i_zb),
 
         .rib_hold_flag_i(rib_hold_flag_o),
         .jtag_halt_flag_i(jtag_halt_req_o),
         .jtag_reset_flag_i(jtag_reset_req_o),
 
-        .int_i(int_flag)
+        .int_i(int_flag),
+        .reg26_zb(reg26_zb),
+        .reg27_zb(reg27_zb)
+    );
+
+    // tinyriscv处理器核模块例化 wzx
+    tinyriscv u_tinyriscv(
+        .clk(clk),
+        .rst(rst),
+        .rib_ex_addr_o(m0_addr_i_wzx),  //读、写外设的地址
+        .rib_ex_data_i(m0_data_o_wzx),
+        .rib_ex_data_o(m0_data_i_wzx),
+        .rib_ex_req_o(m0_req_i_wzx),
+        .rib_ex_we_o(m0_we_i_wzx),
+
+        .rib_pc_addr_o(m1_addr_i_wzx),  //取指地址
+        .rib_pc_data_i(m1_data_o_wzx),
+
+        .jtag_reg_addr_i(jtag_reg_addr_o),
+        .jtag_reg_data_i(jtag_reg_data_o),
+        .jtag_reg_we_i(jtag_reg_we_o),
+        .jtag_reg_data_o(jtag_reg_data_i_wzx),
+
+        .rib_hold_flag_i(rib_hold_flag_o),
+        .jtag_halt_flag_i(jtag_halt_req_o),
+        .jtag_reset_flag_i(jtag_reset_req_o),
+
+        .int_i(int_flag),
+        .reg26_wzx(reg26_wzx),
+        .reg27_wzx(reg27_wzx)
     );
 
     // rom模块例化

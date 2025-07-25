@@ -45,12 +45,17 @@ module regs(
     output reg[`RegBus] rdata2_o,         // 读寄存器2数据
 
     // to jtag
-    output reg[`RegBus] jtag_data_o       // 读寄存器数据
+    output reg[`RegBus] jtag_data_o,       // 读寄存器数据
 
+    output wire[`RegBus] reg26,
+    output wire[`RegBus] reg27
     );
 
     reg[`RegBus] regs[0:`RegNum - 1];
 
+    //
+    assign  reg26 = regs[26];
+    assign  reg27 = regs[27];
     // 写寄存器
     always @ (posedge clk) begin
         if (rst == `RstDisable) begin

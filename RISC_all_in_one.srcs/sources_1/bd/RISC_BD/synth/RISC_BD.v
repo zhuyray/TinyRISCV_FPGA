@@ -1,7 +1,7 @@
 //Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
-//Date        : Fri Jul 25 18:06:33 2025
+//Date        : Fri Jul 25 18:29:40 2025
 //Host        : DESKTOP-FPKSN1P running 64-bit major release  (build 9200)
 //Command     : generate_target RISC_BD.bd
 //Design      : RISC_BD
@@ -9,7 +9,7 @@
 //--------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CORE_GENERATION_INFO = "RISC_BD,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=RISC_BD,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=3,numReposBlks=3,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,synth_mode=Global}" *) (* HW_HANDOFF = "RISC_BD.hwdef" *) 
+(* CORE_GENERATION_INFO = "RISC_BD,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=RISC_BD,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=4,numReposBlks=4,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,synth_mode=Global}" *) (* HW_HANDOFF = "RISC_BD.hwdef" *) 
 module RISC_BD
    (PWM_o,
     clk,
@@ -43,6 +43,7 @@ module RISC_BD
   wire uart_debug_pin_1;
   wire uart_rx_pin_1;
   wire [0:0]xlconstant_0_dout;
+  wire [0:0]xlconstant_1_dout;
   wire [2:0]xlslice_0_Dout;
 
   assign PWM_o[2:0] = xlslice_0_Dout;
@@ -55,6 +56,7 @@ module RISC_BD
   assign uart_tx_pin = tinyriscv_soc_top_jo_0_uart_tx_pin;
   RISC_BD_tinyriscv_soc_top_jo_0_0 tinyriscv_soc_top_jo_0
        (.PWM_o(tinyriscv_soc_top_jo_0_PWM_o),
+        .chip_sel(xlconstant_1_dout),
         .clk(clk_1),
         .gpio_out(gpio_out[15:0]),
         .io_scl(tinyriscv_soc_top_jo_0_io_scl),
@@ -70,6 +72,8 @@ module RISC_BD
         .uart_tx_pin(tinyriscv_soc_top_jo_0_uart_tx_pin));
   RISC_BD_xlconstant_0_0 xlconstant_0
        (.dout(xlconstant_0_dout));
+  RISC_BD_xlconstant_0_1 xlconstant_1
+       (.dout(xlconstant_1_dout));
   RISC_BD_xlslice_0_0 xlslice_0
        (.Din(tinyriscv_soc_top_jo_0_PWM_o),
         .Dout(xlslice_0_Dout));
