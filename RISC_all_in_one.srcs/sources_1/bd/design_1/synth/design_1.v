@@ -1,7 +1,7 @@
 //Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
-//Date        : Fri Jul 25 22:27:51 2025
+//Date        : Fri Jul 25 22:46:28 2025
 //Host        : DESKTOP-FPKSN1P running 64-bit major release  (build 9200)
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -15,9 +15,6 @@ module design_1
     gpio_out,
     io_scl,
     io_sda,
-    pwm_out0,
-    pwm_out1,
-    pwm_out2,
     rst,
     succ,
     uart_debug_pin,
@@ -27,9 +24,6 @@ module design_1
   inout [15:0]gpio_out;
   output io_scl;
   inout io_sda;
-  output pwm_out0;
-  output pwm_out1;
-  output pwm_out2;
   (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 RST.RST RST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME RST.RST, INSERT_VIP 0, POLARITY ACTIVE_LOW" *) input rst;
   output succ;
   input uart_debug_pin;
@@ -41,9 +35,6 @@ module design_1
   wire clk_1;
   wire rst_1;
   wire tinyriscv_top_IO_0_io_scl;
-  wire tinyriscv_top_IO_0_pwm_out0;
-  wire tinyriscv_top_IO_0_pwm_out1;
-  wire tinyriscv_top_IO_0_pwm_out2;
   wire tinyriscv_top_IO_0_succ;
   wire tinyriscv_top_IO_0_uart_tx_pin;
   wire uart_debug_pin_1;
@@ -53,9 +44,6 @@ module design_1
 
   assign clk_1 = clk;
   assign io_scl = tinyriscv_top_IO_0_io_scl;
-  assign pwm_out0 = tinyriscv_top_IO_0_pwm_out0;
-  assign pwm_out1 = tinyriscv_top_IO_0_pwm_out1;
-  assign pwm_out2 = tinyriscv_top_IO_0_pwm_out2;
   assign rst_1 = rst;
   assign succ = tinyriscv_top_IO_0_succ;
   assign uart_debug_pin_1 = uart_debug_pin;
@@ -70,9 +58,6 @@ module design_1
         .jtag_TCK(xlconstant_1_dout),
         .jtag_TDI(xlconstant_1_dout),
         .jtag_TMS(xlconstant_1_dout),
-        .pwm_out0(tinyriscv_top_IO_0_pwm_out0),
-        .pwm_out1(tinyriscv_top_IO_0_pwm_out1),
-        .pwm_out2(tinyriscv_top_IO_0_pwm_out2),
         .rst(rst_1),
         .spi_miso(xlconstant_1_dout),
         .succ(tinyriscv_top_IO_0_succ),
