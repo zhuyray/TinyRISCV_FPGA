@@ -20,15 +20,15 @@ set_property PACKAGE_PIN G16 [get_ports uart_tx_pin]
 set_property IOSTANDARD LVCMOS33 [get_ports uart_rx_pin]
 set_property PACKAGE_PIN G15 [get_ports uart_rx_pin]
 
-# PWM Òý½Å
-set_property IOSTANDARD LVCMOS33 [get_ports {pwm_out0}]
-set_property PACKAGE_PIN E21 [get_ports {pwm_out0}]
+## PWM Òý½Å
+#set_property IOSTANDARD LVCMOS33 [get_ports {pwm_out0}]
+#set_property PACKAGE_PIN E21 [get_ports {pwm_out0}]
 
-set_property IOSTANDARD LVCMOS33 [get_ports {pwm_out1}]
-set_property PACKAGE_PIN D20 [get_ports {pwm_out1}]
+#set_property IOSTANDARD LVCMOS33 [get_ports {pwm_out1}]
+#set_property PACKAGE_PIN D20 [get_ports {pwm_out1}]
 
-set_property IOSTANDARD LVCMOS33 [get_ports {pwm_out2}]
-set_property PACKAGE_PIN C20 [get_ports {pwm_out2}]
+#set_property IOSTANDARD LVCMOS33 [get_ports {pwm_out2}]
+#set_property PACKAGE_PIN C20 [get_ports {pwm_out2}]
 
 # GPIOÒý½Å
 set_property IOSTANDARD LVCMOS33 [get_ports {gpio_out[*]}]
