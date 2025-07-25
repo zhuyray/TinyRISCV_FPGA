@@ -49,8 +49,13 @@ module tinyriscv_soc_top_joint(
     output wire pwm_out3,  // PWM 引脚
 
 	output wire io_scl,      // IIC SCL引脚
-    inout io_sda,         // IIC SDA引脚
+    //inout io_sda,         // IIC SDA引脚
     // inout io_sda_wzx, 
+    input wire iic_sda_in,
+    output wire iic_sda_ctrl_wzx,
+    output wire iic_sda_out_wzx,
+    output wire iic_sda_ctrl_zb,
+    output wire iic_sda_out_zb,
 
     input wire	chip_sel    //core select signal
     );
@@ -176,13 +181,13 @@ module tinyriscv_soc_top_joint(
 
     // i2c
     wire iic_sda_in_zb;
-    wire iic_sda_ctrl_zb;
-    wire iic_sda_out_zb;
+    // wire iic_sda_ctrl_zb;
+    // wire iic_sda_out_zb;
 
     // i2c wzx
     wire iic_sda_in_wzx;
-    wire iic_sda_ctrl_wzx;
-    wire iic_sda_out_wzx;
+    // wire iic_sda_ctrl_wzx;
+    // wire iic_sda_out_wzx;
 
     assign int_flag = {7'h0, timer0_int};
 
@@ -346,10 +351,10 @@ module tinyriscv_soc_top_joint(
     assign  s7_data_i = chip_sel ? s7_data_i_wzx : s7_data_i_zb;
 
     //assign io_sda  = (chip_sel)? ((iic_sda_ctrl_wzx)? iic_sda_out_wzx: 1'bz):((iic_sda_ctrl_zb)? iic_sda_out_zb: 1'bz);
-    assign io_sda  = ((chip_sel && iic_sda_ctrl_wzx)||(!chip_sel && iic_sda_ctrl_zb))? ((chip_sel)?iic_sda_out_wzx:iic_sda_out_zb):1'bz;
-    assign iic_sda_in_zb = io_sda;
+    //assign io_sda  = ((chip_sel && iic_sda_ctrl_wzx)||(!chip_sel && iic_sda_ctrl_zb))? ((chip_sel)?iic_sda_out_wzx:iic_sda_out_zb):1'bz;
+    assign iic_sda_in_zb = iic_sda_in;
     //assign io_sda_wzx  = (iic_sda_ctrl_wzx)? iic_sda_out_wzx: 1'bz;
-    assign iic_sda_in_wzx = io_sda;
+    assign iic_sda_in_wzx = iic_sda_in;
 
 
     // IIC模块例化

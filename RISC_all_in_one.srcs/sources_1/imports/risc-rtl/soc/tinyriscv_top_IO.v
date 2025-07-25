@@ -161,9 +161,20 @@ module tinyriscv_top_IO(
 // 	.PE(1'b0), 
 // 	.IE(iic_sda_ie)
 // );
+    //i2c zb
+    wire iic_sda_ctrl_zb;
+    wire iic_sda_out_zb;
 
+    //i2c wzx
+    wire iic_sda_ctrl_wzx;
+    wire iic_sda_out_wzx;
+
+    wire iic_sda_in;
+    
 // assign iic_sda_in = io_sda_zb;
 // assign io_sda_zb = iic_sda_ctrl ? iic_sda_out : 1'bz;
+assign io_sda  = ((chip_sel && iic_sda_ctrl_wzx)||(!chip_sel && iic_sda_ctrl_zb))? ((chip_sel)?iic_sda_out_wzx:iic_sda_out_zb):1'bz;
+assign iic_sda_in = io_sda;
 tinyriscv_soc_top_joint		tinyriscv_joint(
     .clk(clk),
     .rst(rst),
@@ -194,11 +205,13 @@ tinyriscv_soc_top_joint		tinyriscv_joint(
     
     // I2C信号（补充完整）
     .io_scl(io_scl),     // IIC SCL引脚（输出）
-	.io_sda(io_sda),
+	//.io_sda(io_sda),
 	// .io_sda_wzx(io_sda_wzx),
-   	// .iic_sda_in(iic_sda_in), // SDA输入数据
-  	// .iic_sda_ctrl(iic_sda_ctrl), // SDA方向控制
-   	// .iic_sda_out(iic_sda_out), // SDA输出数据
+   	.iic_sda_in(iic_sda_in), // SDA输入数据
+  	.iic_sda_ctrl_wzx(iic_sda_ctrl_wzx), // SDA方向控制
+   	.iic_sda_out_wzx(iic_sda_out_wzx), // SDA输出数据
+    .iic_sda_ctrl_zb(iic_sda_ctrl_zb), // SDA方向控制
+   	.iic_sda_out_zb(iic_sda_out_zb), // SDA输出数据
 
     // PWM信号（补充完整）
     .pwm_out0(pwm_out0),       // PWM 输出引脚0
