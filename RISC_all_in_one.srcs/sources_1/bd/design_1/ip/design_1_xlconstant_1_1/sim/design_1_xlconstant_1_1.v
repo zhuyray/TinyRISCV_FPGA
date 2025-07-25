@@ -47,89 +47,22 @@
 // DO NOT MODIFY THIS FILE.
 
 
-// IP VLNV: xilinx.com:module_ref:tinyriscv_soc_top_joint:1.0
-// IP Revision: 1
+// IP VLNV: xilinx.com:ip:xlconstant:1.1
+// IP Revision: 5
 
 `timescale 1ns/1ps
 
-(* IP_DEFINITION_SOURCE = "module_ref" *)
 (* DowngradeIPIdentifiedWarnings = "yes" *)
-module RISC_BD_tinyriscv_soc_top_jo_0_0 (
-  clk,
-  rst,
-  over,
-  succ,
-  halted_ind,
-  uart_debug_pin,
-  uart_tx_pin,
-  uart_rx_pin,
-  gpio_out,
-  jtag_TCK,
-  jtag_TMS,
-  jtag_TDI,
-  jtag_TDO,
-  spi_miso,
-  spi_mosi,
-  spi_ss,
-  spi_clk,
-  PWM_o,
-  io_scl,
-  io_sda_zb,
-  io_sda_wzx,
-  chip_sel
+module design_1_xlconstant_1_1 (
+  dout
 );
 
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, FREQ_HZ 100000000, PHASE 0.000, CLK_DOMAIN RISC_BD_clk, INSERT_VIP 0" *)
-(* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk CLK" *)
-input wire clk;
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
-(* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 rst RST" *)
-input wire rst;
-output wire over;
-output wire succ;
-output wire halted_ind;
-input wire uart_debug_pin;
-output wire uart_tx_pin;
-input wire uart_rx_pin;
-inout wire [15 : 0] gpio_out;
-input wire jtag_TCK;
-input wire jtag_TMS;
-input wire jtag_TDI;
-output wire jtag_TDO;
-input wire spi_miso;
-output wire spi_mosi;
-output wire spi_ss;
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME spi_clk, FREQ_HZ 100000000, PHASE 0.000, CLK_DOMAIN RISC_BD_tinyriscv_soc_top_jo_0_0_spi_clk, INSERT_VIP 0" *)
-(* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 spi_clk CLK" *)
-output wire spi_clk;
-output wire [3 : 0] PWM_o;
-output wire io_scl;
-inout wire io_sda_zb;
-inout wire io_sda_wzx;
-input wire chip_sel;
+output wire [0 : 0] dout;
 
-  tinyriscv_soc_top_joint inst (
-    .clk(clk),
-    .rst(rst),
-    .over(over),
-    .succ(succ),
-    .halted_ind(halted_ind),
-    .uart_debug_pin(uart_debug_pin),
-    .uart_tx_pin(uart_tx_pin),
-    .uart_rx_pin(uart_rx_pin),
-    .gpio_out(gpio_out),
-    .jtag_TCK(jtag_TCK),
-    .jtag_TMS(jtag_TMS),
-    .jtag_TDI(jtag_TDI),
-    .jtag_TDO(jtag_TDO),
-    .spi_miso(spi_miso),
-    .spi_mosi(spi_mosi),
-    .spi_ss(spi_ss),
-    .spi_clk(spi_clk),
-    .PWM_o(PWM_o),
-    .io_scl(io_scl),
-    .io_sda_zb(io_sda_zb),
-    .io_sda_wzx(io_sda_wzx),
-    .chip_sel(chip_sel)
+  xlconstant_v1_1_5_xlconstant #(
+    .CONST_WIDTH(1),
+    .CONST_VAL('H1)
+  ) inst (
+    .dout(dout)
   );
 endmodule

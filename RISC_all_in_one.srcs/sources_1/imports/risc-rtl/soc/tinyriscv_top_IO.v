@@ -48,11 +48,11 @@ module tinyriscv_top_IO(
 	wire	[31:0]	gpio_io_ctrl;
 	reg		OEN_inout, IE_inout, DS_inout;
 	
-	// // I2C SDA信号添加（类似GPIO控制）
-	// wire iic_sda_out_core;     // SDA输出数据（来自核心）
-	// wire iic_sda_in_core;      // SDA输入数据（到核心）
-	// wire iic_sda_ctrl_core;    // SDA方向控制（来自核心）
-	// reg  iic_sda_oen, iic_sda_ie, iic_sda_ds;  // SDA控制信号
+	// I2C SDA信号添加（类似GPIO控制）
+	wire iic_sda_out_core;     // SDA输出数据（来自核心）
+	wire iic_sda_in_core;      // SDA输入数据（到核心）
+	wire iic_sda_ctrl_core;    // SDA方向控制（来自核心）
+	reg  iic_sda_oen, iic_sda_ie, iic_sda_ds;  // SDA控制信号
 	// wire iic_scl_core;
 	
 	//PWM output
@@ -118,21 +118,21 @@ PDDW0204CDG 	mpwm_out3	(.OEN(1'b0),.I(pwm_out3_core), .PAD(pwm_out3), .C(), .DS(
 	endcase
 	end
 	
-	// // I2C SDA方向控制逻辑
-	// always@ (*) begin
-	// 	case(iic_sda_ctrl_core)
-	// 		1'b0:	begin //输入
-	// 				iic_sda_oen = 1;
-	// 				iic_sda_ie  = 1;
-	// 				iic_sda_ds  = 0;
-	// 				end
-	// 		1'b1:	begin //输出
-	// 				iic_sda_oen = 0;
-	// 				iic_sda_ie  = 0;
-	// 				iic_sda_ds  = 1;
-	// 				end
-	// 	endcase
-	// end
+	// I2C SDA方向控制逻辑
+	always@ (*) begin
+		case(iic_sda_ctrl_core)
+			1'b0:	begin //输入
+					iic_sda_oen = 1;
+					iic_sda_ie  = 1;
+					iic_sda_ds  = 0;
+					end
+			1'b1:	begin //输出
+					iic_sda_oen = 0;
+					iic_sda_ie  = 0;
+					iic_sda_ds  = 1;
+					end
+		endcase
+	end
 
 // GPIO实例化
 PDDW0204CDG 	mgpio0 	(.OEN(OEN_inout), .I(gpio_out_core[0 ]), .PAD(gpio[0 ]), .C(gpio_in_core[0 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
@@ -152,16 +152,16 @@ PDDW0204CDG 	mgpioD 	(.OEN(OEN_inout), .I(gpio_out_core[13]), .PAD(gpio[13]), .C
 PDDW0204CDG 	mgpioE 	(.OEN(OEN_inout), .I(gpio_out_core[14]), .PAD(gpio[14]), .C(gpio_in_core[14]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
 PDDW0204CDG 	mgpioF 	(.OEN(OEN_inout), .I(gpio_out_core[15]), .PAD(gpio[15]), .C(gpio_in_core[15]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
 
-// // I2C SDA实例化
-// PDDW0204CDG 	miic_sda (
-// 	.OEN(iic_sda_oen), 
-// 	.I(iic_sda_out_core), 
-// 	.PAD(iic_sda), 
-// 	.C(iic_sda_in_core),
-// 	.DS(iic_sda_ds), 
-// 	.PE(1'b0), 
-// 	.IE(iic_sda_ie)
-// );
+// I2C SDA实例化
+PDDW0204CDG 	miic_sda (
+	.OEN(iic_sda_oen), 
+	.I(iic_sda_out_core), 
+	.PAD(io_sda_zb), 
+	.C(iic_sda_in_core),
+	.DS(iic_sda_ds), 
+	.PE(1'b0), 
+	.IE(iic_sda_ie)
+);
 
 
 tinyriscv_soc_top_joint		tinyriscv_joint(
@@ -177,9 +177,10 @@ tinyriscv_soc_top_joint		tinyriscv_joint(
 
     .uart_tx_pin(uart_tx_pin_core), // UART发送引脚
     .uart_rx_pin(uart_rx_pin_core),  // UART接收引脚
-    .gpio_io_ctrl(gpio_io_ctrl),    // GPIO引脚控制，每2位控制1个IO的模式，0: 高阻，1：输出，2：输入
-    .gpio_out(gpio_out_core),    // GPIO引脚输出数据
-    .gpio_in(gpio_in_core),    // GPIO引脚输入数据
+    // .gpio_io_ctrl(gpio_io_ctrl),    // GPIO引脚控制，每2位控制1个IO的模式，0: 高阻，1：输出，2：输入
+    // .gpio_out(gpio_out_core),    // GPIO引脚输出数据
+    // .gpio_in(gpio_in_core),    // GPIO引脚输入数据
+	.gpio_out(gpio), 
 
     .jtag_TCK(jtag_TCK_core),     // JTAG TCK引脚
     .jtag_TMS(jtag_TMS_core),     // JTAG TMS引脚
@@ -193,11 +194,11 @@ tinyriscv_soc_top_joint		tinyriscv_joint(
     
     // I2C信号（补充完整）
     .io_scl(io_scl),     // IIC SCL引脚（输出）
-	.io_sda_zb(io_sda_zb),
+	//.io_sda_zb(io_sda_zb),
 	.io_sda_wzx(io_sda_wzx),
-//    .iic_sda_in(iic_sda_in_core), // SDA输入数据
-//    .iic_sda_ctrl(iic_sda_ctrl_core), // SDA方向控制
-//    .iic_sda_out(iic_sda_out_core), // SDA输出数据
+   	.iic_sda_in(iic_sda_in_core), // SDA输入数据
+  	.iic_sda_ctrl(iic_sda_ctrl_core), // SDA方向控制
+   	.iic_sda_out(iic_sda_out_core), // SDA输出数据
 
     // PWM信号（补充完整）
     .pwm_out0(pwm_out0_core),       // PWM 输出引脚0

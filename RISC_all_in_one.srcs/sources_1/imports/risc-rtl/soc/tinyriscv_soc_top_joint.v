@@ -29,7 +29,7 @@ module tinyriscv_soc_top_joint(
 
     input wire uart_debug_pin, // 串口下载使能引脚
 
-    output wire uart_tx_pin, // UART发�?�引�?
+    output wire uart_tx_pin, // UART发�?�引�??
     input wire uart_rx_pin,  // UART接收引脚
     inout wire[15:0] gpio_out,    // GPIO引脚
 
@@ -43,10 +43,16 @@ module tinyriscv_soc_top_joint(
     output wire spi_ss,      // SPI SS引脚
     output wire spi_clk,     // SPI CLK引脚
 
-    output wire [3:0] PWM_o,  // PWM 引脚
-
+    output wire pwm_out0,  // PWM 引脚
+    output wire pwm_out1,  // PWM 引脚
+    output wire pwm_out2,  // PWM 引脚
+    output wire pwm_out3,  // PWM 引脚
+    
 	output wire io_scl,      // IIC SCL引脚
-    inout io_sda_zb,         // IIC SDA引脚
+    output wire iic_sda_ctrl,
+    output wire iic_sda_out,
+    input  wire iic_sda_in,         // IIC SDA引脚
+    
     inout io_sda_wzx, 
 
     input wire	chip_sel    //core select signal
@@ -241,7 +247,7 @@ module tinyriscv_soc_top_joint(
     tinyriscv u_tinyriscv(
         .clk(clk),
         .rst(rst),
-        .rib_ex_addr_o(m0_addr_i_wzx),  //读�?�写外设的地�?
+        .rib_ex_addr_o(m0_addr_i_wzx),  //读�?�写外设的地�??
         .rib_ex_data_i(m0_data_o_wzx),
         .rib_ex_data_o(m0_data_i_wzx),
         .rib_ex_req_o(m0_req_i_wzx),
@@ -326,9 +332,12 @@ module tinyriscv_soc_top_joint(
     );
 
     wire[`MemBus] s7_data_i_zb,s7_data_i_wzx;
-    wire io_scl_zb;
-    wire io_scl_wzx;
-    assign  io_scl = chip_sel ? io_scl_wzx : io_scl_zb;
+    wire io_scl_wzx,io_scl_zb;
+    wire iic_sda_out_zb;
+    wire iic_sda_ctrl_zb;
+    assign  iic_sda_out = iic_sda_out_zb;
+    assign  iic_sda_ctrl = iic_sda_ctrl_zb;
+    assign  s7_data_i = chip_sel ? s7_data_i_wzx : s7_data_i_zb;
     // assign  io_sda = io_sda_zb;
     assign  s7_data_i = chip_sel ? s7_data_i_wzx : s7_data_i_zb;
     // IIC模块例化
@@ -340,7 +349,9 @@ module tinyriscv_soc_top_joint(
         .addr_i(s7_addr_o),
         .data_i(s7_data_o),
         .data_o(s7_data_i_zb),
-        .i2c_sda(io_sda_zb),
+        .iic_sda_ctrl(iic_sda_ctrl_zb),
+        .iic_sda_out(iic_sda_out_zb),
+        .iic_sda_in(iic_sda_in),
         .i2c_scl(io_scl_zb)
     );
 
@@ -363,10 +374,10 @@ module tinyriscv_soc_top_joint(
         .addr_i(s6_addr_o),
         .data_i(s6_data_o),
         .data_o(s6_data_i),
-        .PWM_0_o(PWM_o[0]),
-        .PWM_1_o(PWM_o[1]),
-        .PWM_2_o(PWM_o[2]),
-        .PWM_3_o(PWM_o[3])
+        .PWM_0_o(pwm_out0),
+        .PWM_1_o(pwm_out1),
+        .PWM_2_o(pwm_out2),
+        .PWM_3_o(pwm_out3)
     );
 
 

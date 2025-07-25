@@ -1,7 +1,7 @@
 //Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
-//Date        : Fri Jul 25 19:34:34 2025
+//Date        : Fri Jul 25 20:19:16 2025
 //Host        : DESKTOP-FPKSN1P running 64-bit major release  (build 9200)
 //Command     : generate_target RISC_BD.bd
 //Design      : RISC_BD
@@ -59,6 +59,7 @@ module RISC_BD
         .chip_sel(xlconstant_1_dout),
         .clk(clk_1),
         .gpio_out(gpio_out[15:0]),
+        .iic_sda_in(1'b0),
         .io_scl(tinyriscv_soc_top_jo_0_io_scl),
         .io_sda_wzx(io_sda),
         .jtag_TCK(xlconstant_0_dout),
