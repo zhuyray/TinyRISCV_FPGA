@@ -196,7 +196,7 @@ tinyriscv_soc_top_joint		tinyriscv_joint(
     // I2C信号（补充完整）
     .io_scl(io_scl),     // IIC SCL引脚（输出）
 	.io_sda_zb(io_sda_zb),
-	.io_sda_wzx(io_sda_wzx),
+	// .io_sda_wzx(io_sda_wzx),
    	// .iic_sda_in(iic_sda_in), // SDA输入数据
   	// .iic_sda_ctrl(iic_sda_ctrl), // SDA方向控制
    	// .iic_sda_out(iic_sda_out), // SDA输出数据

@@ -77,8 +77,7 @@ module RISC_BD_tinyriscv_soc_top_jo_0_0 (
   pwm_out2,
   pwm_out3,
   io_scl,
-  io_sda_zb,
-  io_sda_wzx,
+  io_sda,
   chip_sel
 );
 
@@ -110,8 +109,7 @@ output wire pwm_out1;
 output wire pwm_out2;
 output wire pwm_out3;
 output wire io_scl;
-inout wire io_sda_zb;
-inout wire io_sda_wzx;
+inout wire io_sda;
 input wire chip_sel;
 
   tinyriscv_soc_top_joint inst (
@@ -137,8 +135,7 @@ input wire chip_sel;
     .pwm_out2(pwm_out2),
     .pwm_out3(pwm_out3),
     .io_scl(io_scl),
-    .io_sda_zb(io_sda_zb),
-    .io_sda_wzx(io_sda_wzx),
+    .io_sda(io_sda),
     .chip_sel(chip_sel)
   );
 endmodule
