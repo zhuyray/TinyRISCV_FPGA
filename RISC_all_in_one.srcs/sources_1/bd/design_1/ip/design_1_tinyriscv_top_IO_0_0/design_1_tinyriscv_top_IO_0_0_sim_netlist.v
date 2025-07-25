@@ -1,7 +1,7 @@
 // Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
-// Date        : Fri Jul 25 21:20:55 2025
+// Date        : Fri Jul 25 21:30:33 2025
 // Host        : DESKTOP-FPKSN1P running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode funcsim
 //               c:/Users/zhuyr/Desktop/Vivado-FPGAjoint/RISC_all_in_one/RISC_all_in_one.srcs/sources_1/bd/design_1/ip/design_1_tinyriscv_top_IO_0_0/design_1_tinyriscv_top_IO_0_0_sim_netlist.v
@@ -81,7 +81,7 @@ module design_1_tinyriscv_top_IO_0_0
   wire jtag_TDI;
   wire jtag_TDO;
   wire jtag_TMS;
-  wire n_0_13328;
+  wire n_0_13326;
   wire over;
   wire pwm_out0;
   wire pwm_out1;
@@ -103,9 +103,9 @@ module design_1_tinyriscv_top_IO_0_0
 
   LUT1 #(
     .INIT(2'h1)) 
-    i_13328
+    i_13326
        (.I0(rst),
-        .O(n_0_13328));
+        .O(n_0_13326));
   design_1_tinyriscv_top_IO_0_0_tinyriscv_top_IO inst
        (.O({inst_n_2,inst_n_3,inst_n_4,inst_n_5}),
         .S({\regs[26][28]_i_16_n_0 ,\regs[26][28]_i_17_n_0 ,\regs[26][28]_i_18_n_0 ,\regs[26][28]_i_19_n_0 }),
@@ -157,14 +157,13 @@ endmodule
 
 (* ORIG_REF_NAME = "IIC" *) 
 module design_1_tinyriscv_top_IO_0_0_IIC
-   (iic_sda_in_core,
+   (io_sda_zb,
     chip_sel_0,
     Q,
     s7_data_i,
     \IIC_STATE_reg[31]_0 ,
     \IIC_DATA_OUT_reg[31]_0 ,
     \IIC_DEVICE_ADDR_reg[31]_0 ,
-    io_sda_zb,
     clk,
     p_0_in0,
     chip_sel,
@@ -185,14 +184,13 @@ module design_1_tinyriscv_top_IO_0_0_IIC
     \IIC_STATE_reg[31]_1 ,
     D,
     \IIC_DATA_IN_reg[31]_0 );
-  output iic_sda_in_core;
+  output io_sda_zb;
   output chip_sel_0;
   output [31:0]Q;
   output [0:0]s7_data_i;
   output [30:0]\IIC_STATE_reg[31]_0 ;
   output [31:0]\IIC_DATA_OUT_reg[31]_0 ;
   output [30:0]\IIC_DEVICE_ADDR_reg[31]_0 ;
-  inout io_sda_zb;
   input clk;
   input p_0_in0;
   input chip_sel;
@@ -330,8 +328,6 @@ module design_1_tinyriscv_top_IO_0_0_IIC
   wire i2c_sda_t_i_5_n_0;
   wire i2c_sda_t_i_6_n_0;
   wire iic_sda_ctrl_core;
-  wire iic_sda_in_core;
-  wire iic_sda_oen;
   wire iic_sda_out_core;
   wire [7:1]in9;
   wire io_sda_zb;
@@ -391,7 +387,7 @@ module design_1_tinyriscv_top_IO_0_0_IIC
         .I4(state__0[1]),
         .I5(state__0[2]),
         .O(\FSM_sequential_state[0]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair3" *) 
+  (* SOFT_HLUTNM = "soft_lutpair2" *) 
   LUT5 #(
     .INIT(32'h00000010)) 
     \FSM_sequential_state[0]_i_2__0 
@@ -475,7 +471,7 @@ module design_1_tinyriscv_top_IO_0_0_IIC
         .I4(s7_we_o),
         .I5(\IIC_DATA_IN_reg[0]_0 ),
         .O(\FSM_sequential_state[3]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair7" *) 
+  (* SOFT_HLUTNM = "soft_lutpair6" *) 
   LUT3 #(
     .INIT(8'h04)) 
     \FSM_sequential_state[3]_i_6 
@@ -528,18 +524,6 @@ module design_1_tinyriscv_top_IO_0_0_IIC
         .D(\FSM_sequential_state[3]_i_2_n_0 ),
         .Q(state__0[3]),
         .R(p_0_in0));
-  LUT2 #(
-    .INIT(4'h8)) 
-    \IIC_DATA_IN[0]_i_2 
-       (.I0(io_sda_zb),
-        .I1(iic_sda_oen),
-        .O(iic_sda_in_core));
-  (* SOFT_HLUTNM = "soft_lutpair2" *) 
-  LUT1 #(
-    .INIT(2'h1)) 
-    \IIC_DATA_IN[0]_i_3 
-       (.I0(iic_sda_ctrl_core),
-        .O(iic_sda_oen));
   LUT5 #(
     .INIT(32'h0F880088)) 
     \IIC_DATA_IN[31]_i_1 
@@ -1411,7 +1395,7 @@ module design_1_tinyriscv_top_IO_0_0_IIC
         .I3(clk_count_reg[17]),
         .I4(\clk_count[0]_i_11_n_0 ),
         .O(\clk_count[0]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair7" *) 
+  (* SOFT_HLUTNM = "soft_lutpair6" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \clk_count[0]_i_8 
@@ -1711,7 +1695,6 @@ module design_1_tinyriscv_top_IO_0_0_IIC
         .D(i2c_sda_o_i_1_n_0),
         .Q(iic_sda_out_core),
         .S(p_0_in0));
-  (* SOFT_HLUTNM = "soft_lutpair2" *) 
   LUT5 #(
     .INIT(32'hAABFAA80)) 
     i2c_sda_t_i_1
@@ -1761,7 +1744,7 @@ module design_1_tinyriscv_top_IO_0_0_IIC
         .I4(state__0[0]),
         .I5(clk_count_reg[11]),
         .O(i2c_sda_t_i_5_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair3" *) 
+  (* SOFT_HLUTNM = "soft_lutpair2" *) 
   LUT2 #(
     .INIT(4'h2)) 
     i2c_sda_t_i_6
@@ -1928,7 +1911,7 @@ module design_1_tinyriscv_top_IO_0_0_IIC
         .I1(state__0[2]),
         .I2(state__0[1]),
         .O(\send_data[7]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair6" *) 
+  (* SOFT_HLUTNM = "soft_lutpair4" *) 
   LUT4 #(
     .INIT(16'h0400)) 
     \send_data[7]_i_7 
@@ -1985,7 +1968,7 @@ module design_1_tinyriscv_top_IO_0_0_IIC
         .D(\send_data[7]_i_2_n_0 ),
         .Q(p_1_in),
         .R(p_0_in0));
-  (* SOFT_HLUTNM = "soft_lutpair4" *) 
+  (* SOFT_HLUTNM = "soft_lutpair3" *) 
   LUT4 #(
     .INIT(16'h0014)) 
     \shift_count[0]_i_1 
@@ -1994,7 +1977,7 @@ module design_1_tinyriscv_top_IO_0_0_IIC
         .I2(state__0[2]),
         .I3(\shift_count_reg_n_0_[0] ),
         .O(\shift_count[0]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair4" *) 
+  (* SOFT_HLUTNM = "soft_lutpair3" *) 
   LUT5 #(
     .INIT(32'h00060600)) 
     \shift_count[1]_i_1 
@@ -2051,7 +2034,7 @@ module design_1_tinyriscv_top_IO_0_0_IIC
         .I4(state__0[3]),
         .I5(state__0[2]),
         .O(\shift_count[3]_i_4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair6" *) 
+  (* SOFT_HLUTNM = "soft_lutpair4" *) 
   LUT3 #(
     .INIT(8'h40)) 
     \shift_count[3]_i_5 
@@ -8940,7 +8923,7 @@ module design_1_tinyriscv_top_IO_0_0_Send_ID
   wire \timer_value_reg[0] ;
   wire \timer_value_reg[0]_0 ;
 
-  (* SOFT_HLUTNM = "soft_lutpair633" *) 
+  (* SOFT_HLUTNM = "soft_lutpair632" *) 
   LUT5 #(
     .INIT(32'h62626273)) 
     \FSM_sequential_state[0]_i_1 
@@ -8974,14 +8957,14 @@ module design_1_tinyriscv_top_IO_0_0_Send_ID
         .D(\FSM_sequential_state[1]_i_1_n_0 ),
         .Q(\FSM_sequential_state_reg[1]_0 [1]),
         .R(SR));
-  (* SOFT_HLUTNM = "soft_lutpair635" *) 
+  (* SOFT_HLUTNM = "soft_lutpair634" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \count[0]_i_1__0 
        (.I0(\FSM_sequential_state_reg[1]_0 [0]),
         .I1(\count_reg_n_0_[0] ),
         .O(\count[0]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair635" *) 
+  (* SOFT_HLUTNM = "soft_lutpair634" *) 
   LUT3 #(
     .INIT(8'h28)) 
     \count[1]_i_1__0 
@@ -8989,7 +8972,7 @@ module design_1_tinyriscv_top_IO_0_0_Send_ID
         .I1(\count_reg_n_0_[0] ),
         .I2(\count_reg_n_0_[1] ),
         .O(\count[1]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair634" *) 
+  (* SOFT_HLUTNM = "soft_lutpair633" *) 
   LUT4 #(
     .INIT(16'h7080)) 
     \count[2]_i_1__0 
@@ -9008,7 +8991,7 @@ module design_1_tinyriscv_top_IO_0_0_Send_ID
         .I4(\FSM_sequential_state_reg[1]_0 [1]),
         .I5(\FSM_sequential_state_reg[1]_0 [0]),
         .O(count));
-  (* SOFT_HLUTNM = "soft_lutpair634" *) 
+  (* SOFT_HLUTNM = "soft_lutpair633" *) 
   LUT5 #(
     .INIT(32'h7F008000)) 
     \count[3]_i_2 
@@ -9110,7 +9093,7 @@ module design_1_tinyriscv_top_IO_0_0_Send_ID
         .I4(\mem_wdata_o[2]_i_2_n_0 ),
         .I5(m0_data_o_wzx),
         .O(\mem_wdata_o[2]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair633" *) 
+  (* SOFT_HLUTNM = "soft_lutpair632" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \mem_wdata_o[2]_i_2 
@@ -9425,7 +9408,7 @@ module design_1_tinyriscv_top_IO_0_0_clint
         .D(cause1_out[1]),
         .Q(\cause_reg_n_0_[3] ),
         .R(p_0_in0));
-  (* SOFT_HLUTNM = "soft_lutpair269" *) 
+  (* SOFT_HLUTNM = "soft_lutpair268" *) 
   LUT5 #(
     .INIT(32'hFFFFFFE9)) 
     \csr_state[0]_i_1__0 
@@ -9454,7 +9437,7 @@ module design_1_tinyriscv_top_IO_0_0_clint
         .I4(csr_state[1]),
         .I5(csr_state[0]),
         .O(p_1_in[2]));
-  (* SOFT_HLUTNM = "soft_lutpair271" *) 
+  (* SOFT_HLUTNM = "soft_lutpair270" *) 
   LUT5 #(
     .INIT(32'h00000010)) 
     \csr_state[4]_i_2__0 
@@ -9464,7 +9447,7 @@ module design_1_tinyriscv_top_IO_0_0_clint
         .I3(csr_state[4]),
         .I4(csr_state[3]),
         .O(p_1_in[4]));
-  (* SOFT_HLUTNM = "soft_lutpair272" *) 
+  (* SOFT_HLUTNM = "soft_lutpair271" *) 
   LUT5 #(
     .INIT(32'hFFFFFFFD)) 
     \csr_state[4]_i_4__0 
@@ -9736,7 +9719,7 @@ module design_1_tinyriscv_top_IO_0_0_clint
         .I4(\cause_reg_n_0_[3] ),
         .I5(\csr_state_reg[3]_0 ),
         .O(\data_o[3]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair271" *) 
+  (* SOFT_HLUTNM = "soft_lutpair270" *) 
   LUT5 #(
     .INIT(32'h00000004)) 
     \data_o[3]_i_2__0 
@@ -10914,7 +10897,7 @@ module design_1_tinyriscv_top_IO_0_0_clint
         .D(\int_addr_o_reg[31]_0 [9]),
         .Q(Q[9]),
         .R(p_0_in0));
-  (* SOFT_HLUTNM = "soft_lutpair272" *) 
+  (* SOFT_HLUTNM = "soft_lutpair271" *) 
   LUT5 #(
     .INIT(32'h00010100)) 
     int_assert_o_i_1__0
@@ -10970,7 +10953,7 @@ module design_1_tinyriscv_top_IO_0_0_clint
         .I4(clint_waddr_o[0]),
         .I5(\mstatus_reg[31] ),
         .O(\waddr_o_reg[8]_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair269" *) 
+  (* SOFT_HLUTNM = "soft_lutpair268" *) 
   LUT5 #(
     .INIT(32'h00000004)) 
     \waddr_o[1]_i_1__0 
@@ -10980,7 +10963,7 @@ module design_1_tinyriscv_top_IO_0_0_clint
         .I3(csr_state[2]),
         .I4(csr_state[0]),
         .O(\csr_state_reg[3]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair270" *) 
+  (* SOFT_HLUTNM = "soft_lutpair269" *) 
   LUT5 #(
     .INIT(32'h00000104)) 
     \waddr_o[6]_i_1__0 
@@ -10990,7 +10973,7 @@ module design_1_tinyriscv_top_IO_0_0_clint
         .I3(csr_state[4]),
         .I4(csr_state[3]),
         .O(\waddr_o[6]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair270" *) 
+  (* SOFT_HLUTNM = "soft_lutpair269" *) 
   LUT5 #(
     .INIT(32'h00010112)) 
     \waddr_o[8]_i_1__0 
@@ -11198,7 +11181,7 @@ module design_1_tinyriscv_top_IO_0_0_clint_zb
         .D(cause1_out[1]),
         .Q(\cause_reg_n_0_[3] ),
         .R(SR));
-  (* SOFT_HLUTNM = "soft_lutpair679" *) 
+  (* SOFT_HLUTNM = "soft_lutpair678" *) 
   LUT5 #(
     .INIT(32'hFFFFFFE9)) 
     \csr_state[0]_i_1 
@@ -11217,7 +11200,7 @@ module design_1_tinyriscv_top_IO_0_0_clint_zb
         .I3(csr_state[0]),
         .I4(csr_state[1]),
         .O(p_1_in[1]));
-  (* SOFT_HLUTNM = "soft_lutpair677" *) 
+  (* SOFT_HLUTNM = "soft_lutpair676" *) 
   LUT5 #(
     .INIT(32'h00000004)) 
     \csr_state[4]_i_2 
@@ -11227,7 +11210,7 @@ module design_1_tinyriscv_top_IO_0_0_clint_zb
         .I3(csr_state[2]),
         .I4(csr_state[4]),
         .O(p_1_in[4]));
-  (* SOFT_HLUTNM = "soft_lutpair677" *) 
+  (* SOFT_HLUTNM = "soft_lutpair676" *) 
   LUT5 #(
     .INIT(32'hFFFFFFFD)) 
     \csr_state[4]_i_3 
@@ -11499,7 +11482,7 @@ module design_1_tinyriscv_top_IO_0_0_clint_zb
         .I4(\cause_reg_n_0_[3] ),
         .I5(\csr_state_reg[2]_0 ),
         .O(\data_o[3]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair678" *) 
+  (* SOFT_HLUTNM = "soft_lutpair677" *) 
   LUT5 #(
     .INIT(32'h00010000)) 
     \data_o[3]_i_2 
@@ -12133,7 +12116,7 @@ module design_1_tinyriscv_top_IO_0_0_clint_zb
         .D(\int_addr_o_reg[31]_1 [9]),
         .Q(\int_addr_o_reg[31]_0 [9]),
         .R(SR));
-  (* SOFT_HLUTNM = "soft_lutpair678" *) 
+  (* SOFT_HLUTNM = "soft_lutpair677" *) 
   LUT5 #(
     .INIT(32'h00000110)) 
     int_assert_o_i_1
@@ -12196,7 +12179,7 @@ module design_1_tinyriscv_top_IO_0_0_clint_zb
         .I4(clint_waddr_o[1]),
         .I5(clint_waddr_o[0]),
         .O(\waddr_o_reg[8]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair679" *) 
+  (* SOFT_HLUTNM = "soft_lutpair678" *) 
   LUT5 #(
     .INIT(32'h00000004)) 
     \waddr_o[1]_i_1 
@@ -12206,7 +12189,7 @@ module design_1_tinyriscv_top_IO_0_0_clint_zb
         .I3(csr_state[0]),
         .I4(csr_state[1]),
         .O(\csr_state_reg[2]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair680" *) 
+  (* SOFT_HLUTNM = "soft_lutpair679" *) 
   LUT5 #(
     .INIT(32'h00010100)) 
     \waddr_o[6]_i_1 
@@ -12216,7 +12199,7 @@ module design_1_tinyriscv_top_IO_0_0_clint_zb
         .I3(csr_state[4]),
         .I4(csr_state[2]),
         .O(\waddr_o[6]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair680" *) 
+  (* SOFT_HLUTNM = "soft_lutpair679" *) 
   LUT5 #(
     .INIT(32'h00000116)) 
     \waddr_o[8]_i_1 
@@ -19181,14 +19164,14 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I4(busy_o_i_3__0_n_0),
         .I5(div_busy_o),
         .O(busy_o_i_1__0_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair279" *) 
+  (* SOFT_HLUTNM = "soft_lutpair278" *) 
   LUT2 #(
     .INIT(4'hE)) 
     busy_o_i_2__0
        (.I0(state[3]),
         .I1(Q),
         .O(busy_o_i_2__0_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair273" *) 
+  (* SOFT_HLUTNM = "soft_lutpair272" *) 
   LUT5 #(
     .INIT(32'h0003031C)) 
     busy_o_i_3__0
@@ -19204,161 +19187,161 @@ module design_1_tinyriscv_top_IO_0_0_div
         .D(busy_o_i_1__0_n_0),
         .Q(div_busy_o),
         .R(p_0_in0));
-  (* SOFT_HLUTNM = "soft_lutpair306" *) 
+  (* SOFT_HLUTNM = "soft_lutpair305" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[0]_i_1__1 
        (.I0(Q),
         .I1(\count_reg_n_0_[1] ),
         .O(count[0]));
-  (* SOFT_HLUTNM = "soft_lutpair275" *) 
+  (* SOFT_HLUTNM = "soft_lutpair274" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[10]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[11] ),
         .O(count[10]));
-  (* SOFT_HLUTNM = "soft_lutpair297" *) 
+  (* SOFT_HLUTNM = "soft_lutpair296" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[11]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[12] ),
         .O(count[11]));
-  (* SOFT_HLUTNM = "soft_lutpair296" *) 
+  (* SOFT_HLUTNM = "soft_lutpair295" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[12]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[13] ),
         .O(count[12]));
-  (* SOFT_HLUTNM = "soft_lutpair295" *) 
+  (* SOFT_HLUTNM = "soft_lutpair294" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[13]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[14] ),
         .O(count[13]));
-  (* SOFT_HLUTNM = "soft_lutpair294" *) 
+  (* SOFT_HLUTNM = "soft_lutpair293" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[14]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[15] ),
         .O(count[14]));
-  (* SOFT_HLUTNM = "soft_lutpair293" *) 
+  (* SOFT_HLUTNM = "soft_lutpair292" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[15]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[16] ),
         .O(count[15]));
-  (* SOFT_HLUTNM = "soft_lutpair292" *) 
+  (* SOFT_HLUTNM = "soft_lutpair291" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[16]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[17] ),
         .O(count[16]));
-  (* SOFT_HLUTNM = "soft_lutpair291" *) 
+  (* SOFT_HLUTNM = "soft_lutpair290" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[17]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[18] ),
         .O(count[17]));
-  (* SOFT_HLUTNM = "soft_lutpair290" *) 
+  (* SOFT_HLUTNM = "soft_lutpair289" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[18]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[19] ),
         .O(count[18]));
-  (* SOFT_HLUTNM = "soft_lutpair289" *) 
+  (* SOFT_HLUTNM = "soft_lutpair288" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[19]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[20] ),
         .O(count[19]));
-  (* SOFT_HLUTNM = "soft_lutpair305" *) 
+  (* SOFT_HLUTNM = "soft_lutpair304" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[1]_i_1__1 
        (.I0(Q),
         .I1(\count_reg_n_0_[2] ),
         .O(count[1]));
-  (* SOFT_HLUTNM = "soft_lutpair288" *) 
+  (* SOFT_HLUTNM = "soft_lutpair287" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[20]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[21] ),
         .O(count[20]));
-  (* SOFT_HLUTNM = "soft_lutpair287" *) 
+  (* SOFT_HLUTNM = "soft_lutpair286" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[21]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[22] ),
         .O(count[21]));
-  (* SOFT_HLUTNM = "soft_lutpair286" *) 
+  (* SOFT_HLUTNM = "soft_lutpair285" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[22]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[23] ),
         .O(count[22]));
-  (* SOFT_HLUTNM = "soft_lutpair285" *) 
+  (* SOFT_HLUTNM = "soft_lutpair284" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[23]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[24] ),
         .O(count[23]));
-  (* SOFT_HLUTNM = "soft_lutpair284" *) 
+  (* SOFT_HLUTNM = "soft_lutpair283" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[24]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[25] ),
         .O(count[24]));
-  (* SOFT_HLUTNM = "soft_lutpair283" *) 
+  (* SOFT_HLUTNM = "soft_lutpair282" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[25]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[26] ),
         .O(count[25]));
-  (* SOFT_HLUTNM = "soft_lutpair277" *) 
+  (* SOFT_HLUTNM = "soft_lutpair276" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[26]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[27] ),
         .O(count[26]));
-  (* SOFT_HLUTNM = "soft_lutpair282" *) 
+  (* SOFT_HLUTNM = "soft_lutpair281" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[27]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[28] ),
         .O(count[27]));
-  (* SOFT_HLUTNM = "soft_lutpair281" *) 
+  (* SOFT_HLUTNM = "soft_lutpair280" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[28]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[29] ),
         .O(count[28]));
-  (* SOFT_HLUTNM = "soft_lutpair280" *) 
+  (* SOFT_HLUTNM = "soft_lutpair279" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[29]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[30] ),
         .O(count[29]));
-  (* SOFT_HLUTNM = "soft_lutpair276" *) 
+  (* SOFT_HLUTNM = "soft_lutpair275" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[2]_i_1__1 
@@ -19375,7 +19358,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I4(state[3]),
         .I5(ex_div_start_o),
         .O(\count[30]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair274" *) 
+  (* SOFT_HLUTNM = "soft_lutpair273" *) 
   LUT5 #(
     .INIT(32'h00000008)) 
     \count[30]_i_2__0 
@@ -19385,49 +19368,49 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I3(state[0]),
         .I4(Q),
         .O(invert_result));
-  (* SOFT_HLUTNM = "soft_lutpair304" *) 
+  (* SOFT_HLUTNM = "soft_lutpair303" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[3]_i_1__1 
        (.I0(Q),
         .I1(\count_reg_n_0_[4] ),
         .O(count[3]));
-  (* SOFT_HLUTNM = "soft_lutpair303" *) 
+  (* SOFT_HLUTNM = "soft_lutpair302" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[4]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[5] ),
         .O(count[4]));
-  (* SOFT_HLUTNM = "soft_lutpair302" *) 
+  (* SOFT_HLUTNM = "soft_lutpair301" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[5]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[6] ),
         .O(count[5]));
-  (* SOFT_HLUTNM = "soft_lutpair301" *) 
+  (* SOFT_HLUTNM = "soft_lutpair300" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[6]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[7] ),
         .O(count[6]));
-  (* SOFT_HLUTNM = "soft_lutpair300" *) 
+  (* SOFT_HLUTNM = "soft_lutpair299" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[7]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[8] ),
         .O(count[7]));
-  (* SOFT_HLUTNM = "soft_lutpair299" *) 
+  (* SOFT_HLUTNM = "soft_lutpair298" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[8]_i_1__0 
        (.I0(Q),
         .I1(\count_reg_n_0_[9] ),
         .O(count[8]));
-  (* SOFT_HLUTNM = "soft_lutpair298" *) 
+  (* SOFT_HLUTNM = "soft_lutpair297" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[9]_i_1__0 
@@ -19827,77 +19810,77 @@ module design_1_tinyriscv_top_IO_0_0_div
         .D(div_remain[9]),
         .Q(\div_remain_reg_n_0_[9] ),
         .R(p_0_in0));
-  (* SOFT_HLUTNM = "soft_lutpair278" *) 
+  (* SOFT_HLUTNM = "soft_lutpair277" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[0]_i_1__0 
        (.I0(minuend_ge_divisor),
         .I1(Q),
         .O(div_result[0]));
-  (* SOFT_HLUTNM = "soft_lutpair322" *) 
+  (* SOFT_HLUTNM = "soft_lutpair321" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[10]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[9] ),
         .O(div_result[10]));
-  (* SOFT_HLUTNM = "soft_lutpair322" *) 
+  (* SOFT_HLUTNM = "soft_lutpair321" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[11]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[10] ),
         .O(div_result[11]));
-  (* SOFT_HLUTNM = "soft_lutpair321" *) 
+  (* SOFT_HLUTNM = "soft_lutpair320" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[12]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[11] ),
         .O(div_result[12]));
-  (* SOFT_HLUTNM = "soft_lutpair321" *) 
+  (* SOFT_HLUTNM = "soft_lutpair320" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[13]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[12] ),
         .O(div_result[13]));
-  (* SOFT_HLUTNM = "soft_lutpair320" *) 
+  (* SOFT_HLUTNM = "soft_lutpair319" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[14]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[13] ),
         .O(div_result[14]));
-  (* SOFT_HLUTNM = "soft_lutpair320" *) 
+  (* SOFT_HLUTNM = "soft_lutpair319" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[15]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[14] ),
         .O(div_result[15]));
-  (* SOFT_HLUTNM = "soft_lutpair319" *) 
+  (* SOFT_HLUTNM = "soft_lutpair318" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[16]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[15] ),
         .O(div_result[16]));
-  (* SOFT_HLUTNM = "soft_lutpair319" *) 
+  (* SOFT_HLUTNM = "soft_lutpair318" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[17]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[16] ),
         .O(div_result[17]));
-  (* SOFT_HLUTNM = "soft_lutpair318" *) 
+  (* SOFT_HLUTNM = "soft_lutpair317" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[18]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[17] ),
         .O(div_result[18]));
-  (* SOFT_HLUTNM = "soft_lutpair318" *) 
+  (* SOFT_HLUTNM = "soft_lutpair317" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[19]_i_1__0 
@@ -19910,140 +19893,140 @@ module design_1_tinyriscv_top_IO_0_0_div
        (.I0(Q),
         .I1(\div_result_reg_n_0_[0] ),
         .O(div_result[1]));
-  (* SOFT_HLUTNM = "soft_lutpair317" *) 
+  (* SOFT_HLUTNM = "soft_lutpair316" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[20]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[19] ),
         .O(div_result[20]));
-  (* SOFT_HLUTNM = "soft_lutpair317" *) 
+  (* SOFT_HLUTNM = "soft_lutpair316" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[21]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[20] ),
         .O(div_result[21]));
-  (* SOFT_HLUTNM = "soft_lutpair316" *) 
+  (* SOFT_HLUTNM = "soft_lutpair315" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[22]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[21] ),
         .O(div_result[22]));
-  (* SOFT_HLUTNM = "soft_lutpair316" *) 
+  (* SOFT_HLUTNM = "soft_lutpair315" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[23]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[22] ),
         .O(div_result[23]));
-  (* SOFT_HLUTNM = "soft_lutpair315" *) 
+  (* SOFT_HLUTNM = "soft_lutpair314" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[24]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[23] ),
         .O(div_result[24]));
-  (* SOFT_HLUTNM = "soft_lutpair315" *) 
+  (* SOFT_HLUTNM = "soft_lutpair314" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[25]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[24] ),
         .O(div_result[25]));
-  (* SOFT_HLUTNM = "soft_lutpair314" *) 
+  (* SOFT_HLUTNM = "soft_lutpair313" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[26]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[25] ),
         .O(div_result[26]));
-  (* SOFT_HLUTNM = "soft_lutpair314" *) 
+  (* SOFT_HLUTNM = "soft_lutpair313" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[27]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[26] ),
         .O(div_result[27]));
-  (* SOFT_HLUTNM = "soft_lutpair313" *) 
+  (* SOFT_HLUTNM = "soft_lutpair312" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[28]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[27] ),
         .O(div_result[28]));
-  (* SOFT_HLUTNM = "soft_lutpair313" *) 
+  (* SOFT_HLUTNM = "soft_lutpair312" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[29]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[28] ),
         .O(div_result[29]));
-  (* SOFT_HLUTNM = "soft_lutpair326" *) 
+  (* SOFT_HLUTNM = "soft_lutpair325" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[2]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[1] ),
         .O(div_result[2]));
-  (* SOFT_HLUTNM = "soft_lutpair308" *) 
+  (* SOFT_HLUTNM = "soft_lutpair307" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[30]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[29] ),
         .O(div_result[30]));
-  (* SOFT_HLUTNM = "soft_lutpair307" *) 
+  (* SOFT_HLUTNM = "soft_lutpair306" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[31]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[30] ),
         .O(div_result[31]));
-  (* SOFT_HLUTNM = "soft_lutpair326" *) 
+  (* SOFT_HLUTNM = "soft_lutpair325" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[3]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[2] ),
         .O(div_result[3]));
-  (* SOFT_HLUTNM = "soft_lutpair325" *) 
+  (* SOFT_HLUTNM = "soft_lutpair324" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[4]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[3] ),
         .O(div_result[4]));
-  (* SOFT_HLUTNM = "soft_lutpair325" *) 
+  (* SOFT_HLUTNM = "soft_lutpair324" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[5]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[4] ),
         .O(div_result[5]));
-  (* SOFT_HLUTNM = "soft_lutpair324" *) 
+  (* SOFT_HLUTNM = "soft_lutpair323" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[6]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[5] ),
         .O(div_result[6]));
-  (* SOFT_HLUTNM = "soft_lutpair324" *) 
+  (* SOFT_HLUTNM = "soft_lutpair323" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[7]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[6] ),
         .O(div_result[7]));
-  (* SOFT_HLUTNM = "soft_lutpair323" *) 
+  (* SOFT_HLUTNM = "soft_lutpair322" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[8]_i_1__0 
        (.I0(Q),
         .I1(\div_result_reg_n_0_[7] ),
         .O(div_result[8]));
-  (* SOFT_HLUTNM = "soft_lutpair323" *) 
+  (* SOFT_HLUTNM = "soft_lutpair322" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[9]_i_1__0 
@@ -20600,14 +20583,14 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I4(Q),
         .I5(in16[31]),
         .O(dividend_r[31]));
-  (* SOFT_HLUTNM = "soft_lutpair310" *) 
+  (* SOFT_HLUTNM = "soft_lutpair309" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \dividend_r[31]_i_3__0 
        (.I0(\op_r_reg_n_0_[0] ),
         .I1(\op_r_reg_n_0_[2] ),
         .O(\dividend_r[31]_i_3__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair273" *) 
+  (* SOFT_HLUTNM = "soft_lutpair272" *) 
   LUT5 #(
     .INIT(32'h00000020)) 
     \dividend_r[31]_i_4__0 
@@ -21304,7 +21287,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(state[0]),
         .I3(in19[31]),
         .O(divisor_r[31]));
-  (* SOFT_HLUTNM = "soft_lutpair274" *) 
+  (* SOFT_HLUTNM = "soft_lutpair273" *) 
   LUT4 #(
     .INIT(16'hFEFF)) 
     \divisor_r[31]_i_3__0 
@@ -21709,7 +21692,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I4(state[1]),
         .I5(in16[31]),
         .O(minuend));
-  (* SOFT_HLUTNM = "soft_lutpair288" *) 
+  (* SOFT_HLUTNM = "soft_lutpair287" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[10]_i_1__0 
@@ -21718,7 +21701,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(minuend_ge_divisor),
         .I3(\minuend_reg[12]_i_2__0_n_6 ),
         .O(div_remain[9]));
-  (* SOFT_HLUTNM = "soft_lutpair289" *) 
+  (* SOFT_HLUTNM = "soft_lutpair288" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[11]_i_1__0 
@@ -21727,7 +21710,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(minuend_ge_divisor),
         .I3(\minuend_reg[12]_i_2__0_n_5 ),
         .O(div_remain[10]));
-  (* SOFT_HLUTNM = "soft_lutpair290" *) 
+  (* SOFT_HLUTNM = "soft_lutpair289" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[12]_i_1__0 
@@ -21760,7 +21743,7 @@ module design_1_tinyriscv_top_IO_0_0_div
        (.I0(\minuend_reg_n_0_[8] ),
         .I1(\divisor_r_reg_n_0_[8] ),
         .O(\minuend[12]_i_6__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair291" *) 
+  (* SOFT_HLUTNM = "soft_lutpair290" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[13]_i_1__0 
@@ -21769,7 +21752,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(minuend_ge_divisor),
         .I3(\minuend_reg[16]_i_2__0_n_7 ),
         .O(div_remain[12]));
-  (* SOFT_HLUTNM = "soft_lutpair292" *) 
+  (* SOFT_HLUTNM = "soft_lutpair291" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[14]_i_1__0 
@@ -21778,7 +21761,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(minuend_ge_divisor),
         .I3(\minuend_reg[16]_i_2__0_n_6 ),
         .O(div_remain[13]));
-  (* SOFT_HLUTNM = "soft_lutpair293" *) 
+  (* SOFT_HLUTNM = "soft_lutpair292" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[15]_i_1__0 
@@ -21787,7 +21770,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(minuend_ge_divisor),
         .I3(\minuend_reg[16]_i_2__0_n_5 ),
         .O(div_remain[14]));
-  (* SOFT_HLUTNM = "soft_lutpair278" *) 
+  (* SOFT_HLUTNM = "soft_lutpair277" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[16]_i_1__0 
@@ -21820,7 +21803,7 @@ module design_1_tinyriscv_top_IO_0_0_div
        (.I0(\minuend_reg_n_0_[12] ),
         .I1(\divisor_r_reg_n_0_[12] ),
         .O(\minuend[16]_i_6__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair294" *) 
+  (* SOFT_HLUTNM = "soft_lutpair293" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[17]_i_1__0 
@@ -21829,7 +21812,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(minuend_ge_divisor),
         .I3(\minuend_reg[20]_i_2__0_n_7 ),
         .O(div_remain[16]));
-  (* SOFT_HLUTNM = "soft_lutpair296" *) 
+  (* SOFT_HLUTNM = "soft_lutpair295" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[18]_i_1__0 
@@ -21838,7 +21821,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(minuend_ge_divisor),
         .I3(\minuend_reg[20]_i_2__0_n_6 ),
         .O(div_remain[17]));
-  (* SOFT_HLUTNM = "soft_lutpair297" *) 
+  (* SOFT_HLUTNM = "soft_lutpair296" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[19]_i_1__0 
@@ -21847,7 +21830,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(minuend_ge_divisor),
         .I3(\minuend_reg[20]_i_2__0_n_5 ),
         .O(div_remain[18]));
-  (* SOFT_HLUTNM = "soft_lutpair279" *) 
+  (* SOFT_HLUTNM = "soft_lutpair278" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[1]_i_1__0 
@@ -21856,7 +21839,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(minuend_ge_divisor),
         .I3(\minuend_reg[4]_i_2__0_n_7 ),
         .O(div_remain[0]));
-  (* SOFT_HLUTNM = "soft_lutpair298" *) 
+  (* SOFT_HLUTNM = "soft_lutpair297" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[20]_i_1__0 
@@ -21889,7 +21872,7 @@ module design_1_tinyriscv_top_IO_0_0_div
        (.I0(\minuend_reg_n_0_[16] ),
         .I1(\divisor_r_reg_n_0_[16] ),
         .O(\minuend[20]_i_6__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair299" *) 
+  (* SOFT_HLUTNM = "soft_lutpair298" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[21]_i_1__0 
@@ -21898,7 +21881,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(minuend_ge_divisor),
         .I3(\minuend_reg[24]_i_2__0_n_7 ),
         .O(div_remain[20]));
-  (* SOFT_HLUTNM = "soft_lutpair300" *) 
+  (* SOFT_HLUTNM = "soft_lutpair299" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[22]_i_1__0 
@@ -21907,7 +21890,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(minuend_ge_divisor),
         .I3(\minuend_reg[24]_i_2__0_n_6 ),
         .O(div_remain[21]));
-  (* SOFT_HLUTNM = "soft_lutpair301" *) 
+  (* SOFT_HLUTNM = "soft_lutpair300" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[23]_i_1__0 
@@ -21916,7 +21899,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(minuend_ge_divisor),
         .I3(\minuend_reg[24]_i_2__0_n_5 ),
         .O(div_remain[22]));
-  (* SOFT_HLUTNM = "soft_lutpair302" *) 
+  (* SOFT_HLUTNM = "soft_lutpair301" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[24]_i_1__0 
@@ -21949,7 +21932,7 @@ module design_1_tinyriscv_top_IO_0_0_div
        (.I0(\minuend_reg_n_0_[20] ),
         .I1(\divisor_r_reg_n_0_[20] ),
         .O(\minuend[24]_i_6__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair303" *) 
+  (* SOFT_HLUTNM = "soft_lutpair302" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[25]_i_1__0 
@@ -21958,7 +21941,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(minuend_ge_divisor),
         .I3(\minuend_reg[28]_i_2__0_n_7 ),
         .O(div_remain[24]));
-  (* SOFT_HLUTNM = "soft_lutpair295" *) 
+  (* SOFT_HLUTNM = "soft_lutpair294" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[26]_i_1__0 
@@ -21967,7 +21950,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(minuend_ge_divisor),
         .I3(\minuend_reg[28]_i_2__0_n_6 ),
         .O(div_remain[25]));
-  (* SOFT_HLUTNM = "soft_lutpair304" *) 
+  (* SOFT_HLUTNM = "soft_lutpair303" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[27]_i_1__0 
@@ -21976,7 +21959,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(minuend_ge_divisor),
         .I3(\minuend_reg[28]_i_2__0_n_5 ),
         .O(div_remain[26]));
-  (* SOFT_HLUTNM = "soft_lutpair306" *) 
+  (* SOFT_HLUTNM = "soft_lutpair305" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[28]_i_1__0 
@@ -22009,7 +21992,7 @@ module design_1_tinyriscv_top_IO_0_0_div
        (.I0(\minuend_reg_n_0_[24] ),
         .I1(\divisor_r_reg_n_0_[24] ),
         .O(\minuend[28]_i_6__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair307" *) 
+  (* SOFT_HLUTNM = "soft_lutpair306" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[29]_i_1__0 
@@ -22018,7 +22001,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(minuend_ge_divisor),
         .I3(\minuend_reg[31]_i_4__0_n_7 ),
         .O(div_remain[28]));
-  (* SOFT_HLUTNM = "soft_lutpair280" *) 
+  (* SOFT_HLUTNM = "soft_lutpair279" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[2]_i_1__0 
@@ -22027,7 +22010,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(minuend_ge_divisor),
         .I3(\minuend_reg[4]_i_2__0_n_6 ),
         .O(div_remain[1]));
-  (* SOFT_HLUTNM = "soft_lutpair308" *) 
+  (* SOFT_HLUTNM = "soft_lutpair307" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[30]_i_1__0 
@@ -22179,7 +22162,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(\divisor_r_reg_n_0_[13] ),
         .I3(\minuend_reg_n_0_[13] ),
         .O(\minuend[31]_i_29__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair305" *) 
+  (* SOFT_HLUTNM = "soft_lutpair304" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[31]_i_2__0 
@@ -22332,7 +22315,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(\divisor_r_reg_n_0_[25] ),
         .I3(\minuend_reg_n_0_[25] ),
         .O(\minuend[31]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair281" *) 
+  (* SOFT_HLUTNM = "soft_lutpair280" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[3]_i_1__0 
@@ -22341,7 +22324,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(minuend_ge_divisor),
         .I3(\minuend_reg[4]_i_2__0_n_5 ),
         .O(div_remain[2]));
-  (* SOFT_HLUTNM = "soft_lutpair282" *) 
+  (* SOFT_HLUTNM = "soft_lutpair281" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[4]_i_1__0 
@@ -22374,7 +22357,7 @@ module design_1_tinyriscv_top_IO_0_0_div
        (.I0(\minuend_reg_n_0_[0] ),
         .I1(\divisor_r_reg_n_0_[0] ),
         .O(\minuend[4]_i_6__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair283" *) 
+  (* SOFT_HLUTNM = "soft_lutpair282" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[5]_i_1__0 
@@ -22383,7 +22366,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(minuend_ge_divisor),
         .I3(\minuend_reg[8]_i_2__0_n_7 ),
         .O(div_remain[4]));
-  (* SOFT_HLUTNM = "soft_lutpair284" *) 
+  (* SOFT_HLUTNM = "soft_lutpair283" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[6]_i_1__0 
@@ -22392,7 +22375,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(minuend_ge_divisor),
         .I3(\minuend_reg[8]_i_2__0_n_6 ),
         .O(div_remain[5]));
-  (* SOFT_HLUTNM = "soft_lutpair285" *) 
+  (* SOFT_HLUTNM = "soft_lutpair284" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[7]_i_1__0 
@@ -22401,7 +22384,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(minuend_ge_divisor),
         .I3(\minuend_reg[8]_i_2__0_n_5 ),
         .O(div_remain[6]));
-  (* SOFT_HLUTNM = "soft_lutpair286" *) 
+  (* SOFT_HLUTNM = "soft_lutpair285" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[8]_i_1__0 
@@ -22434,7 +22417,7 @@ module design_1_tinyriscv_top_IO_0_0_div
        (.I0(\minuend_reg_n_0_[4] ),
         .I1(\divisor_r_reg_n_0_[4] ),
         .O(\minuend[8]_i_6__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair287" *) 
+  (* SOFT_HLUTNM = "soft_lutpair286" *) 
   LUT4 #(
     .INIT(16'hC808)) 
     \minuend[9]_i_1__0 
@@ -22745,35 +22728,35 @@ module design_1_tinyriscv_top_IO_0_0_div
         .D(\op_r_reg[2]_0 [2]),
         .Q(\op_r_reg_n_0_[2] ),
         .R(p_0_in0));
-  (* SOFT_HLUTNM = "soft_lutpair311" *) 
+  (* SOFT_HLUTNM = "soft_lutpair310" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \qout_r[12]_i_5 
        (.I0(\result_o_reg[31]_0 [12]),
         .I1(\qout_r_reg[14] ),
         .O(\result_o_reg[12]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair312" *) 
+  (* SOFT_HLUTNM = "soft_lutpair311" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \qout_r[13]_i_5__0 
        (.I0(\result_o_reg[31]_0 [13]),
         .I1(\qout_r_reg[14] ),
         .O(\result_o_reg[13]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair312" *) 
+  (* SOFT_HLUTNM = "soft_lutpair311" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \qout_r[14]_i_3__2 
        (.I0(\result_o_reg[31]_0 [14]),
         .I1(\qout_r_reg[14] ),
         .O(\result_o_reg[14]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair311" *) 
+  (* SOFT_HLUTNM = "soft_lutpair310" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \qout_r[15]_i_5__0 
        (.I0(\result_o_reg[31]_0 [15]),
         .I1(\qout_r_reg[14] ),
         .O(\result_o_reg[15]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair309" *) 
+  (* SOFT_HLUTNM = "soft_lutpair308" *) 
   LUT3 #(
     .INIT(8'h02)) 
     ready_o_i_1__0
@@ -22827,14 +22810,14 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I4(\state[2]_i_3__0_n_0 ),
         .I5(in16[1]),
         .O(result_o1_in[0]));
-  (* SOFT_HLUTNM = "soft_lutpair309" *) 
+  (* SOFT_HLUTNM = "soft_lutpair308" *) 
   LUT2 #(
     .INIT(4'h7)) 
     \result_o[0]_i_2__0 
        (.I0(state[3]),
         .I1(ex_div_start_o),
         .O(\result_o[0]_i_2__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair310" *) 
+  (* SOFT_HLUTNM = "soft_lutpair309" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \result_o[0]_i_3__0 
@@ -24251,7 +24234,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I3(\count_reg_n_0_[7] ),
         .I4(\state[3]_i_11__0_n_0 ),
         .O(\state[3]_i_10__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair276" *) 
+  (* SOFT_HLUTNM = "soft_lutpair275" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \state[3]_i_11__0 
@@ -24289,7 +24272,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I3(\count_reg_n_0_[22] ),
         .I4(\state[3]_i_8__0_n_0 ),
         .O(\state[3]_i_5__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair277" *) 
+  (* SOFT_HLUTNM = "soft_lutpair276" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \state[3]_i_6__0 
@@ -24316,7 +24299,7 @@ module design_1_tinyriscv_top_IO_0_0_div
         .I2(\count_reg_n_0_[17] ),
         .I3(\count_reg_n_0_[18] ),
         .O(\state[3]_i_8__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair275" *) 
+  (* SOFT_HLUTNM = "soft_lutpair274" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \state[3]_i_9__0 
@@ -25035,14 +25018,14 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I4(busy_o_i_3_n_0),
         .I5(div_busy_o),
         .O(busy_o_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair690" *) 
+  (* SOFT_HLUTNM = "soft_lutpair689" *) 
   LUT2 #(
     .INIT(4'h1)) 
     busy_o_i_2
        (.I0(state[2]),
         .I1(state[3]),
         .O(busy_o_i_2_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair681" *) 
+  (* SOFT_HLUTNM = "soft_lutpair680" *) 
   LUT5 #(
     .INIT(32'h01060116)) 
     busy_o_i_3
@@ -25058,161 +25041,161 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .D(busy_o_i_1_n_0),
         .Q(div_busy_o),
         .R(SR));
-  (* SOFT_HLUTNM = "soft_lutpair717" *) 
+  (* SOFT_HLUTNM = "soft_lutpair716" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[0]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[1] ),
         .O(count[0]));
-  (* SOFT_HLUTNM = "soft_lutpair708" *) 
+  (* SOFT_HLUTNM = "soft_lutpair707" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[10]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[11] ),
         .O(count[10]));
-  (* SOFT_HLUTNM = "soft_lutpair707" *) 
+  (* SOFT_HLUTNM = "soft_lutpair706" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[11]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[12] ),
         .O(count[11]));
-  (* SOFT_HLUTNM = "soft_lutpair706" *) 
+  (* SOFT_HLUTNM = "soft_lutpair705" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[12]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[13] ),
         .O(count[12]));
-  (* SOFT_HLUTNM = "soft_lutpair685" *) 
+  (* SOFT_HLUTNM = "soft_lutpair684" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[13]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[14] ),
         .O(count[13]));
-  (* SOFT_HLUTNM = "soft_lutpair705" *) 
+  (* SOFT_HLUTNM = "soft_lutpair704" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[14]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[15] ),
         .O(count[14]));
-  (* SOFT_HLUTNM = "soft_lutpair704" *) 
+  (* SOFT_HLUTNM = "soft_lutpair703" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[15]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[16] ),
         .O(count[15]));
-  (* SOFT_HLUTNM = "soft_lutpair703" *) 
+  (* SOFT_HLUTNM = "soft_lutpair702" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[16]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[17] ),
         .O(count[16]));
-  (* SOFT_HLUTNM = "soft_lutpair702" *) 
+  (* SOFT_HLUTNM = "soft_lutpair701" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[17]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[18] ),
         .O(count[17]));
-  (* SOFT_HLUTNM = "soft_lutpair701" *) 
+  (* SOFT_HLUTNM = "soft_lutpair700" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[18]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[19] ),
         .O(count[18]));
-  (* SOFT_HLUTNM = "soft_lutpair700" *) 
+  (* SOFT_HLUTNM = "soft_lutpair699" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[19]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[20] ),
         .O(count[19]));
-  (* SOFT_HLUTNM = "soft_lutpair716" *) 
+  (* SOFT_HLUTNM = "soft_lutpair715" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[1]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[2] ),
         .O(count[1]));
-  (* SOFT_HLUTNM = "soft_lutpair699" *) 
+  (* SOFT_HLUTNM = "soft_lutpair698" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[20]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[21] ),
         .O(count[20]));
-  (* SOFT_HLUTNM = "soft_lutpair686" *) 
+  (* SOFT_HLUTNM = "soft_lutpair685" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[21]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[22] ),
         .O(count[21]));
-  (* SOFT_HLUTNM = "soft_lutpair698" *) 
+  (* SOFT_HLUTNM = "soft_lutpair697" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[22]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[23] ),
         .O(count[22]));
-  (* SOFT_HLUTNM = "soft_lutpair697" *) 
+  (* SOFT_HLUTNM = "soft_lutpair696" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[23]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[24] ),
         .O(count[23]));
-  (* SOFT_HLUTNM = "soft_lutpair696" *) 
+  (* SOFT_HLUTNM = "soft_lutpair695" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[24]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[25] ),
         .O(count[24]));
-  (* SOFT_HLUTNM = "soft_lutpair687" *) 
+  (* SOFT_HLUTNM = "soft_lutpair686" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[25]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[26] ),
         .O(count[25]));
-  (* SOFT_HLUTNM = "soft_lutpair695" *) 
+  (* SOFT_HLUTNM = "soft_lutpair694" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[26]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[27] ),
         .O(count[26]));
-  (* SOFT_HLUTNM = "soft_lutpair694" *) 
+  (* SOFT_HLUTNM = "soft_lutpair693" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[27]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[28] ),
         .O(count[27]));
-  (* SOFT_HLUTNM = "soft_lutpair693" *) 
+  (* SOFT_HLUTNM = "soft_lutpair692" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[28]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[29] ),
         .O(count[28]));
-  (* SOFT_HLUTNM = "soft_lutpair692" *) 
+  (* SOFT_HLUTNM = "soft_lutpair691" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[29]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[30] ),
         .O(count[29]));
-  (* SOFT_HLUTNM = "soft_lutpair715" *) 
+  (* SOFT_HLUTNM = "soft_lutpair714" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[2]_i_1 
@@ -25229,7 +25212,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I4(state[1]),
         .I5(state[0]),
         .O(\count[30]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair683" *) 
+  (* SOFT_HLUTNM = "soft_lutpair682" *) 
   LUT5 #(
     .INIT(32'h00000008)) 
     \count[30]_i_2 
@@ -25239,49 +25222,49 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I3(state[2]),
         .I4(state[0]),
         .O(invert_result));
-  (* SOFT_HLUTNM = "soft_lutpair714" *) 
+  (* SOFT_HLUTNM = "soft_lutpair713" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[3]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[4] ),
         .O(count[3]));
-  (* SOFT_HLUTNM = "soft_lutpair713" *) 
+  (* SOFT_HLUTNM = "soft_lutpair712" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[4]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[5] ),
         .O(count[4]));
-  (* SOFT_HLUTNM = "soft_lutpair684" *) 
+  (* SOFT_HLUTNM = "soft_lutpair683" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[5]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[6] ),
         .O(count[5]));
-  (* SOFT_HLUTNM = "soft_lutpair712" *) 
+  (* SOFT_HLUTNM = "soft_lutpair711" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[6]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[7] ),
         .O(count[6]));
-  (* SOFT_HLUTNM = "soft_lutpair711" *) 
+  (* SOFT_HLUTNM = "soft_lutpair710" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[7]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[8] ),
         .O(count[7]));
-  (* SOFT_HLUTNM = "soft_lutpair710" *) 
+  (* SOFT_HLUTNM = "soft_lutpair709" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[8]_i_1 
        (.I0(state[2]),
         .I1(\count_reg_n_0_[9] ),
         .O(count[8]));
-  (* SOFT_HLUTNM = "soft_lutpair709" *) 
+  (* SOFT_HLUTNM = "soft_lutpair708" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \count[9]_i_1 
@@ -25481,7 +25464,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I1(\dividend_r[31]_i_3_n_0 ),
         .I2(invert_result),
         .O(\div_remain[31]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair690" *) 
+  (* SOFT_HLUTNM = "soft_lutpair689" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \div_remain[31]_i_2 
@@ -25682,224 +25665,224 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .D(div_remain[9]),
         .Q(\div_remain_reg_n_0_[9] ),
         .R(SR));
-  (* SOFT_HLUTNM = "soft_lutpair688" *) 
+  (* SOFT_HLUTNM = "soft_lutpair687" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[0]_i_1 
        (.I0(minuend_ge_divisor),
         .I1(state[2]),
         .O(div_result[0]));
-  (* SOFT_HLUTNM = "soft_lutpair731" *) 
+  (* SOFT_HLUTNM = "soft_lutpair730" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[10]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[9] ),
         .O(div_result[10]));
-  (* SOFT_HLUTNM = "soft_lutpair730" *) 
+  (* SOFT_HLUTNM = "soft_lutpair729" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[11]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[10] ),
         .O(div_result[11]));
-  (* SOFT_HLUTNM = "soft_lutpair730" *) 
+  (* SOFT_HLUTNM = "soft_lutpair729" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[12]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[11] ),
         .O(div_result[12]));
-  (* SOFT_HLUTNM = "soft_lutpair729" *) 
+  (* SOFT_HLUTNM = "soft_lutpair728" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[13]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[12] ),
         .O(div_result[13]));
-  (* SOFT_HLUTNM = "soft_lutpair729" *) 
+  (* SOFT_HLUTNM = "soft_lutpair728" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[14]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[13] ),
         .O(div_result[14]));
-  (* SOFT_HLUTNM = "soft_lutpair728" *) 
+  (* SOFT_HLUTNM = "soft_lutpair727" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[15]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[14] ),
         .O(div_result[15]));
-  (* SOFT_HLUTNM = "soft_lutpair728" *) 
+  (* SOFT_HLUTNM = "soft_lutpair727" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[16]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[15] ),
         .O(div_result[16]));
-  (* SOFT_HLUTNM = "soft_lutpair727" *) 
+  (* SOFT_HLUTNM = "soft_lutpair726" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[17]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[16] ),
         .O(div_result[17]));
-  (* SOFT_HLUTNM = "soft_lutpair727" *) 
+  (* SOFT_HLUTNM = "soft_lutpair726" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[18]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[17] ),
         .O(div_result[18]));
-  (* SOFT_HLUTNM = "soft_lutpair726" *) 
+  (* SOFT_HLUTNM = "soft_lutpair725" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[19]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[18] ),
         .O(div_result[19]));
-  (* SOFT_HLUTNM = "soft_lutpair735" *) 
+  (* SOFT_HLUTNM = "soft_lutpair734" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[1]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[0] ),
         .O(div_result[1]));
-  (* SOFT_HLUTNM = "soft_lutpair726" *) 
+  (* SOFT_HLUTNM = "soft_lutpair725" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[20]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[19] ),
         .O(div_result[20]));
-  (* SOFT_HLUTNM = "soft_lutpair725" *) 
+  (* SOFT_HLUTNM = "soft_lutpair724" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[21]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[20] ),
         .O(div_result[21]));
-  (* SOFT_HLUTNM = "soft_lutpair725" *) 
+  (* SOFT_HLUTNM = "soft_lutpair724" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[22]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[21] ),
         .O(div_result[22]));
-  (* SOFT_HLUTNM = "soft_lutpair724" *) 
+  (* SOFT_HLUTNM = "soft_lutpair723" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[23]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[22] ),
         .O(div_result[23]));
-  (* SOFT_HLUTNM = "soft_lutpair724" *) 
+  (* SOFT_HLUTNM = "soft_lutpair723" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[24]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[23] ),
         .O(div_result[24]));
-  (* SOFT_HLUTNM = "soft_lutpair723" *) 
+  (* SOFT_HLUTNM = "soft_lutpair722" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[25]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[24] ),
         .O(div_result[25]));
-  (* SOFT_HLUTNM = "soft_lutpair723" *) 
+  (* SOFT_HLUTNM = "soft_lutpair722" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[26]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[25] ),
         .O(div_result[26]));
-  (* SOFT_HLUTNM = "soft_lutpair722" *) 
+  (* SOFT_HLUTNM = "soft_lutpair721" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[27]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[26] ),
         .O(div_result[27]));
-  (* SOFT_HLUTNM = "soft_lutpair722" *) 
+  (* SOFT_HLUTNM = "soft_lutpair721" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[28]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[27] ),
         .O(div_result[28]));
-  (* SOFT_HLUTNM = "soft_lutpair720" *) 
+  (* SOFT_HLUTNM = "soft_lutpair719" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[29]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[28] ),
         .O(div_result[29]));
-  (* SOFT_HLUTNM = "soft_lutpair735" *) 
+  (* SOFT_HLUTNM = "soft_lutpair734" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[2]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[1] ),
         .O(div_result[2]));
-  (* SOFT_HLUTNM = "soft_lutpair719" *) 
+  (* SOFT_HLUTNM = "soft_lutpair718" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[30]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[29] ),
         .O(div_result[30]));
-  (* SOFT_HLUTNM = "soft_lutpair718" *) 
+  (* SOFT_HLUTNM = "soft_lutpair717" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[31]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[30] ),
         .O(div_result[31]));
-  (* SOFT_HLUTNM = "soft_lutpair734" *) 
+  (* SOFT_HLUTNM = "soft_lutpair733" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[3]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[2] ),
         .O(div_result[3]));
-  (* SOFT_HLUTNM = "soft_lutpair734" *) 
+  (* SOFT_HLUTNM = "soft_lutpair733" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[4]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[3] ),
         .O(div_result[4]));
-  (* SOFT_HLUTNM = "soft_lutpair733" *) 
+  (* SOFT_HLUTNM = "soft_lutpair732" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[5]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[4] ),
         .O(div_result[5]));
-  (* SOFT_HLUTNM = "soft_lutpair733" *) 
+  (* SOFT_HLUTNM = "soft_lutpair732" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[6]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[5] ),
         .O(div_result[6]));
-  (* SOFT_HLUTNM = "soft_lutpair732" *) 
+  (* SOFT_HLUTNM = "soft_lutpair731" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[7]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[6] ),
         .O(div_result[7]));
-  (* SOFT_HLUTNM = "soft_lutpair732" *) 
+  (* SOFT_HLUTNM = "soft_lutpair731" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[8]_i_1 
        (.I0(state[2]),
         .I1(\div_result_reg_n_0_[7] ),
         .O(div_result[8]));
-  (* SOFT_HLUTNM = "soft_lutpair731" *) 
+  (* SOFT_HLUTNM = "soft_lutpair730" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \div_result[9]_i_1 
@@ -26455,7 +26438,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I4(state[1]),
         .I5(dividend_invert),
         .O(dividend_r[31]));
-  (* SOFT_HLUTNM = "soft_lutpair681" *) 
+  (* SOFT_HLUTNM = "soft_lutpair680" *) 
   LUT5 #(
     .INIT(32'h00100000)) 
     \dividend_r[31]_i_3 
@@ -26465,7 +26448,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I3(state[3]),
         .I4(ex_div_start_o),
         .O(\dividend_r[31]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair682" *) 
+  (* SOFT_HLUTNM = "soft_lutpair681" *) 
   LUT3 #(
     .INIT(8'h08)) 
     \dividend_r[31]_i_4 
@@ -26851,7 +26834,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .D(dividend_r[9]),
         .Q(in16[10]),
         .R(SR));
-  (* SOFT_HLUTNM = "soft_lutpair689" *) 
+  (* SOFT_HLUTNM = "soft_lutpair688" *) 
   LUT4 #(
     .INIT(16'hF444)) 
     \divisor_r[0]_i_1 
@@ -27161,7 +27144,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(ie_reg2_rdata_o[31]),
         .I3(\divisor_r[31]_i_5_n_0 ),
         .O(divisor_r[31]));
-  (* SOFT_HLUTNM = "soft_lutpair683" *) 
+  (* SOFT_HLUTNM = "soft_lutpair682" *) 
   LUT4 #(
     .INIT(16'h0100)) 
     \divisor_r[31]_i_3 
@@ -27547,7 +27530,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I1(invert_result),
         .I2(invert_result_reg_n_0),
         .O(invert_result_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair682" *) 
+  (* SOFT_HLUTNM = "soft_lutpair681" *) 
   LUT5 #(
     .INIT(32'h0000D200)) 
     invert_result_i_2
@@ -27573,7 +27556,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I4(state[1]),
         .I5(p_0_in),
         .O(minuend));
-  (* SOFT_HLUTNM = "soft_lutpair688" *) 
+  (* SOFT_HLUTNM = "soft_lutpair687" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[10]_i_1 
@@ -27582,7 +27565,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(state[2]),
         .I3(minuend_ge_divisor),
         .O(div_remain[9]));
-  (* SOFT_HLUTNM = "soft_lutpair693" *) 
+  (* SOFT_HLUTNM = "soft_lutpair692" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[11]_i_1 
@@ -27591,7 +27574,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(state[2]),
         .I3(minuend_ge_divisor),
         .O(div_remain[10]));
-  (* SOFT_HLUTNM = "soft_lutpair706" *) 
+  (* SOFT_HLUTNM = "soft_lutpair705" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[12]_i_1 
@@ -27624,7 +27607,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
        (.I0(\minuend_reg_n_0_[8] ),
         .I1(\divisor_r_reg_n_0_[8] ),
         .O(\minuend[12]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair707" *) 
+  (* SOFT_HLUTNM = "soft_lutpair706" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[13]_i_1 
@@ -27633,7 +27616,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(state[2]),
         .I3(minuend_ge_divisor),
         .O(div_remain[12]));
-  (* SOFT_HLUTNM = "soft_lutpair704" *) 
+  (* SOFT_HLUTNM = "soft_lutpair703" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[14]_i_1 
@@ -27642,7 +27625,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(state[2]),
         .I3(minuend_ge_divisor),
         .O(div_remain[13]));
-  (* SOFT_HLUTNM = "soft_lutpair709" *) 
+  (* SOFT_HLUTNM = "soft_lutpair708" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[15]_i_1 
@@ -27651,7 +27634,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(state[2]),
         .I3(minuend_ge_divisor),
         .O(div_remain[14]));
-  (* SOFT_HLUTNM = "soft_lutpair710" *) 
+  (* SOFT_HLUTNM = "soft_lutpair709" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[16]_i_1 
@@ -27684,7 +27667,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
        (.I0(\minuend_reg_n_0_[12] ),
         .I1(\divisor_r_reg_n_0_[12] ),
         .O(\minuend[16]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair711" *) 
+  (* SOFT_HLUTNM = "soft_lutpair710" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[17]_i_1 
@@ -27693,7 +27676,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(state[2]),
         .I3(minuend_ge_divisor),
         .O(div_remain[16]));
-  (* SOFT_HLUTNM = "soft_lutpair712" *) 
+  (* SOFT_HLUTNM = "soft_lutpair711" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[18]_i_1 
@@ -27702,7 +27685,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(state[2]),
         .I3(minuend_ge_divisor),
         .O(div_remain[17]));
-  (* SOFT_HLUTNM = "soft_lutpair713" *) 
+  (* SOFT_HLUTNM = "soft_lutpair712" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[19]_i_1 
@@ -27711,7 +27694,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(state[2]),
         .I3(minuend_ge_divisor),
         .O(div_remain[18]));
-  (* SOFT_HLUTNM = "soft_lutpair695" *) 
+  (* SOFT_HLUTNM = "soft_lutpair694" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[1]_i_1 
@@ -27720,7 +27703,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(state[2]),
         .I3(minuend_ge_divisor),
         .O(div_remain[0]));
-  (* SOFT_HLUTNM = "soft_lutpair705" *) 
+  (* SOFT_HLUTNM = "soft_lutpair704" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[20]_i_1 
@@ -27753,7 +27736,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
        (.I0(\minuend_reg_n_0_[16] ),
         .I1(\divisor_r_reg_n_0_[16] ),
         .O(\minuend[20]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair708" *) 
+  (* SOFT_HLUTNM = "soft_lutpair707" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[21]_i_1 
@@ -27762,7 +27745,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(state[2]),
         .I3(minuend_ge_divisor),
         .O(div_remain[20]));
-  (* SOFT_HLUTNM = "soft_lutpair714" *) 
+  (* SOFT_HLUTNM = "soft_lutpair713" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[22]_i_1 
@@ -27771,7 +27754,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(state[2]),
         .I3(minuend_ge_divisor),
         .O(div_remain[21]));
-  (* SOFT_HLUTNM = "soft_lutpair717" *) 
+  (* SOFT_HLUTNM = "soft_lutpair716" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[23]_i_1 
@@ -27780,7 +27763,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(state[2]),
         .I3(minuend_ge_divisor),
         .O(div_remain[22]));
-  (* SOFT_HLUTNM = "soft_lutpair718" *) 
+  (* SOFT_HLUTNM = "soft_lutpair717" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[24]_i_1 
@@ -27813,7 +27796,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
        (.I0(\minuend_reg_n_0_[20] ),
         .I1(\divisor_r_reg_n_0_[20] ),
         .O(\minuend[24]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair715" *) 
+  (* SOFT_HLUTNM = "soft_lutpair714" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[25]_i_1 
@@ -27822,7 +27805,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(state[2]),
         .I3(minuend_ge_divisor),
         .O(div_remain[24]));
-  (* SOFT_HLUTNM = "soft_lutpair720" *) 
+  (* SOFT_HLUTNM = "soft_lutpair719" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[26]_i_1 
@@ -27831,7 +27814,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(state[2]),
         .I3(minuend_ge_divisor),
         .O(div_remain[25]));
-  (* SOFT_HLUTNM = "soft_lutpair719" *) 
+  (* SOFT_HLUTNM = "soft_lutpair718" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[27]_i_1 
@@ -27840,7 +27823,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(state[2]),
         .I3(minuend_ge_divisor),
         .O(div_remain[26]));
-  (* SOFT_HLUTNM = "soft_lutpair716" *) 
+  (* SOFT_HLUTNM = "soft_lutpair715" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[28]_i_1 
@@ -27873,7 +27856,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
        (.I0(\minuend_reg_n_0_[24] ),
         .I1(\divisor_r_reg_n_0_[24] ),
         .O(\minuend[28]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair694" *) 
+  (* SOFT_HLUTNM = "soft_lutpair693" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[29]_i_1 
@@ -27882,7 +27865,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(state[2]),
         .I3(minuend_ge_divisor),
         .O(div_remain[28]));
-  (* SOFT_HLUTNM = "soft_lutpair696" *) 
+  (* SOFT_HLUTNM = "soft_lutpair695" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[2]_i_1 
@@ -27891,7 +27874,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(state[2]),
         .I3(minuend_ge_divisor),
         .O(div_remain[1]));
-  (* SOFT_HLUTNM = "soft_lutpair692" *) 
+  (* SOFT_HLUTNM = "soft_lutpair691" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[30]_i_1 
@@ -27979,7 +27962,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(\minuend_reg_n_0_[23] ),
         .I3(\divisor_r_reg_n_0_[22] ),
         .O(\minuend[31]_i_19_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair691" *) 
+  (* SOFT_HLUTNM = "soft_lutpair690" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[31]_i_2 
@@ -28196,7 +28179,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
        (.I0(\minuend_reg_n_0_[28] ),
         .I1(\divisor_r_reg_n_0_[28] ),
         .O(\minuend[31]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair697" *) 
+  (* SOFT_HLUTNM = "soft_lutpair696" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[3]_i_1 
@@ -28205,7 +28188,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(state[2]),
         .I3(minuend_ge_divisor),
         .O(div_remain[2]));
-  (* SOFT_HLUTNM = "soft_lutpair698" *) 
+  (* SOFT_HLUTNM = "soft_lutpair697" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[4]_i_1 
@@ -28238,7 +28221,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
        (.I0(\minuend_reg_n_0_[0] ),
         .I1(\divisor_r_reg_n_0_[0] ),
         .O(\minuend[4]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair699" *) 
+  (* SOFT_HLUTNM = "soft_lutpair698" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[5]_i_1 
@@ -28247,7 +28230,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(state[2]),
         .I3(minuend_ge_divisor),
         .O(div_remain[4]));
-  (* SOFT_HLUTNM = "soft_lutpair700" *) 
+  (* SOFT_HLUTNM = "soft_lutpair699" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[6]_i_1 
@@ -28256,7 +28239,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(state[2]),
         .I3(minuend_ge_divisor),
         .O(div_remain[5]));
-  (* SOFT_HLUTNM = "soft_lutpair701" *) 
+  (* SOFT_HLUTNM = "soft_lutpair700" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[7]_i_1 
@@ -28265,7 +28248,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(state[2]),
         .I3(minuend_ge_divisor),
         .O(div_remain[6]));
-  (* SOFT_HLUTNM = "soft_lutpair702" *) 
+  (* SOFT_HLUTNM = "soft_lutpair701" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[8]_i_1 
@@ -28298,7 +28281,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
        (.I0(\minuend_reg_n_0_[4] ),
         .I1(\divisor_r_reg_n_0_[4] ),
         .O(\minuend[8]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair703" *) 
+  (* SOFT_HLUTNM = "soft_lutpair702" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \minuend[9]_i_1 
@@ -28609,7 +28592,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .D(D[2]),
         .Q(\op_r_reg_n_0_[2] ),
         .R(SR));
-  (* SOFT_HLUTNM = "soft_lutpair721" *) 
+  (* SOFT_HLUTNM = "soft_lutpair720" *) 
   LUT3 #(
     .INIT(8'h04)) 
     ready_o_i_1
@@ -28663,7 +28646,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I4(\result_o[0]_i_3_n_0 ),
         .I5(\state[2]_i_3_n_0 ),
         .O(result_o1_in[0]));
-  (* SOFT_HLUTNM = "soft_lutpair721" *) 
+  (* SOFT_HLUTNM = "soft_lutpair720" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \result_o[0]_i_2 
@@ -30079,7 +30062,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
        (.I0(\divisor_r_reg_n_0_[2] ),
         .I1(\divisor_r_reg_n_0_[3] ),
         .O(\state[2]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair689" *) 
+  (* SOFT_HLUTNM = "soft_lutpair688" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \state[2]_i_6 
@@ -30118,7 +30101,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I4(state[3]),
         .I5(ex_div_start_o),
         .O(\state[3]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair686" *) 
+  (* SOFT_HLUTNM = "soft_lutpair685" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \state[3]_i_10 
@@ -30127,7 +30110,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(\count_reg_n_0_[24] ),
         .I3(\count_reg_n_0_[23] ),
         .O(\state[3]_i_10_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair685" *) 
+  (* SOFT_HLUTNM = "soft_lutpair684" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \state[3]_i_11 
@@ -30136,7 +30119,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I2(\count_reg_n_0_[16] ),
         .I3(\count_reg_n_0_[15] ),
         .O(\state[3]_i_11_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair691" *) 
+  (* SOFT_HLUTNM = "soft_lutpair690" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \state[3]_i_2 
@@ -30163,7 +30146,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I4(\count_reg_n_0_[3] ),
         .I5(\state[3]_i_9_n_0 ),
         .O(\state[3]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair687" *) 
+  (* SOFT_HLUTNM = "soft_lutpair686" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \state[3]_i_6 
@@ -30181,7 +30164,7 @@ module design_1_tinyriscv_top_IO_0_0_div_zb
         .I3(\count_reg_n_0_[18] ),
         .I4(\state[3]_i_10_n_0 ),
         .O(\state[3]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair684" *) 
+  (* SOFT_HLUTNM = "soft_lutpair683" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \state[3]_i_8 
@@ -34296,7 +34279,7 @@ module design_1_tinyriscv_top_IO_0_0_extend_inst
         .\qout_r[31]_i_2__6 (state),
         .\reg_waddr_o_reg[4]_0 (\reg_waddr_o_reg[4] ),
         .\reg_wdata_o_reg[24]_0 (\reg_wdata_o_reg[24] ));
-  (* SOFT_HLUTNM = "soft_lutpair676" *) 
+  (* SOFT_HLUTNM = "soft_lutpair675" *) 
   LUT3 #(
     .INIT(8'hFE)) 
     \spi_ctrl[31]_i_39 
@@ -34304,7 +34287,7 @@ module design_1_tinyriscv_top_IO_0_0_extend_inst
         .I1(SEND_mem_we_o),
         .I2(IF_mem_waddr_o),
         .O(extend_mem_waddr_o[2]));
-  (* SOFT_HLUTNM = "soft_lutpair675" *) 
+  (* SOFT_HLUTNM = "soft_lutpair674" *) 
   LUT3 #(
     .INIT(8'hFE)) 
     \spi_ctrl[31]_i_41 
@@ -34312,14 +34295,14 @@ module design_1_tinyriscv_top_IO_0_0_extend_inst
         .I1(SEND_mem_raddr_o),
         .I2(IF_mem_raddr_o),
         .O(extend_mem_raddr_o[2]));
-  (* SOFT_HLUTNM = "soft_lutpair676" *) 
+  (* SOFT_HLUTNM = "soft_lutpair675" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \uart_ctrl[31]_i_26 
        (.I0(IF_mem_waddr_o),
         .I1(SEND_mem_we_o),
         .O(extend_mem_waddr_o[0]));
-  (* SOFT_HLUTNM = "soft_lutpair675" *) 
+  (* SOFT_HLUTNM = "soft_lutpair674" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \uart_ctrl[31]_i_28 
@@ -34362,7 +34345,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx
   wire \state[0]_i_1__4_n_0 ;
   wire [1:1]state_next__0;
 
-  (* SOFT_HLUTNM = "soft_lutpair186" *) 
+  (* SOFT_HLUTNM = "soft_lutpair185" *) 
   LUT4 #(
     .INIT(16'hFB20)) 
     ack_i_1
@@ -34377,210 +34360,210 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx
         .CLR(p_0_in0),
         .D(ack_i_1_n_0),
         .Q(ack));
-  (* SOFT_HLUTNM = "soft_lutpair191" *) 
+  (* SOFT_HLUTNM = "soft_lutpair190" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[10]_i_1 
        (.I0(\recv_data_reg[39]_0 [8]),
         .I1(state[1]),
         .O(recv_data0_in[10]));
-  (* SOFT_HLUTNM = "soft_lutpair192" *) 
+  (* SOFT_HLUTNM = "soft_lutpair191" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[11]_i_1 
        (.I0(\recv_data_reg[39]_0 [9]),
         .I1(state[1]),
         .O(recv_data0_in[11]));
-  (* SOFT_HLUTNM = "soft_lutpair192" *) 
+  (* SOFT_HLUTNM = "soft_lutpair191" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[12]_i_1 
        (.I0(\recv_data_reg[39]_0 [10]),
         .I1(state[1]),
         .O(recv_data0_in[12]));
-  (* SOFT_HLUTNM = "soft_lutpair193" *) 
+  (* SOFT_HLUTNM = "soft_lutpair192" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[13]_i_1 
        (.I0(\recv_data_reg[39]_0 [11]),
         .I1(state[1]),
         .O(recv_data0_in[13]));
-  (* SOFT_HLUTNM = "soft_lutpair193" *) 
+  (* SOFT_HLUTNM = "soft_lutpair192" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[14]_i_1 
        (.I0(\recv_data_reg[39]_0 [12]),
         .I1(state[1]),
         .O(recv_data0_in[14]));
-  (* SOFT_HLUTNM = "soft_lutpair194" *) 
+  (* SOFT_HLUTNM = "soft_lutpair193" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[15]_i_1 
        (.I0(\recv_data_reg[39]_0 [13]),
         .I1(state[1]),
         .O(recv_data0_in[15]));
-  (* SOFT_HLUTNM = "soft_lutpair194" *) 
+  (* SOFT_HLUTNM = "soft_lutpair193" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[16]_i_1 
        (.I0(\recv_data_reg[39]_0 [14]),
         .I1(state[1]),
         .O(recv_data0_in[16]));
-  (* SOFT_HLUTNM = "soft_lutpair195" *) 
+  (* SOFT_HLUTNM = "soft_lutpair194" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[17]_i_1 
        (.I0(\recv_data_reg[39]_0 [15]),
         .I1(state[1]),
         .O(recv_data0_in[17]));
-  (* SOFT_HLUTNM = "soft_lutpair195" *) 
+  (* SOFT_HLUTNM = "soft_lutpair194" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[18]_i_1 
        (.I0(\recv_data_reg[39]_0 [16]),
         .I1(state[1]),
         .O(recv_data0_in[18]));
-  (* SOFT_HLUTNM = "soft_lutpair196" *) 
+  (* SOFT_HLUTNM = "soft_lutpair195" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[19]_i_1 
        (.I0(\recv_data_reg[39]_0 [17]),
         .I1(state[1]),
         .O(recv_data0_in[19]));
-  (* SOFT_HLUTNM = "soft_lutpair196" *) 
+  (* SOFT_HLUTNM = "soft_lutpair195" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[20]_i_1 
        (.I0(\recv_data_reg[39]_0 [18]),
         .I1(state[1]),
         .O(recv_data0_in[20]));
-  (* SOFT_HLUTNM = "soft_lutpair197" *) 
+  (* SOFT_HLUTNM = "soft_lutpair196" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[21]_i_1 
        (.I0(\recv_data_reg[39]_0 [19]),
         .I1(state[1]),
         .O(recv_data0_in[21]));
-  (* SOFT_HLUTNM = "soft_lutpair197" *) 
+  (* SOFT_HLUTNM = "soft_lutpair196" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[22]_i_1 
        (.I0(\recv_data_reg[39]_0 [20]),
         .I1(state[1]),
         .O(recv_data0_in[22]));
-  (* SOFT_HLUTNM = "soft_lutpair198" *) 
+  (* SOFT_HLUTNM = "soft_lutpair197" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[23]_i_1 
        (.I0(\recv_data_reg[39]_0 [21]),
         .I1(state[1]),
         .O(recv_data0_in[23]));
-  (* SOFT_HLUTNM = "soft_lutpair198" *) 
+  (* SOFT_HLUTNM = "soft_lutpair197" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[24]_i_1 
        (.I0(\recv_data_reg[39]_0 [22]),
         .I1(state[1]),
         .O(recv_data0_in[24]));
-  (* SOFT_HLUTNM = "soft_lutpair199" *) 
+  (* SOFT_HLUTNM = "soft_lutpair198" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[25]_i_1 
        (.I0(\recv_data_reg[39]_0 [23]),
         .I1(state[1]),
         .O(recv_data0_in[25]));
-  (* SOFT_HLUTNM = "soft_lutpair199" *) 
+  (* SOFT_HLUTNM = "soft_lutpair198" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[26]_i_1 
        (.I0(\recv_data_reg[39]_0 [24]),
         .I1(state[1]),
         .O(recv_data0_in[26]));
-  (* SOFT_HLUTNM = "soft_lutpair200" *) 
+  (* SOFT_HLUTNM = "soft_lutpair199" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[27]_i_1 
        (.I0(\recv_data_reg[39]_0 [25]),
         .I1(state[1]),
         .O(recv_data0_in[27]));
-  (* SOFT_HLUTNM = "soft_lutpair200" *) 
+  (* SOFT_HLUTNM = "soft_lutpair199" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[28]_i_1 
        (.I0(\recv_data_reg[39]_0 [26]),
         .I1(state[1]),
         .O(recv_data0_in[28]));
-  (* SOFT_HLUTNM = "soft_lutpair201" *) 
+  (* SOFT_HLUTNM = "soft_lutpair200" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[29]_i_1 
        (.I0(\recv_data_reg[39]_0 [27]),
         .I1(state[1]),
         .O(recv_data0_in[29]));
-  (* SOFT_HLUTNM = "soft_lutpair187" *) 
+  (* SOFT_HLUTNM = "soft_lutpair186" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[2]_i_1 
        (.I0(\recv_data_reg[39]_0 [0]),
         .I1(state[1]),
         .O(recv_data0_in[2]));
-  (* SOFT_HLUTNM = "soft_lutpair201" *) 
+  (* SOFT_HLUTNM = "soft_lutpair200" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[30]_i_1 
        (.I0(\recv_data_reg[39]_0 [28]),
         .I1(state[1]),
         .O(recv_data0_in[30]));
-  (* SOFT_HLUTNM = "soft_lutpair202" *) 
+  (* SOFT_HLUTNM = "soft_lutpair201" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[31]_i_1 
        (.I0(\recv_data_reg[39]_0 [29]),
         .I1(state[1]),
         .O(recv_data0_in[31]));
-  (* SOFT_HLUTNM = "soft_lutpair202" *) 
+  (* SOFT_HLUTNM = "soft_lutpair201" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[32]_i_1 
        (.I0(\recv_data_reg[39]_0 [30]),
         .I1(state[1]),
         .O(recv_data0_in[32]));
-  (* SOFT_HLUTNM = "soft_lutpair203" *) 
+  (* SOFT_HLUTNM = "soft_lutpair202" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[33]_i_1 
        (.I0(\recv_data_reg[39]_0 [31]),
         .I1(state[1]),
         .O(recv_data0_in[33]));
-  (* SOFT_HLUTNM = "soft_lutpair203" *) 
+  (* SOFT_HLUTNM = "soft_lutpair202" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[34]_i_1 
        (.I0(\recv_data_reg[39]_0 [32]),
         .I1(state[1]),
         .O(recv_data0_in[34]));
-  (* SOFT_HLUTNM = "soft_lutpair204" *) 
+  (* SOFT_HLUTNM = "soft_lutpair203" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[35]_i_1 
        (.I0(\recv_data_reg[39]_0 [33]),
         .I1(state[1]),
         .O(recv_data0_in[35]));
-  (* SOFT_HLUTNM = "soft_lutpair204" *) 
+  (* SOFT_HLUTNM = "soft_lutpair203" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[36]_i_1 
        (.I0(\recv_data_reg[39]_0 [34]),
         .I1(state[1]),
         .O(recv_data0_in[36]));
-  (* SOFT_HLUTNM = "soft_lutpair205" *) 
+  (* SOFT_HLUTNM = "soft_lutpair204" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[37]_i_1 
        (.I0(\recv_data_reg[39]_0 [35]),
         .I1(state[1]),
         .O(recv_data0_in[37]));
-  (* SOFT_HLUTNM = "soft_lutpair205" *) 
+  (* SOFT_HLUTNM = "soft_lutpair204" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[38]_i_1 
@@ -34593,49 +34576,49 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx
        (.I0(\recv_data_reg[39]_0 [37]),
         .I1(state[1]),
         .O(recv_data0_in[39]));
-  (* SOFT_HLUTNM = "soft_lutpair188" *) 
+  (* SOFT_HLUTNM = "soft_lutpair187" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[3]_i_1 
        (.I0(\recv_data_reg[39]_0 [1]),
         .I1(state[1]),
         .O(recv_data0_in[3]));
-  (* SOFT_HLUTNM = "soft_lutpair188" *) 
+  (* SOFT_HLUTNM = "soft_lutpair187" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[4]_i_1 
        (.I0(\recv_data_reg[39]_0 [2]),
         .I1(state[1]),
         .O(recv_data0_in[4]));
-  (* SOFT_HLUTNM = "soft_lutpair189" *) 
+  (* SOFT_HLUTNM = "soft_lutpair188" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[5]_i_1 
        (.I0(\recv_data_reg[39]_0 [3]),
         .I1(state[1]),
         .O(recv_data0_in[5]));
-  (* SOFT_HLUTNM = "soft_lutpair189" *) 
+  (* SOFT_HLUTNM = "soft_lutpair188" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[6]_i_1 
        (.I0(\recv_data_reg[39]_0 [4]),
         .I1(state[1]),
         .O(recv_data0_in[6]));
-  (* SOFT_HLUTNM = "soft_lutpair190" *) 
+  (* SOFT_HLUTNM = "soft_lutpair189" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[7]_i_1 
        (.I0(\recv_data_reg[39]_0 [5]),
         .I1(state[1]),
         .O(recv_data0_in[7]));
-  (* SOFT_HLUTNM = "soft_lutpair190" *) 
+  (* SOFT_HLUTNM = "soft_lutpair189" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[8]_i_1 
        (.I0(\recv_data_reg[39]_0 [6]),
         .I1(state[1]),
         .O(recv_data0_in[8]));
-  (* SOFT_HLUTNM = "soft_lutpair191" *) 
+  (* SOFT_HLUTNM = "soft_lutpair190" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[9]_i_1 
@@ -34877,7 +34860,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx
         .I1(state[0]),
         .I2(state[1]),
         .O(recv_rdy));
-  (* SOFT_HLUTNM = "soft_lutpair187" *) 
+  (* SOFT_HLUTNM = "soft_lutpair186" *) 
   LUT2 #(
     .INIT(4'h2)) 
     recv_rdy_i_2
@@ -34909,7 +34892,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx
         .I1(state[0]),
         .I2(req),
         .O(\state[0]_i_1__4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair186" *) 
+  (* SOFT_HLUTNM = "soft_lutpair185" *) 
   LUT3 #(
     .INIT(8'h60)) 
     state_next
@@ -35167,7 +35150,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
     \tx_data_reg[0]_2 ,
     rst,
     s7_we_o,
-    iic_sda_in_core,
+    io_sda_zb,
     hartinfo,
     dcsr,
     \read_data[31]_i_3_0 ,
@@ -35424,7 +35407,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
   input [0:0]\tx_data_reg[0]_2 ;
   input rst;
   input s7_we_o;
-  input iic_sda_in_core;
+  input io_sda_zb;
   input [0:0]hartinfo;
   input [0:0]dcsr;
   input [31:0]\read_data[31]_i_3_0 ;
@@ -35518,7 +35501,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
   wire [0:0]hartinfo;
   wire \hartinfo[0]_i_2_n_0 ;
   wire hold_flag_o_i_22_n_0;
-  wire iic_sda_in_core;
+  wire io_sda_zb;
   wire is_read_reg;
   wire is_read_reg_i_10_n_0;
   wire is_read_reg_i_11_n_0;
@@ -35971,13 +35954,13 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(m0_we_i),
         .I5(\C[31]_i_6_0 ),
         .O(dm_mem_we_reg));
-  (* SOFT_HLUTNM = "soft_lutpair91" *) 
+  (* SOFT_HLUTNM = "soft_lutpair90" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[0]_i_1 
        (.I0(s7_data_o),
         .I1(s7_we_o),
-        .I2(iic_sda_in_core),
+        .I2(io_sda_zb),
         .O(\dm_mem_wdata_reg[0]_3 ));
   LUT6 #(
     .INIT(64'hFFFFF888F888F888)) 
@@ -36049,7 +36032,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(m0_we_i),
         .I5(m0_addr_i),
         .O(dm_mem_we_reg_1));
-  (* SOFT_HLUTNM = "soft_lutpair33" *) 
+  (* SOFT_HLUTNM = "soft_lutpair32" *) 
   LUT5 #(
     .INIT(32'h00000004)) 
     _rom_reg_0_255_0_0_i_24
@@ -36059,7 +36042,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(\spi_ctrl_reg[1] [0]),
         .I4(\spi_ctrl_reg[1] [2]),
         .O(_rom_reg_0_255_0_0_i_24_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair45" *) 
+  (* SOFT_HLUTNM = "soft_lutpair44" *) 
   LUT3 #(
     .INIT(8'hF8)) 
     \abstractcs[9]_i_2 
@@ -36067,7 +36050,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I1(Q[23]),
         .I2(Q[24]),
         .O(p_0_in));
-  (* SOFT_HLUTNM = "soft_lutpair46" *) 
+  (* SOFT_HLUTNM = "soft_lutpair45" *) 
   LUT4 #(
     .INIT(16'h7EFF)) 
     \abstractcs[9]_i_3 
@@ -36095,7 +36078,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(Q[33]),
         .I5(Q[32]),
         .O(\abstractcs[9]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair81" *) 
+  (* SOFT_HLUTNM = "soft_lutpair80" *) 
   LUT4 #(
     .INIT(16'hFB20)) 
     ack_i_1
@@ -36110,175 +36093,175 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .CLR(p_0_in0),
         .D(ack_i_1_n_0),
         .Q(ack_reg_0));
-  (* SOFT_HLUTNM = "soft_lutpair91" *) 
+  (* SOFT_HLUTNM = "soft_lutpair90" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[0]_i_1 
        (.I0(rst),
         .I1(s7_data_o),
         .O(rst_0));
-  (* SOFT_HLUTNM = "soft_lutpair130" *) 
+  (* SOFT_HLUTNM = "soft_lutpair129" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[0]_i_1 
        (.I0(Q[2]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [0]));
-  (* SOFT_HLUTNM = "soft_lutpair113" *) 
+  (* SOFT_HLUTNM = "soft_lutpair112" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[10]_i_1 
        (.I0(Q[12]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [10]));
-  (* SOFT_HLUTNM = "soft_lutpair126" *) 
+  (* SOFT_HLUTNM = "soft_lutpair125" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[11]_i_1 
        (.I0(Q[13]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [11]));
-  (* SOFT_HLUTNM = "soft_lutpair126" *) 
+  (* SOFT_HLUTNM = "soft_lutpair125" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[12]_i_1 
        (.I0(Q[14]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [12]));
-  (* SOFT_HLUTNM = "soft_lutpair125" *) 
+  (* SOFT_HLUTNM = "soft_lutpair124" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[13]_i_1 
        (.I0(Q[15]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [13]));
-  (* SOFT_HLUTNM = "soft_lutpair125" *) 
+  (* SOFT_HLUTNM = "soft_lutpair124" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[14]_i_1 
        (.I0(Q[16]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [14]));
-  (* SOFT_HLUTNM = "soft_lutpair124" *) 
+  (* SOFT_HLUTNM = "soft_lutpair123" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[15]_i_1 
        (.I0(Q[17]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair59" *) 
+  (* SOFT_HLUTNM = "soft_lutpair58" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[16]_i_1 
        (.I0(Q[18]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [16]));
-  (* SOFT_HLUTNM = "soft_lutpair124" *) 
+  (* SOFT_HLUTNM = "soft_lutpair123" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[17]_i_1 
        (.I0(Q[19]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [17]));
-  (* SOFT_HLUTNM = "soft_lutpair123" *) 
+  (* SOFT_HLUTNM = "soft_lutpair122" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[18]_i_1 
        (.I0(Q[20]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [18]));
-  (* SOFT_HLUTNM = "soft_lutpair123" *) 
+  (* SOFT_HLUTNM = "soft_lutpair122" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[19]_i_1 
        (.I0(Q[21]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [19]));
-  (* SOFT_HLUTNM = "soft_lutpair130" *) 
+  (* SOFT_HLUTNM = "soft_lutpair129" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[1]_i_1 
        (.I0(Q[3]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [1]));
-  (* SOFT_HLUTNM = "soft_lutpair122" *) 
+  (* SOFT_HLUTNM = "soft_lutpair121" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[20]_i_1 
        (.I0(Q[22]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [20]));
-  (* SOFT_HLUTNM = "soft_lutpair122" *) 
+  (* SOFT_HLUTNM = "soft_lutpair121" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[21]_i_1 
        (.I0(Q[23]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [21]));
-  (* SOFT_HLUTNM = "soft_lutpair121" *) 
+  (* SOFT_HLUTNM = "soft_lutpair120" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[22]_i_1 
        (.I0(Q[24]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [22]));
-  (* SOFT_HLUTNM = "soft_lutpair121" *) 
+  (* SOFT_HLUTNM = "soft_lutpair120" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[23]_i_1 
        (.I0(Q[25]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [23]));
-  (* SOFT_HLUTNM = "soft_lutpair120" *) 
+  (* SOFT_HLUTNM = "soft_lutpair119" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[24]_i_1 
        (.I0(Q[26]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [24]));
-  (* SOFT_HLUTNM = "soft_lutpair120" *) 
+  (* SOFT_HLUTNM = "soft_lutpair119" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[25]_i_1 
        (.I0(Q[27]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [25]));
-  (* SOFT_HLUTNM = "soft_lutpair119" *) 
+  (* SOFT_HLUTNM = "soft_lutpair118" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[26]_i_1 
        (.I0(Q[28]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [26]));
-  (* SOFT_HLUTNM = "soft_lutpair119" *) 
+  (* SOFT_HLUTNM = "soft_lutpair118" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[27]_i_1 
        (.I0(Q[29]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [27]));
-  (* SOFT_HLUTNM = "soft_lutpair118" *) 
+  (* SOFT_HLUTNM = "soft_lutpair117" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[28]_i_1 
        (.I0(Q[30]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [28]));
-  (* SOFT_HLUTNM = "soft_lutpair118" *) 
+  (* SOFT_HLUTNM = "soft_lutpair117" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[29]_i_1 
        (.I0(Q[31]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [29]));
-  (* SOFT_HLUTNM = "soft_lutpair129" *) 
+  (* SOFT_HLUTNM = "soft_lutpair128" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[2]_i_1 
        (.I0(Q[4]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [2]));
-  (* SOFT_HLUTNM = "soft_lutpair117" *) 
+  (* SOFT_HLUTNM = "soft_lutpair116" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[30]_i_1 
@@ -36295,7 +36278,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(Q[36]),
         .I5(\data0[31]_i_5_n_0 ),
         .O(\recv_data_reg[35]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair117" *) 
+  (* SOFT_HLUTNM = "soft_lutpair116" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[31]_i_2 
@@ -36312,7 +36295,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(Q[7]),
         .I5(is_read_reg_i_6_n_0),
         .O(data0__52));
-  (* SOFT_HLUTNM = "soft_lutpair82" *) 
+  (* SOFT_HLUTNM = "soft_lutpair81" *) 
   LUT2 #(
     .INIT(4'h7)) 
     \data0[31]_i_4 
@@ -36329,7 +36312,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(rx_data[38]),
         .I5(\data0[31]_i_7_n_0 ),
         .O(\data0[31]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair45" *) 
+  (* SOFT_HLUTNM = "soft_lutpair44" *) 
   LUT5 #(
     .INIT(32'h00070000)) 
     \data0[31]_i_6 
@@ -36339,7 +36322,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[20]),
         .I4(\dmstatus[11]_i_5_n_0 ),
         .O(\data0[31]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair70" *) 
+  (* SOFT_HLUTNM = "soft_lutpair69" *) 
   LUT4 #(
     .INIT(16'h0400)) 
     \data0[31]_i_7 
@@ -36348,28 +36331,28 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[1]),
         .O(\data0[31]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair129" *) 
+  (* SOFT_HLUTNM = "soft_lutpair128" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[3]_i_1 
        (.I0(Q[5]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [3]));
-  (* SOFT_HLUTNM = "soft_lutpair128" *) 
+  (* SOFT_HLUTNM = "soft_lutpair127" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[4]_i_1 
        (.I0(Q[6]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [4]));
-  (* SOFT_HLUTNM = "soft_lutpair128" *) 
+  (* SOFT_HLUTNM = "soft_lutpair127" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[5]_i_1 
        (.I0(Q[7]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [5]));
-  (* SOFT_HLUTNM = "soft_lutpair92" *) 
+  (* SOFT_HLUTNM = "soft_lutpair91" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \data0[6]_i_1 
@@ -36377,7 +36360,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I1(rx_data[38]),
         .I2(Q[8]),
         .O(\recv_data_reg[33]_0 [6]));
-  (* SOFT_HLUTNM = "soft_lutpair92" *) 
+  (* SOFT_HLUTNM = "soft_lutpair91" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \data0[7]_i_1 
@@ -36385,14 +36368,14 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I1(rx_data[38]),
         .I2(Q[9]),
         .O(\recv_data_reg[33]_0 [7]));
-  (* SOFT_HLUTNM = "soft_lutpair127" *) 
+  (* SOFT_HLUTNM = "soft_lutpair126" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[8]_i_1 
        (.I0(Q[10]),
         .I1(rx_data[38]),
         .O(\recv_data_reg[33]_0 [8]));
-  (* SOFT_HLUTNM = "soft_lutpair127" *) 
+  (* SOFT_HLUTNM = "soft_lutpair126" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data0[9]_i_1 
@@ -36405,7 +36388,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
        (.I0(\sbcs[31]_i_4_n_0 ),
         .I1(dcsr),
         .O(\dcsr_reg[7] ));
-  (* SOFT_HLUTNM = "soft_lutpair35" *) 
+  (* SOFT_HLUTNM = "soft_lutpair34" *) 
   LUT5 #(
     .INIT(32'h00004404)) 
     dm_halt_req_i_2
@@ -36415,7 +36398,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(dm_halt_req__23),
         .I4(\dmstatus[11]_i_6_n_0 ),
         .O(dm_halt_req6_out));
-  (* SOFT_HLUTNM = "soft_lutpair31" *) 
+  (* SOFT_HLUTNM = "soft_lutpair30" *) 
   LUT5 #(
     .INIT(32'h00008000)) 
     dm_halt_req_i_3
@@ -36425,7 +36408,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[7]),
         .I4(\dmstatus[11]_i_3_n_0 ),
         .O(dm_halt_req__23));
-  (* SOFT_HLUTNM = "soft_lutpair52" *) 
+  (* SOFT_HLUTNM = "soft_lutpair51" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[10]_i_1 
@@ -36435,7 +36418,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[12]),
         .O(\sbaddress0_reg[31] [9]));
-  (* SOFT_HLUTNM = "soft_lutpair54" *) 
+  (* SOFT_HLUTNM = "soft_lutpair53" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[11]_i_1 
@@ -36445,7 +36428,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[13]),
         .O(\sbaddress0_reg[31] [10]));
-  (* SOFT_HLUTNM = "soft_lutpair55" *) 
+  (* SOFT_HLUTNM = "soft_lutpair54" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[12]_i_1 
@@ -36455,7 +36438,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[14]),
         .O(\sbaddress0_reg[31] [11]));
-  (* SOFT_HLUTNM = "soft_lutpair56" *) 
+  (* SOFT_HLUTNM = "soft_lutpair55" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[13]_i_1 
@@ -36465,7 +36448,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[15]),
         .O(\sbaddress0_reg[31] [12]));
-  (* SOFT_HLUTNM = "soft_lutpair58" *) 
+  (* SOFT_HLUTNM = "soft_lutpair57" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[14]_i_1 
@@ -36475,7 +36458,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[16]),
         .O(\sbaddress0_reg[31] [13]));
-  (* SOFT_HLUTNM = "soft_lutpair40" *) 
+  (* SOFT_HLUTNM = "soft_lutpair39" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[15]_i_1 
@@ -36485,7 +36468,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[17]),
         .O(\sbaddress0_reg[31] [14]));
-  (* SOFT_HLUTNM = "soft_lutpair68" *) 
+  (* SOFT_HLUTNM = "soft_lutpair67" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[16]_i_1 
@@ -36495,7 +36478,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[18]),
         .O(\sbaddress0_reg[31] [15]));
-  (* SOFT_HLUTNM = "soft_lutpair69" *) 
+  (* SOFT_HLUTNM = "soft_lutpair68" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[17]_i_1 
@@ -36505,7 +36488,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[19]),
         .O(\sbaddress0_reg[31] [16]));
-  (* SOFT_HLUTNM = "soft_lutpair61" *) 
+  (* SOFT_HLUTNM = "soft_lutpair60" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[18]_i_1 
@@ -36515,7 +36498,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[20]),
         .O(\sbaddress0_reg[31] [17]));
-  (* SOFT_HLUTNM = "soft_lutpair62" *) 
+  (* SOFT_HLUTNM = "soft_lutpair61" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[19]_i_1 
@@ -36525,7 +36508,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[21]),
         .O(\sbaddress0_reg[31] [18]));
-  (* SOFT_HLUTNM = "soft_lutpair43" *) 
+  (* SOFT_HLUTNM = "soft_lutpair42" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[1]_i_1 
@@ -36535,7 +36518,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[3]),
         .O(\sbaddress0_reg[31] [0]));
-  (* SOFT_HLUTNM = "soft_lutpair38" *) 
+  (* SOFT_HLUTNM = "soft_lutpair37" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[20]_i_1 
@@ -36545,7 +36528,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[22]),
         .O(\sbaddress0_reg[31] [19]));
-  (* SOFT_HLUTNM = "soft_lutpair37" *) 
+  (* SOFT_HLUTNM = "soft_lutpair36" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[21]_i_1 
@@ -36555,7 +36538,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[23]),
         .O(\sbaddress0_reg[31] [20]));
-  (* SOFT_HLUTNM = "soft_lutpair48" *) 
+  (* SOFT_HLUTNM = "soft_lutpair47" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[22]_i_1 
@@ -36565,7 +36548,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[24]),
         .O(\sbaddress0_reg[31] [21]));
-  (* SOFT_HLUTNM = "soft_lutpair60" *) 
+  (* SOFT_HLUTNM = "soft_lutpair59" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[23]_i_1 
@@ -36575,7 +36558,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[25]),
         .O(\sbaddress0_reg[31] [22]));
-  (* SOFT_HLUTNM = "soft_lutpair39" *) 
+  (* SOFT_HLUTNM = "soft_lutpair38" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[28]_i_1 
@@ -36585,7 +36568,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[30]),
         .O(\sbaddress0_reg[31] [23]));
-  (* SOFT_HLUTNM = "soft_lutpair63" *) 
+  (* SOFT_HLUTNM = "soft_lutpair62" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[29]_i_1 
@@ -36595,7 +36578,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[31]),
         .O(\sbaddress0_reg[31] [24]));
-  (* SOFT_HLUTNM = "soft_lutpair42" *) 
+  (* SOFT_HLUTNM = "soft_lutpair41" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[2]_i_1 
@@ -36605,7 +36588,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[4]),
         .O(\sbaddress0_reg[31] [1]));
-  (* SOFT_HLUTNM = "soft_lutpair64" *) 
+  (* SOFT_HLUTNM = "soft_lutpair63" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[30]_i_1 
@@ -36625,7 +36608,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(Q[0]),
         .I5(\data0[31]_i_4_n_0 ),
         .O(\sbcs_reg[20] ));
-  (* SOFT_HLUTNM = "soft_lutpair65" *) 
+  (* SOFT_HLUTNM = "soft_lutpair64" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[31]_i_2 
@@ -36645,7 +36628,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(Q[1]),
         .I5(rx_valid),
         .O(\dm_mem_addr[31]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair41" *) 
+  (* SOFT_HLUTNM = "soft_lutpair40" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[3]_i_1 
@@ -36655,7 +36638,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[5]),
         .O(\sbaddress0_reg[31] [2]));
-  (* SOFT_HLUTNM = "soft_lutpair67" *) 
+  (* SOFT_HLUTNM = "soft_lutpair66" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[4]_i_1 
@@ -36665,7 +36648,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[6]),
         .O(\sbaddress0_reg[31] [3]));
-  (* SOFT_HLUTNM = "soft_lutpair47" *) 
+  (* SOFT_HLUTNM = "soft_lutpair46" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[5]_i_1 
@@ -36675,7 +36658,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[7]),
         .O(\sbaddress0_reg[31] [4]));
-  (* SOFT_HLUTNM = "soft_lutpair49" *) 
+  (* SOFT_HLUTNM = "soft_lutpair48" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[6]_i_1 
@@ -36685,7 +36668,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[8]),
         .O(\sbaddress0_reg[31] [5]));
-  (* SOFT_HLUTNM = "soft_lutpair66" *) 
+  (* SOFT_HLUTNM = "soft_lutpair65" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[7]_i_1 
@@ -36695,7 +36678,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[9]),
         .O(\sbaddress0_reg[31] [6]));
-  (* SOFT_HLUTNM = "soft_lutpair50" *) 
+  (* SOFT_HLUTNM = "soft_lutpair49" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[8]_i_1 
@@ -36705,7 +36688,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[10]),
         .O(\sbaddress0_reg[31] [7]));
-  (* SOFT_HLUTNM = "soft_lutpair51" *) 
+  (* SOFT_HLUTNM = "soft_lutpair50" *) 
   LUT5 #(
     .INIT(32'hFACA0ACA)) 
     \dm_mem_addr[9]_i_1 
@@ -36715,7 +36698,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(Q[11]),
         .O(\sbaddress0_reg[31] [8]));
-  (* SOFT_HLUTNM = "soft_lutpair70" *) 
+  (* SOFT_HLUTNM = "soft_lutpair69" *) 
   LUT5 #(
     .INIT(32'h00200000)) 
     \dm_mem_wdata[31]_i_1 
@@ -36725,7 +36708,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[0]),
         .I4(\recv_data_reg[39]_0 ),
         .O(\recv_data_reg[1]_3 ));
-  (* SOFT_HLUTNM = "soft_lutpair36" *) 
+  (* SOFT_HLUTNM = "soft_lutpair35" *) 
   LUT5 #(
     .INIT(32'h00008000)) 
     dm_mem_we_i_2
@@ -36754,7 +36737,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(\recv_data_reg[1]_0 ),
         .I4(\recv_data_reg[9]_0 ),
         .O(E));
-  (* SOFT_HLUTNM = "soft_lutpair31" *) 
+  (* SOFT_HLUTNM = "soft_lutpair30" *) 
   LUT3 #(
     .INIT(8'hBF)) 
     dm_reg_we_i_2
@@ -36762,7 +36745,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I1(Q[9]),
         .I2(Q[7]),
         .O(\recv_data_reg[9]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair46" *) 
+  (* SOFT_HLUTNM = "soft_lutpair45" *) 
   LUT5 #(
     .INIT(32'h80000000)) 
     dm_reg_we_i_3
@@ -36772,7 +36755,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[36]),
         .I4(\data0[31]_i_6_n_0 ),
         .O(\recv_data_reg[1]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair59" *) 
+  (* SOFT_HLUTNM = "soft_lutpair58" *) 
   LUT5 #(
     .INIT(32'h00000040)) 
     dm_reg_we_i_4
@@ -36792,7 +36775,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(Q[36]),
         .I5(dm_halt_req__23),
         .O(\recv_data_reg[0]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair53" *) 
+  (* SOFT_HLUTNM = "soft_lutpair52" *) 
   LUT3 #(
     .INIT(8'hEF)) 
     dm_reset_req_i_3
@@ -36800,91 +36783,91 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I1(rx_data[39]),
         .I2(rx_data[38]),
         .O(dm_reset_req_i_3_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair75" *) 
+  (* SOFT_HLUTNM = "soft_lutpair74" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \dmcontrol[10]_i_1 
        (.I0(Q[12]),
         .I1(Q[2]),
         .O(\recv_data_reg[23]_0 [4]));
-  (* SOFT_HLUTNM = "soft_lutpair101" *) 
+  (* SOFT_HLUTNM = "soft_lutpair100" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \dmcontrol[11]_i_1 
        (.I0(Q[13]),
         .I1(Q[2]),
         .O(\recv_data_reg[23]_0 [5]));
-  (* SOFT_HLUTNM = "soft_lutpair100" *) 
+  (* SOFT_HLUTNM = "soft_lutpair99" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \dmcontrol[12]_i_1 
        (.I0(Q[14]),
         .I1(Q[2]),
         .O(\recv_data_reg[23]_0 [6]));
-  (* SOFT_HLUTNM = "soft_lutpair112" *) 
+  (* SOFT_HLUTNM = "soft_lutpair111" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \dmcontrol[13]_i_1 
        (.I0(Q[15]),
         .I1(Q[2]),
         .O(\recv_data_reg[23]_0 [7]));
-  (* SOFT_HLUTNM = "soft_lutpair98" *) 
+  (* SOFT_HLUTNM = "soft_lutpair97" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \dmcontrol[14]_i_1 
        (.I0(Q[16]),
         .I1(Q[2]),
         .O(\recv_data_reg[23]_0 [8]));
-  (* SOFT_HLUTNM = "soft_lutpair97" *) 
+  (* SOFT_HLUTNM = "soft_lutpair96" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \dmcontrol[15]_i_1 
        (.I0(Q[17]),
         .I1(Q[2]),
         .O(\recv_data_reg[23]_0 [9]));
-  (* SOFT_HLUTNM = "soft_lutpair93" *) 
+  (* SOFT_HLUTNM = "soft_lutpair92" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \dmcontrol[16]_i_1 
        (.I0(Q[18]),
         .I1(Q[2]),
         .O(\recv_data_reg[23]_0 [10]));
-  (* SOFT_HLUTNM = "soft_lutpair96" *) 
+  (* SOFT_HLUTNM = "soft_lutpair95" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \dmcontrol[17]_i_1 
        (.I0(Q[19]),
         .I1(Q[2]),
         .O(\recv_data_reg[23]_0 [11]));
-  (* SOFT_HLUTNM = "soft_lutpair107" *) 
+  (* SOFT_HLUTNM = "soft_lutpair106" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \dmcontrol[18]_i_1 
        (.I0(Q[20]),
         .I1(Q[2]),
         .O(\recv_data_reg[23]_0 [12]));
-  (* SOFT_HLUTNM = "soft_lutpair95" *) 
+  (* SOFT_HLUTNM = "soft_lutpair94" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \dmcontrol[19]_i_1 
        (.I0(Q[21]),
         .I1(Q[2]),
         .O(\recv_data_reg[23]_0 [13]));
-  (* SOFT_HLUTNM = "soft_lutpair94" *) 
+  (* SOFT_HLUTNM = "soft_lutpair93" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \dmcontrol[20]_i_1 
        (.I0(Q[22]),
         .I1(Q[2]),
         .O(\recv_data_reg[23]_0 [14]));
-  (* SOFT_HLUTNM = "soft_lutpair99" *) 
+  (* SOFT_HLUTNM = "soft_lutpair98" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \dmcontrol[21]_i_1 
        (.I0(Q[23]),
         .I1(Q[2]),
         .O(\recv_data_reg[23]_0 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair57" *) 
+  (* SOFT_HLUTNM = "soft_lutpair56" *) 
   LUT5 #(
     .INIT(32'h00100000)) 
     \dmcontrol[31]_i_1 
@@ -36894,7 +36877,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[34]),
         .I4(\recv_data_reg[0]_0 ),
         .O(\recv_data_reg[35]_3 ));
-  (* SOFT_HLUTNM = "soft_lutpair53" *) 
+  (* SOFT_HLUTNM = "soft_lutpair52" *) 
   LUT5 #(
     .INIT(32'h00000040)) 
     \dmcontrol[31]_i_2 
@@ -36904,28 +36887,28 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(rx_data[39]),
         .I4(rx_data[37]),
         .O(\recv_data_reg[0]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair105" *) 
+  (* SOFT_HLUTNM = "soft_lutpair104" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \dmcontrol[6]_i_1 
        (.I0(Q[8]),
         .I1(Q[2]),
         .O(\recv_data_reg[23]_0 [0]));
-  (* SOFT_HLUTNM = "soft_lutpair104" *) 
+  (* SOFT_HLUTNM = "soft_lutpair103" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \dmcontrol[7]_i_1 
        (.I0(Q[9]),
         .I1(Q[2]),
         .O(\recv_data_reg[23]_0 [1]));
-  (* SOFT_HLUTNM = "soft_lutpair103" *) 
+  (* SOFT_HLUTNM = "soft_lutpair102" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \dmcontrol[8]_i_1 
        (.I0(Q[10]),
         .I1(Q[2]),
         .O(\recv_data_reg[23]_0 [2]));
-  (* SOFT_HLUTNM = "soft_lutpair102" *) 
+  (* SOFT_HLUTNM = "soft_lutpair101" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \dmcontrol[9]_i_1 
@@ -36942,7 +36925,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(\dmstatus[11]_i_5_n_0 ),
         .I5(\dmstatus[11]_i_6_n_0 ),
         .O(\recv_data_reg[36]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair93" *) 
+  (* SOFT_HLUTNM = "soft_lutpair92" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \dmstatus[11]_i_3 
@@ -36978,14 +36961,14 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(\dmstatus[11]_i_9_n_0 ),
         .I5(dm_reset_req_i_3_n_0),
         .O(\dmstatus[11]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair78" *) 
+  (* SOFT_HLUTNM = "soft_lutpair77" *) 
   LUT2 #(
     .INIT(4'h7)) 
     \dmstatus[11]_i_7 
        (.I0(Q[7]),
         .I1(Q[9]),
         .O(\dmstatus[11]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair80" *) 
+  (* SOFT_HLUTNM = "soft_lutpair79" *) 
   LUT4 #(
     .INIT(16'h0001)) 
     \dmstatus[11]_i_8 
@@ -37033,7 +37016,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(\recv_data_reg[0]_0 ),
         .I5(hartinfo),
         .O(\recv_data_reg[35]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair83" *) 
+  (* SOFT_HLUTNM = "soft_lutpair82" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \hartinfo[0]_i_2 
@@ -37050,7 +37033,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(Q[34]),
         .I5(Q[1]),
         .O(m2_req_i));
-  (* SOFT_HLUTNM = "soft_lutpair32" *) 
+  (* SOFT_HLUTNM = "soft_lutpair31" *) 
   LUT5 #(
     .INIT(32'hFFFFFFEF)) 
     hold_flag_o_i_22
@@ -37060,7 +37043,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(rx_data[39]),
         .I4(rx_data[37]),
         .O(hold_flag_o_i_22_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair57" *) 
+  (* SOFT_HLUTNM = "soft_lutpair56" *) 
   LUT3 #(
     .INIT(8'hFD)) 
     is_read_reg_i_10
@@ -37068,7 +37051,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I1(Q[35]),
         .I2(Q[34]),
         .O(is_read_reg_i_10_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair76" *) 
+  (* SOFT_HLUTNM = "soft_lutpair75" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     is_read_reg_i_11
@@ -37086,7 +37069,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(Q[4]),
         .I4(Q[5]),
         .O(is_read_reg_i_12_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair78" *) 
+  (* SOFT_HLUTNM = "soft_lutpair77" *) 
   LUT4 #(
     .INIT(16'hFFF7)) 
     is_read_reg_i_2
@@ -37135,7 +37118,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(Q[10]),
         .I5(is_read_reg_i_12_n_0),
         .O(is_read_reg_i_6_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair75" *) 
+  (* SOFT_HLUTNM = "soft_lutpair74" *) 
   LUT4 #(
     .INIT(16'h0001)) 
     is_read_reg_i_7
@@ -37144,7 +37127,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[8]),
         .I3(Q[13]),
         .O(is_read_reg_i_7_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair76" *) 
+  (* SOFT_HLUTNM = "soft_lutpair75" *) 
   LUT3 #(
     .INIT(8'hFE)) 
     is_read_reg_i_8
@@ -37152,21 +37135,21 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I1(Q[16]),
         .I2(Q[15]),
         .O(is_read_reg_i_8_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair85" *) 
+  (* SOFT_HLUTNM = "soft_lutpair84" *) 
   LUT2 #(
     .INIT(4'h2)) 
     is_read_reg_i_9
        (.I0(rx_valid),
         .I1(Q[1]),
         .O(is_read_reg_i_9_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair35" *) 
+  (* SOFT_HLUTNM = "soft_lutpair34" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \qout_r[31]_i_10__8 
        (.I0(rx_valid),
         .I1(Q[0]),
         .O(\qout_r[31]_i_10__8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair84" *) 
+  (* SOFT_HLUTNM = "soft_lutpair83" *) 
   LUT3 #(
     .INIT(8'hB0)) 
     \qout_r[31]_i_11__4 
@@ -37224,7 +37207,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(\read_data[31]_i_9_n_0 ),
         .I5(\read_data_reg[31]_0 [0]),
         .O(\read_data[0]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair87" *) 
+  (* SOFT_HLUTNM = "soft_lutpair86" *) 
   LUT3 #(
     .INIT(8'hF1)) 
     \read_data[0]_i_3 
@@ -37232,7 +37215,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I1(\read_data_reg[0] ),
         .I2(\read_data[24]_i_10_n_0 ),
         .O(\read_data[0]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair90" *) 
+  (* SOFT_HLUTNM = "soft_lutpair89" *) 
   LUT3 #(
     .INIT(8'h80)) 
     \read_data[0]_i_5 
@@ -37269,7 +37252,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(\read_data_reg[10]_0 ),
         .I5(\spi_ctrl_reg[1] [2]),
         .O(\read_data[10]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair72" *) 
+  (* SOFT_HLUTNM = "soft_lutpair71" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \read_data[10]_i_3 
@@ -37316,7 +37299,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(\read_data_reg[11]_0 ),
         .I5(\spi_ctrl_reg[1] [2]),
         .O(\read_data[11]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair30" *) 
+  (* SOFT_HLUTNM = "soft_lutpair29" *) 
   LUT5 #(
     .INIT(32'h0E000200)) 
     \read_data[11]_i_3 
@@ -37326,7 +37309,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(\read_data[24]_i_8_n_0 ),
         .I4(hartinfo),
         .O(\read_data[11]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair73" *) 
+  (* SOFT_HLUTNM = "soft_lutpair72" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \read_data[11]_i_4 
@@ -37567,7 +37550,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(\read_data_reg[16]_0 ),
         .I5(\spi_ctrl_reg[1] [2]),
         .O(\read_data[16]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair73" *) 
+  (* SOFT_HLUTNM = "soft_lutpair72" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \read_data[16]_i_4 
@@ -37622,7 +37605,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(\read_data_reg[17]_0 ),
         .I5(\spi_ctrl_reg[1] [2]),
         .O(\read_data[17]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair77" *) 
+  (* SOFT_HLUTNM = "soft_lutpair76" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \read_data[17]_i_4 
@@ -37768,7 +37751,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(\spi_ctrl_reg[1] [2]),
         .I5(need_resp_reg_0),
         .O(\read_data[1]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair74" *) 
+  (* SOFT_HLUTNM = "soft_lutpair73" *) 
   LUT3 #(
     .INIT(8'h40)) 
     \read_data[1]_i_4 
@@ -37786,7 +37769,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(is_read_reg),
         .I5(jtag_reg_data_i[1]),
         .O(\read_data[1]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair32" *) 
+  (* SOFT_HLUTNM = "soft_lutpair31" *) 
   LUT5 #(
     .INIT(32'h00000010)) 
     \read_data[1]_i_6 
@@ -37796,7 +37779,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(rx_data[39]),
         .I4(rx_data[37]),
         .O(\read_data[1]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair34" *) 
+  (* SOFT_HLUTNM = "soft_lutpair33" *) 
   LUT3 #(
     .INIT(8'h08)) 
     \read_data[1]_i_9 
@@ -37906,7 +37889,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(\read_data[22]_i_4_n_0 ),
         .I5(\read_data[22]_i_5_n_0 ),
         .O(\sbcs_reg[31] [22]));
-  (* SOFT_HLUTNM = "soft_lutpair44" *) 
+  (* SOFT_HLUTNM = "soft_lutpair43" *) 
   LUT5 #(
     .INIT(32'h00800000)) 
     \read_data[22]_i_10 
@@ -37916,7 +37899,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(\read_data[31]_i_10_n_0 ),
         .I4(is_read_reg),
         .O(\read_data[22]_i_10_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair44" *) 
+  (* SOFT_HLUTNM = "soft_lutpair43" *) 
   LUT5 #(
     .INIT(32'h00000080)) 
     \read_data[22]_i_11 
@@ -37946,7 +37929,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(\read_data_reg[22]_0 ),
         .I5(\spi_ctrl_reg[1] [2]),
         .O(\read_data[22]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair79" *) 
+  (* SOFT_HLUTNM = "soft_lutpair78" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \read_data[22]_i_4 
@@ -38049,7 +38032,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
        (.I0(\read_data[24]_i_8_n_0 ),
         .I1(\read_data[31]_i_15_n_0 ),
         .O(\read_data[24]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair87" *) 
+  (* SOFT_HLUTNM = "soft_lutpair86" *) 
   LUT3 #(
     .INIT(8'hF1)) 
     \read_data[24]_i_4 
@@ -38057,7 +38040,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I1(\read_data_reg[24] ),
         .I2(\read_data[24]_i_10_n_0 ),
         .O(\read_data[24]_i_4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair90" *) 
+  (* SOFT_HLUTNM = "soft_lutpair89" *) 
   LUT3 #(
     .INIT(8'h80)) 
     \read_data[24]_i_6 
@@ -38402,7 +38385,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(\read_data[30]_i_3_1 ),
         .I5(\read_data[24]_i_10_n_0 ),
         .O(\read_data[30]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair88" *) 
+  (* SOFT_HLUTNM = "soft_lutpair87" *) 
   LUT3 #(
     .INIT(8'h70)) 
     \read_data[31]_i_1 
@@ -38500,7 +38483,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(\read_data[31]_i_3_0 [31]),
         .I3(\read_data[22]_i_11_n_0 ),
         .O(\read_data[31]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair30" *) 
+  (* SOFT_HLUTNM = "soft_lutpair29" *) 
   LUT4 #(
     .INIT(16'h0800)) 
     \read_data[31]_i_8 
@@ -38509,7 +38492,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(\read_data[31]_i_15_n_0 ),
         .I3(\read_data[31]_i_10_n_0 ),
         .O(\read_data[31]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair74" *) 
+  (* SOFT_HLUTNM = "soft_lutpair73" *) 
   LUT4 #(
     .INIT(16'h0040)) 
     \read_data[31]_i_9 
@@ -38574,7 +38557,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(\read_data[31]_i_6_n_0 ),
         .I5(\read_data_reg[31] [4]),
         .O(\sbcs_reg[31] [4]));
-  (* SOFT_HLUTNM = "soft_lutpair71" *) 
+  (* SOFT_HLUTNM = "soft_lutpair70" *) 
   LUT4 #(
     .INIT(16'hFEEE)) 
     \read_data[4]_i_2 
@@ -38733,7 +38716,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(\read_data_reg[7]_0 ),
         .I5(\spi_ctrl_reg[1] [2]),
         .O(\read_data[7]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair72" *) 
+  (* SOFT_HLUTNM = "soft_lutpair71" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \read_data[7]_i_4 
@@ -38778,7 +38761,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(\read_data_reg[8]_0 ),
         .I5(\spi_ctrl_reg[1] [2]),
         .O(\read_data[8]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair34" *) 
+  (* SOFT_HLUTNM = "soft_lutpair33" *) 
   LUT5 #(
     .INIT(32'h0E000200)) 
     \read_data[8]_i_3 
@@ -38788,7 +38771,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I3(\read_data[24]_i_8_n_0 ),
         .I4(hartinfo),
         .O(\read_data[8]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair79" *) 
+  (* SOFT_HLUTNM = "soft_lutpair78" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \read_data[8]_i_4 
@@ -38825,7 +38808,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(\read_data[9]_i_4_n_0 ),
         .I5(\read_data[9]_i_5_n_0 ),
         .O(\sbcs_reg[31] [9]));
-  (* SOFT_HLUTNM = "soft_lutpair71" *) 
+  (* SOFT_HLUTNM = "soft_lutpair70" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \read_data[9]_i_2 
@@ -38842,7 +38825,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(\read_data_reg[9]_0 ),
         .I5(\spi_ctrl_reg[1] [2]),
         .O(\read_data[9]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair77" *) 
+  (* SOFT_HLUTNM = "soft_lutpair76" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \read_data[9]_i_4 
@@ -38871,224 +38854,224 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(\read_data[9]_i_3_1 ),
         .I5(\read_data[24]_i_10_n_0 ),
         .O(\read_data[9]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair133" *) 
+  (* SOFT_HLUTNM = "soft_lutpair132" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[0]_i_1 
        (.I0(\recv_data_reg[39]_3 [0]),
         .I1(state[1]),
         .O(\recv_data[0]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair138" *) 
+  (* SOFT_HLUTNM = "soft_lutpair137" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[10]_i_1 
        (.I0(\recv_data_reg[39]_3 [10]),
         .I1(state[1]),
         .O(\recv_data[10]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair139" *) 
+  (* SOFT_HLUTNM = "soft_lutpair138" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[11]_i_1 
        (.I0(\recv_data_reg[39]_3 [11]),
         .I1(state[1]),
         .O(\recv_data[11]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair139" *) 
+  (* SOFT_HLUTNM = "soft_lutpair138" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[12]_i_1 
        (.I0(\recv_data_reg[39]_3 [12]),
         .I1(state[1]),
         .O(\recv_data[12]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair140" *) 
+  (* SOFT_HLUTNM = "soft_lutpair139" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[13]_i_1 
        (.I0(\recv_data_reg[39]_3 [13]),
         .I1(state[1]),
         .O(\recv_data[13]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair140" *) 
+  (* SOFT_HLUTNM = "soft_lutpair139" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[14]_i_1 
        (.I0(\recv_data_reg[39]_3 [14]),
         .I1(state[1]),
         .O(\recv_data[14]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair141" *) 
+  (* SOFT_HLUTNM = "soft_lutpair140" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[15]_i_1 
        (.I0(\recv_data_reg[39]_3 [15]),
         .I1(state[1]),
         .O(\recv_data[15]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair141" *) 
+  (* SOFT_HLUTNM = "soft_lutpair140" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[16]_i_1 
        (.I0(\recv_data_reg[39]_3 [16]),
         .I1(state[1]),
         .O(\recv_data[16]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair142" *) 
+  (* SOFT_HLUTNM = "soft_lutpair141" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[17]_i_1 
        (.I0(\recv_data_reg[39]_3 [17]),
         .I1(state[1]),
         .O(\recv_data[17]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair142" *) 
+  (* SOFT_HLUTNM = "soft_lutpair141" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[18]_i_1 
        (.I0(\recv_data_reg[39]_3 [18]),
         .I1(state[1]),
         .O(\recv_data[18]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair143" *) 
+  (* SOFT_HLUTNM = "soft_lutpair142" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[19]_i_1 
        (.I0(\recv_data_reg[39]_3 [19]),
         .I1(state[1]),
         .O(\recv_data[19]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair134" *) 
+  (* SOFT_HLUTNM = "soft_lutpair133" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[1]_i_1 
        (.I0(\recv_data_reg[39]_3 [1]),
         .I1(state[1]),
         .O(\recv_data[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair143" *) 
+  (* SOFT_HLUTNM = "soft_lutpair142" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[20]_i_1 
        (.I0(\recv_data_reg[39]_3 [20]),
         .I1(state[1]),
         .O(\recv_data[20]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair144" *) 
+  (* SOFT_HLUTNM = "soft_lutpair143" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[21]_i_1 
        (.I0(\recv_data_reg[39]_3 [21]),
         .I1(state[1]),
         .O(\recv_data[21]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair144" *) 
+  (* SOFT_HLUTNM = "soft_lutpair143" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[22]_i_1 
        (.I0(\recv_data_reg[39]_3 [22]),
         .I1(state[1]),
         .O(\recv_data[22]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair145" *) 
+  (* SOFT_HLUTNM = "soft_lutpair144" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[23]_i_1 
        (.I0(\recv_data_reg[39]_3 [23]),
         .I1(state[1]),
         .O(\recv_data[23]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair145" *) 
+  (* SOFT_HLUTNM = "soft_lutpair144" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[24]_i_1 
        (.I0(\recv_data_reg[39]_3 [24]),
         .I1(state[1]),
         .O(\recv_data[24]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair146" *) 
+  (* SOFT_HLUTNM = "soft_lutpair145" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[25]_i_1 
        (.I0(\recv_data_reg[39]_3 [25]),
         .I1(state[1]),
         .O(\recv_data[25]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair146" *) 
+  (* SOFT_HLUTNM = "soft_lutpair145" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[26]_i_1 
        (.I0(\recv_data_reg[39]_3 [26]),
         .I1(state[1]),
         .O(\recv_data[26]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair147" *) 
+  (* SOFT_HLUTNM = "soft_lutpair146" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[27]_i_1 
        (.I0(\recv_data_reg[39]_3 [27]),
         .I1(state[1]),
         .O(\recv_data[27]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair147" *) 
+  (* SOFT_HLUTNM = "soft_lutpair146" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[28]_i_1 
        (.I0(\recv_data_reg[39]_3 [28]),
         .I1(state[1]),
         .O(\recv_data[28]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair148" *) 
+  (* SOFT_HLUTNM = "soft_lutpair147" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[29]_i_1 
        (.I0(\recv_data_reg[39]_3 [29]),
         .I1(state[1]),
         .O(\recv_data[29]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair134" *) 
+  (* SOFT_HLUTNM = "soft_lutpair133" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[2]_i_1 
        (.I0(\recv_data_reg[39]_3 [2]),
         .I1(state[1]),
         .O(\recv_data[2]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair148" *) 
+  (* SOFT_HLUTNM = "soft_lutpair147" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[30]_i_1 
        (.I0(\recv_data_reg[39]_3 [30]),
         .I1(state[1]),
         .O(\recv_data[30]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair149" *) 
+  (* SOFT_HLUTNM = "soft_lutpair148" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[31]_i_1 
        (.I0(\recv_data_reg[39]_3 [31]),
         .I1(state[1]),
         .O(\recv_data[31]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair149" *) 
+  (* SOFT_HLUTNM = "soft_lutpair148" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[32]_i_1 
        (.I0(\recv_data_reg[39]_3 [32]),
         .I1(state[1]),
         .O(\recv_data[32]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair150" *) 
+  (* SOFT_HLUTNM = "soft_lutpair149" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[33]_i_1 
        (.I0(\recv_data_reg[39]_3 [33]),
         .I1(state[1]),
         .O(\recv_data[33]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair150" *) 
+  (* SOFT_HLUTNM = "soft_lutpair149" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[34]_i_1 
        (.I0(\recv_data_reg[39]_3 [34]),
         .I1(state[1]),
         .O(\recv_data[34]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair151" *) 
+  (* SOFT_HLUTNM = "soft_lutpair150" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[35]_i_1 
        (.I0(\recv_data_reg[39]_3 [35]),
         .I1(state[1]),
         .O(\recv_data[35]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair151" *) 
+  (* SOFT_HLUTNM = "soft_lutpair150" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[36]_i_1 
        (.I0(\recv_data_reg[39]_3 [36]),
         .I1(state[1]),
         .O(\recv_data[36]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair152" *) 
+  (* SOFT_HLUTNM = "soft_lutpair151" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[37]_i_1 
        (.I0(\recv_data_reg[39]_3 [37]),
         .I1(state[1]),
         .O(\recv_data[37]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair152" *) 
+  (* SOFT_HLUTNM = "soft_lutpair151" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[38]_i_1 
@@ -39108,49 +39091,49 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
        (.I0(\recv_data_reg[39]_3 [39]),
         .I1(state[1]),
         .O(\recv_data[39]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair135" *) 
+  (* SOFT_HLUTNM = "soft_lutpair134" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[3]_i_1 
        (.I0(\recv_data_reg[39]_3 [3]),
         .I1(state[1]),
         .O(\recv_data[3]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair135" *) 
+  (* SOFT_HLUTNM = "soft_lutpair134" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[4]_i_1 
        (.I0(\recv_data_reg[39]_3 [4]),
         .I1(state[1]),
         .O(\recv_data[4]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair136" *) 
+  (* SOFT_HLUTNM = "soft_lutpair135" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[5]_i_1 
        (.I0(\recv_data_reg[39]_3 [5]),
         .I1(state[1]),
         .O(\recv_data[5]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair136" *) 
+  (* SOFT_HLUTNM = "soft_lutpair135" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[6]_i_1 
        (.I0(\recv_data_reg[39]_3 [6]),
         .I1(state[1]),
         .O(\recv_data[6]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair137" *) 
+  (* SOFT_HLUTNM = "soft_lutpair136" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[7]_i_1 
        (.I0(\recv_data_reg[39]_3 [7]),
         .I1(state[1]),
         .O(\recv_data[7]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair137" *) 
+  (* SOFT_HLUTNM = "soft_lutpair136" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[8]_i_1 
        (.I0(\recv_data_reg[39]_3 [8]),
         .I1(state[1]),
         .O(\recv_data[8]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair138" *) 
+  (* SOFT_HLUTNM = "soft_lutpair137" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \recv_data[9]_i_1 
@@ -39397,7 +39380,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .CLR(p_0_in0),
         .D(\recv_data[9]_i_1_n_0 ),
         .Q(Q[9]));
-  (* SOFT_HLUTNM = "soft_lutpair133" *) 
+  (* SOFT_HLUTNM = "soft_lutpair132" *) 
   LUT2 #(
     .INIT(4'h2)) 
     recv_rdy_i_1__0
@@ -39416,7 +39399,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .CLR(p_0_in0),
         .D(req),
         .Q(req_d_reg_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair86" *) 
+  (* SOFT_HLUTNM = "soft_lutpair85" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[34]_i_1 
@@ -39429,28 +39412,28 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
        (.I0(Q[35]),
         .I1(\req_data_reg[39] ),
         .O(\recv_data_reg[39]_2 [1]));
-  (* SOFT_HLUTNM = "soft_lutpair132" *) 
+  (* SOFT_HLUTNM = "soft_lutpair131" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[36]_i_1 
        (.I0(Q[36]),
         .I1(\req_data_reg[39] ),
         .O(\recv_data_reg[39]_2 [2]));
-  (* SOFT_HLUTNM = "soft_lutpair132" *) 
+  (* SOFT_HLUTNM = "soft_lutpair131" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[37]_i_1 
        (.I0(rx_data[37]),
         .I1(\req_data_reg[39] ),
         .O(\recv_data_reg[39]_2 [3]));
-  (* SOFT_HLUTNM = "soft_lutpair131" *) 
+  (* SOFT_HLUTNM = "soft_lutpair130" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[38]_i_1 
        (.I0(rx_data[38]),
         .I1(\req_data_reg[39] ),
         .O(\recv_data_reg[39]_2 [4]));
-  (* SOFT_HLUTNM = "soft_lutpair131" *) 
+  (* SOFT_HLUTNM = "soft_lutpair130" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[39]_i_2 
@@ -39463,7 +39446,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .CLR(p_0_in0),
         .D(req_d_reg_n_0),
         .Q(req_0));
-  (* SOFT_HLUTNM = "soft_lutpair86" *) 
+  (* SOFT_HLUTNM = "soft_lutpair85" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[0]_i_1 
@@ -39472,7 +39455,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[2]),
         .O(\recv_data_reg[1]_4 [0]));
-  (* SOFT_HLUTNM = "soft_lutpair52" *) 
+  (* SOFT_HLUTNM = "soft_lutpair51" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[10]_i_1 
@@ -39481,7 +39464,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[12]),
         .O(\recv_data_reg[1]_4 [10]));
-  (* SOFT_HLUTNM = "soft_lutpair54" *) 
+  (* SOFT_HLUTNM = "soft_lutpair53" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[11]_i_1 
@@ -39490,7 +39473,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[13]),
         .O(\recv_data_reg[1]_4 [11]));
-  (* SOFT_HLUTNM = "soft_lutpair55" *) 
+  (* SOFT_HLUTNM = "soft_lutpair54" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[12]_i_1 
@@ -39499,7 +39482,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[14]),
         .O(\recv_data_reg[1]_4 [12]));
-  (* SOFT_HLUTNM = "soft_lutpair56" *) 
+  (* SOFT_HLUTNM = "soft_lutpair55" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[13]_i_1 
@@ -39508,7 +39491,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[15]),
         .O(\recv_data_reg[1]_4 [13]));
-  (* SOFT_HLUTNM = "soft_lutpair58" *) 
+  (* SOFT_HLUTNM = "soft_lutpair57" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[14]_i_1 
@@ -39517,7 +39500,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[16]),
         .O(\recv_data_reg[1]_4 [14]));
-  (* SOFT_HLUTNM = "soft_lutpair40" *) 
+  (* SOFT_HLUTNM = "soft_lutpair39" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[15]_i_1 
@@ -39526,7 +39509,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[17]),
         .O(\recv_data_reg[1]_4 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair68" *) 
+  (* SOFT_HLUTNM = "soft_lutpair67" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[16]_i_1 
@@ -39535,7 +39518,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[18]),
         .O(\recv_data_reg[1]_4 [16]));
-  (* SOFT_HLUTNM = "soft_lutpair69" *) 
+  (* SOFT_HLUTNM = "soft_lutpair68" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[17]_i_1 
@@ -39544,7 +39527,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[19]),
         .O(\recv_data_reg[1]_4 [17]));
-  (* SOFT_HLUTNM = "soft_lutpair61" *) 
+  (* SOFT_HLUTNM = "soft_lutpair60" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[18]_i_1 
@@ -39553,7 +39536,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[20]),
         .O(\recv_data_reg[1]_4 [18]));
-  (* SOFT_HLUTNM = "soft_lutpair62" *) 
+  (* SOFT_HLUTNM = "soft_lutpair61" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[19]_i_1 
@@ -39562,7 +39545,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[21]),
         .O(\recv_data_reg[1]_4 [19]));
-  (* SOFT_HLUTNM = "soft_lutpair43" *) 
+  (* SOFT_HLUTNM = "soft_lutpair42" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[1]_i_1 
@@ -39571,7 +39554,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[3]),
         .O(\recv_data_reg[1]_4 [1]));
-  (* SOFT_HLUTNM = "soft_lutpair38" *) 
+  (* SOFT_HLUTNM = "soft_lutpair37" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[20]_i_1 
@@ -39580,7 +39563,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[22]),
         .O(\recv_data_reg[1]_4 [20]));
-  (* SOFT_HLUTNM = "soft_lutpair37" *) 
+  (* SOFT_HLUTNM = "soft_lutpair36" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[21]_i_1 
@@ -39589,7 +39572,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[23]),
         .O(\recv_data_reg[1]_4 [21]));
-  (* SOFT_HLUTNM = "soft_lutpair48" *) 
+  (* SOFT_HLUTNM = "soft_lutpair47" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[22]_i_1 
@@ -39598,7 +39581,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[24]),
         .O(\recv_data_reg[1]_4 [22]));
-  (* SOFT_HLUTNM = "soft_lutpair60" *) 
+  (* SOFT_HLUTNM = "soft_lutpair59" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[23]_i_1 
@@ -39607,7 +39590,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[25]),
         .O(\recv_data_reg[1]_4 [23]));
-  (* SOFT_HLUTNM = "soft_lutpair82" *) 
+  (* SOFT_HLUTNM = "soft_lutpair81" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[24]_i_1 
@@ -39616,7 +39599,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[26]),
         .O(\recv_data_reg[1]_4 [24]));
-  (* SOFT_HLUTNM = "soft_lutpair83" *) 
+  (* SOFT_HLUTNM = "soft_lutpair82" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[25]_i_1 
@@ -39625,7 +39608,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[27]),
         .O(\recv_data_reg[1]_4 [25]));
-  (* SOFT_HLUTNM = "soft_lutpair84" *) 
+  (* SOFT_HLUTNM = "soft_lutpair83" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[26]_i_1 
@@ -39634,7 +39617,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[28]),
         .O(\recv_data_reg[1]_4 [26]));
-  (* SOFT_HLUTNM = "soft_lutpair85" *) 
+  (* SOFT_HLUTNM = "soft_lutpair84" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[27]_i_1 
@@ -39643,7 +39626,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[29]),
         .O(\recv_data_reg[1]_4 [27]));
-  (* SOFT_HLUTNM = "soft_lutpair39" *) 
+  (* SOFT_HLUTNM = "soft_lutpair38" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[28]_i_1 
@@ -39652,7 +39635,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[30]),
         .O(\recv_data_reg[1]_4 [28]));
-  (* SOFT_HLUTNM = "soft_lutpair63" *) 
+  (* SOFT_HLUTNM = "soft_lutpair62" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[29]_i_1 
@@ -39661,7 +39644,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[31]),
         .O(\recv_data_reg[1]_4 [29]));
-  (* SOFT_HLUTNM = "soft_lutpair42" *) 
+  (* SOFT_HLUTNM = "soft_lutpair41" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[2]_i_1 
@@ -39670,7 +39653,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[4]),
         .O(\recv_data_reg[1]_4 [2]));
-  (* SOFT_HLUTNM = "soft_lutpair64" *) 
+  (* SOFT_HLUTNM = "soft_lutpair63" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[30]_i_1 
@@ -39689,7 +39672,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(Q[0]),
         .I5(\sbaddress0[31]_i_3_n_0 ),
         .O(\recv_data_reg[1]_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair65" *) 
+  (* SOFT_HLUTNM = "soft_lutpair64" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[31]_i_2 
@@ -39708,7 +39691,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(rx_data[39]),
         .I5(\read_data_reg[31] [16]),
         .O(\sbaddress0[31]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair41" *) 
+  (* SOFT_HLUTNM = "soft_lutpair40" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[3]_i_1 
@@ -39717,7 +39700,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[5]),
         .O(\recv_data_reg[1]_4 [3]));
-  (* SOFT_HLUTNM = "soft_lutpair67" *) 
+  (* SOFT_HLUTNM = "soft_lutpair66" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[4]_i_1 
@@ -39726,7 +39709,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[6]),
         .O(\recv_data_reg[1]_4 [4]));
-  (* SOFT_HLUTNM = "soft_lutpair47" *) 
+  (* SOFT_HLUTNM = "soft_lutpair46" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[5]_i_1 
@@ -39735,7 +39718,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[7]),
         .O(\recv_data_reg[1]_4 [5]));
-  (* SOFT_HLUTNM = "soft_lutpair49" *) 
+  (* SOFT_HLUTNM = "soft_lutpair48" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[6]_i_1 
@@ -39744,7 +39727,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[8]),
         .O(\recv_data_reg[1]_4 [6]));
-  (* SOFT_HLUTNM = "soft_lutpair66" *) 
+  (* SOFT_HLUTNM = "soft_lutpair65" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[7]_i_1 
@@ -39753,7 +39736,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[9]),
         .O(\recv_data_reg[1]_4 [7]));
-  (* SOFT_HLUTNM = "soft_lutpair50" *) 
+  (* SOFT_HLUTNM = "soft_lutpair49" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[8]_i_1 
@@ -39762,7 +39745,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[10]),
         .O(\recv_data_reg[1]_4 [8]));
-  (* SOFT_HLUTNM = "soft_lutpair51" *) 
+  (* SOFT_HLUTNM = "soft_lutpair50" *) 
   LUT4 #(
     .INIT(16'hEA2A)) 
     \sbaddress0[9]_i_1 
@@ -39771,168 +39754,168 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I2(Q[34]),
         .I3(Q[11]),
         .O(\recv_data_reg[1]_4 [9]));
-  (* SOFT_HLUTNM = "soft_lutpair116" *) 
+  (* SOFT_HLUTNM = "soft_lutpair115" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[0]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[2]),
         .O(\recv_data_reg[39]_1 [0]));
-  (* SOFT_HLUTNM = "soft_lutpair113" *) 
+  (* SOFT_HLUTNM = "soft_lutpair112" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \sbcs[10]_i_1 
        (.I0(Q[12]),
         .I1(rx_data[39]),
         .O(\recv_data_reg[39]_1 [10]));
-  (* SOFT_HLUTNM = "soft_lutpair101" *) 
+  (* SOFT_HLUTNM = "soft_lutpair100" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[11]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[13]),
         .O(\recv_data_reg[39]_1 [11]));
-  (* SOFT_HLUTNM = "soft_lutpair100" *) 
+  (* SOFT_HLUTNM = "soft_lutpair99" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[12]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[14]),
         .O(\recv_data_reg[39]_1 [12]));
-  (* SOFT_HLUTNM = "soft_lutpair112" *) 
+  (* SOFT_HLUTNM = "soft_lutpair111" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[13]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[15]),
         .O(\recv_data_reg[39]_1 [13]));
-  (* SOFT_HLUTNM = "soft_lutpair98" *) 
+  (* SOFT_HLUTNM = "soft_lutpair97" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[14]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[16]),
         .O(\recv_data_reg[39]_1 [14]));
-  (* SOFT_HLUTNM = "soft_lutpair97" *) 
+  (* SOFT_HLUTNM = "soft_lutpair96" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[15]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[17]),
         .O(\recv_data_reg[39]_1 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair111" *) 
+  (* SOFT_HLUTNM = "soft_lutpair110" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[16]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[18]),
         .O(\recv_data_reg[39]_1 [16]));
-  (* SOFT_HLUTNM = "soft_lutpair96" *) 
+  (* SOFT_HLUTNM = "soft_lutpair95" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[17]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[19]),
         .O(\recv_data_reg[39]_1 [17]));
-  (* SOFT_HLUTNM = "soft_lutpair107" *) 
+  (* SOFT_HLUTNM = "soft_lutpair106" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \sbcs[18]_i_1 
        (.I0(Q[20]),
         .I1(rx_data[39]),
         .O(\recv_data_reg[39]_1 [18]));
-  (* SOFT_HLUTNM = "soft_lutpair95" *) 
+  (* SOFT_HLUTNM = "soft_lutpair94" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[19]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[21]),
         .O(\recv_data_reg[39]_1 [19]));
-  (* SOFT_HLUTNM = "soft_lutpair116" *) 
+  (* SOFT_HLUTNM = "soft_lutpair115" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[1]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[3]),
         .O(\recv_data_reg[39]_1 [1]));
-  (* SOFT_HLUTNM = "soft_lutpair94" *) 
+  (* SOFT_HLUTNM = "soft_lutpair93" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[20]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[22]),
         .O(\recv_data_reg[39]_1 [20]));
-  (* SOFT_HLUTNM = "soft_lutpair99" *) 
+  (* SOFT_HLUTNM = "soft_lutpair98" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[21]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[23]),
         .O(\recv_data_reg[39]_1 [21]));
-  (* SOFT_HLUTNM = "soft_lutpair111" *) 
+  (* SOFT_HLUTNM = "soft_lutpair110" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[22]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[24]),
         .O(\recv_data_reg[39]_1 [22]));
-  (* SOFT_HLUTNM = "soft_lutpair110" *) 
+  (* SOFT_HLUTNM = "soft_lutpair109" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[23]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[25]),
         .O(\recv_data_reg[39]_1 [23]));
-  (* SOFT_HLUTNM = "soft_lutpair110" *) 
+  (* SOFT_HLUTNM = "soft_lutpair109" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[24]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[26]),
         .O(\recv_data_reg[39]_1 [24]));
-  (* SOFT_HLUTNM = "soft_lutpair80" *) 
+  (* SOFT_HLUTNM = "soft_lutpair79" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[25]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[27]),
         .O(\recv_data_reg[39]_1 [25]));
-  (* SOFT_HLUTNM = "soft_lutpair109" *) 
+  (* SOFT_HLUTNM = "soft_lutpair108" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[26]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[28]),
         .O(\recv_data_reg[39]_1 [26]));
-  (* SOFT_HLUTNM = "soft_lutpair109" *) 
+  (* SOFT_HLUTNM = "soft_lutpair108" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[27]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[29]),
         .O(\recv_data_reg[39]_1 [27]));
-  (* SOFT_HLUTNM = "soft_lutpair108" *) 
+  (* SOFT_HLUTNM = "soft_lutpair107" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[28]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[30]),
         .O(\recv_data_reg[39]_1 [28]));
-  (* SOFT_HLUTNM = "soft_lutpair108" *) 
+  (* SOFT_HLUTNM = "soft_lutpair107" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \sbcs[29]_i_1 
        (.I0(Q[31]),
         .I1(rx_data[39]),
         .O(\recv_data_reg[39]_1 [29]));
-  (* SOFT_HLUTNM = "soft_lutpair115" *) 
+  (* SOFT_HLUTNM = "soft_lutpair114" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \sbcs[2]_i_1 
        (.I0(Q[4]),
         .I1(rx_data[39]),
         .O(\recv_data_reg[39]_1 [2]));
-  (* SOFT_HLUTNM = "soft_lutpair106" *) 
+  (* SOFT_HLUTNM = "soft_lutpair105" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[30]_i_1 
@@ -39949,14 +39932,14 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(Q[1]),
         .I5(\sbcs[31]_i_4_n_0 ),
         .O(\recv_data_reg[0]_3 ));
-  (* SOFT_HLUTNM = "soft_lutpair106" *) 
+  (* SOFT_HLUTNM = "soft_lutpair105" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[31]_i_2 
        (.I0(rx_data[39]),
         .I1(Q[33]),
         .O(\recv_data_reg[39]_1 [31]));
-  (* SOFT_HLUTNM = "soft_lutpair36" *) 
+  (* SOFT_HLUTNM = "soft_lutpair35" *) 
   LUT5 #(
     .INIT(32'hFFFFFF7F)) 
     \sbcs[31]_i_3 
@@ -39976,56 +39959,56 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(Q[2]),
         .I5(\recv_data_reg[0]_0 ),
         .O(\sbcs[31]_i_4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair115" *) 
+  (* SOFT_HLUTNM = "soft_lutpair114" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[3]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[5]),
         .O(\recv_data_reg[39]_1 [3]));
-  (* SOFT_HLUTNM = "soft_lutpair114" *) 
+  (* SOFT_HLUTNM = "soft_lutpair113" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[4]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[6]),
         .O(\recv_data_reg[39]_1 [4]));
-  (* SOFT_HLUTNM = "soft_lutpair114" *) 
+  (* SOFT_HLUTNM = "soft_lutpair113" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[5]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[7]),
         .O(\recv_data_reg[39]_1 [5]));
-  (* SOFT_HLUTNM = "soft_lutpair105" *) 
+  (* SOFT_HLUTNM = "soft_lutpair104" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[6]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[8]),
         .O(\recv_data_reg[39]_1 [6]));
-  (* SOFT_HLUTNM = "soft_lutpair104" *) 
+  (* SOFT_HLUTNM = "soft_lutpair103" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[7]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[9]),
         .O(\recv_data_reg[39]_1 [7]));
-  (* SOFT_HLUTNM = "soft_lutpair103" *) 
+  (* SOFT_HLUTNM = "soft_lutpair102" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[8]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[10]),
         .O(\recv_data_reg[39]_1 [8]));
-  (* SOFT_HLUTNM = "soft_lutpair102" *) 
+  (* SOFT_HLUTNM = "soft_lutpair101" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sbcs[9]_i_1 
        (.I0(rx_data[39]),
         .I1(Q[11]),
         .O(\recv_data_reg[39]_1 [9]));
-  (* SOFT_HLUTNM = "soft_lutpair33" *) 
+  (* SOFT_HLUTNM = "soft_lutpair32" *) 
   LUT4 #(
     .INIT(16'h0400)) 
     \spi_ctrl[31]_i_18 
@@ -40078,7 +40061,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I1(state[0]),
         .I2(req_0),
         .O(\state[0]_i_1__5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair81" *) 
+  (* SOFT_HLUTNM = "soft_lutpair80" *) 
   LUT3 #(
     .INIT(8'h60)) 
     state_next
@@ -40120,7 +40103,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(\spi_ctrl_reg[1] [3]),
         .I5(\spi_ctrl_reg[1] [1]),
         .O(\dm_mem_addr_reg[30]_3 ));
-  (* SOFT_HLUTNM = "soft_lutpair89" *) 
+  (* SOFT_HLUTNM = "soft_lutpair88" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \tx_data[0]_i_1 
@@ -40148,7 +40131,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I4(m3_req_i),
         .I5(m1_addr_i),
         .O(chip_sel));
-  (* SOFT_HLUTNM = "soft_lutpair88" *) 
+  (* SOFT_HLUTNM = "soft_lutpair87" *) 
   LUT3 #(
     .INIT(8'hF4)) 
     \uart_ctrl[31]_i_25 
@@ -40156,7 +40139,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_rx_26
         .I1(rx_valid),
         .I2(need_resp),
         .O(\uart_ctrl[31]_i_25_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair89" *) 
+  (* SOFT_HLUTNM = "soft_lutpair88" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \uart_ctrl[31]_i_3 
@@ -40309,280 +40292,280 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_tx
         .I3(state[1]),
         .I4(ack),
         .O(req_data__0));
-  (* SOFT_HLUTNM = "soft_lutpair207" *) 
+  (* SOFT_HLUTNM = "soft_lutpair206" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[0]_i_1 
        (.I0(\req_data_reg[39]_1 [0]),
         .I1(state[1]),
         .O(req_data0_in[0]));
-  (* SOFT_HLUTNM = "soft_lutpair212" *) 
+  (* SOFT_HLUTNM = "soft_lutpair211" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[10]_i_1 
        (.I0(\req_data_reg[39]_1 [10]),
         .I1(state[1]),
         .O(req_data0_in[10]));
-  (* SOFT_HLUTNM = "soft_lutpair212" *) 
+  (* SOFT_HLUTNM = "soft_lutpair211" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[11]_i_1 
        (.I0(\req_data_reg[39]_1 [11]),
         .I1(state[1]),
         .O(req_data0_in[11]));
-  (* SOFT_HLUTNM = "soft_lutpair213" *) 
+  (* SOFT_HLUTNM = "soft_lutpair212" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[12]_i_1 
        (.I0(\req_data_reg[39]_1 [12]),
         .I1(state[1]),
         .O(req_data0_in[12]));
-  (* SOFT_HLUTNM = "soft_lutpair213" *) 
+  (* SOFT_HLUTNM = "soft_lutpair212" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[13]_i_1 
        (.I0(\req_data_reg[39]_1 [13]),
         .I1(state[1]),
         .O(req_data0_in[13]));
-  (* SOFT_HLUTNM = "soft_lutpair214" *) 
+  (* SOFT_HLUTNM = "soft_lutpair213" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[14]_i_1 
        (.I0(\req_data_reg[39]_1 [14]),
         .I1(state[1]),
         .O(req_data0_in[14]));
-  (* SOFT_HLUTNM = "soft_lutpair214" *) 
+  (* SOFT_HLUTNM = "soft_lutpair213" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[15]_i_1 
        (.I0(\req_data_reg[39]_1 [15]),
         .I1(state[1]),
         .O(req_data0_in[15]));
-  (* SOFT_HLUTNM = "soft_lutpair215" *) 
+  (* SOFT_HLUTNM = "soft_lutpair214" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[16]_i_1 
        (.I0(\req_data_reg[39]_1 [16]),
         .I1(state[1]),
         .O(req_data0_in[16]));
-  (* SOFT_HLUTNM = "soft_lutpair215" *) 
+  (* SOFT_HLUTNM = "soft_lutpair214" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[17]_i_1 
        (.I0(\req_data_reg[39]_1 [17]),
         .I1(state[1]),
         .O(req_data0_in[17]));
-  (* SOFT_HLUTNM = "soft_lutpair216" *) 
+  (* SOFT_HLUTNM = "soft_lutpair215" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[18]_i_1 
        (.I0(\req_data_reg[39]_1 [18]),
         .I1(state[1]),
         .O(req_data0_in[18]));
-  (* SOFT_HLUTNM = "soft_lutpair216" *) 
+  (* SOFT_HLUTNM = "soft_lutpair215" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[19]_i_1 
        (.I0(\req_data_reg[39]_1 [19]),
         .I1(state[1]),
         .O(req_data0_in[19]));
-  (* SOFT_HLUTNM = "soft_lutpair207" *) 
+  (* SOFT_HLUTNM = "soft_lutpair206" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[1]_i_1 
        (.I0(\req_data_reg[39]_1 [1]),
         .I1(state[1]),
         .O(req_data0_in[1]));
-  (* SOFT_HLUTNM = "soft_lutpair217" *) 
+  (* SOFT_HLUTNM = "soft_lutpair216" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[20]_i_1 
        (.I0(\req_data_reg[39]_1 [20]),
         .I1(state[1]),
         .O(req_data0_in[20]));
-  (* SOFT_HLUTNM = "soft_lutpair217" *) 
+  (* SOFT_HLUTNM = "soft_lutpair216" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[21]_i_1 
        (.I0(\req_data_reg[39]_1 [21]),
         .I1(state[1]),
         .O(req_data0_in[21]));
-  (* SOFT_HLUTNM = "soft_lutpair218" *) 
+  (* SOFT_HLUTNM = "soft_lutpair217" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[22]_i_1 
        (.I0(\req_data_reg[39]_1 [22]),
         .I1(state[1]),
         .O(req_data0_in[22]));
-  (* SOFT_HLUTNM = "soft_lutpair218" *) 
+  (* SOFT_HLUTNM = "soft_lutpair217" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[23]_i_1 
        (.I0(\req_data_reg[39]_1 [23]),
         .I1(state[1]),
         .O(req_data0_in[23]));
-  (* SOFT_HLUTNM = "soft_lutpair219" *) 
+  (* SOFT_HLUTNM = "soft_lutpair218" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[24]_i_1 
        (.I0(\req_data_reg[39]_1 [24]),
         .I1(state[1]),
         .O(req_data0_in[24]));
-  (* SOFT_HLUTNM = "soft_lutpair219" *) 
+  (* SOFT_HLUTNM = "soft_lutpair218" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[25]_i_1 
        (.I0(\req_data_reg[39]_1 [25]),
         .I1(state[1]),
         .O(req_data0_in[25]));
-  (* SOFT_HLUTNM = "soft_lutpair220" *) 
+  (* SOFT_HLUTNM = "soft_lutpair219" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[26]_i_1 
        (.I0(\req_data_reg[39]_1 [26]),
         .I1(state[1]),
         .O(req_data0_in[26]));
-  (* SOFT_HLUTNM = "soft_lutpair220" *) 
+  (* SOFT_HLUTNM = "soft_lutpair219" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[27]_i_1 
        (.I0(\req_data_reg[39]_1 [27]),
         .I1(state[1]),
         .O(req_data0_in[27]));
-  (* SOFT_HLUTNM = "soft_lutpair221" *) 
+  (* SOFT_HLUTNM = "soft_lutpair220" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[28]_i_1 
        (.I0(\req_data_reg[39]_1 [28]),
         .I1(state[1]),
         .O(req_data0_in[28]));
-  (* SOFT_HLUTNM = "soft_lutpair221" *) 
+  (* SOFT_HLUTNM = "soft_lutpair220" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[29]_i_1 
        (.I0(\req_data_reg[39]_1 [29]),
         .I1(state[1]),
         .O(req_data0_in[29]));
-  (* SOFT_HLUTNM = "soft_lutpair208" *) 
+  (* SOFT_HLUTNM = "soft_lutpair207" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[2]_i_1 
        (.I0(\req_data_reg[39]_1 [2]),
         .I1(state[1]),
         .O(req_data0_in[2]));
-  (* SOFT_HLUTNM = "soft_lutpair222" *) 
+  (* SOFT_HLUTNM = "soft_lutpair221" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[30]_i_1 
        (.I0(\req_data_reg[39]_1 [30]),
         .I1(state[1]),
         .O(req_data0_in[30]));
-  (* SOFT_HLUTNM = "soft_lutpair222" *) 
+  (* SOFT_HLUTNM = "soft_lutpair221" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[31]_i_1 
        (.I0(\req_data_reg[39]_1 [31]),
         .I1(state[1]),
         .O(req_data0_in[31]));
-  (* SOFT_HLUTNM = "soft_lutpair223" *) 
+  (* SOFT_HLUTNM = "soft_lutpair222" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[32]_i_1 
        (.I0(\req_data_reg[39]_1 [32]),
         .I1(state[1]),
         .O(req_data0_in[32]));
-  (* SOFT_HLUTNM = "soft_lutpair223" *) 
+  (* SOFT_HLUTNM = "soft_lutpair222" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[33]_i_1 
        (.I0(\req_data_reg[39]_1 [33]),
         .I1(state[1]),
         .O(req_data0_in[33]));
-  (* SOFT_HLUTNM = "soft_lutpair224" *) 
+  (* SOFT_HLUTNM = "soft_lutpair223" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[34]_i_1 
        (.I0(\req_data_reg[39]_1 [34]),
         .I1(state[1]),
         .O(req_data0_in[34]));
-  (* SOFT_HLUTNM = "soft_lutpair224" *) 
+  (* SOFT_HLUTNM = "soft_lutpair223" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[35]_i_1 
        (.I0(\req_data_reg[39]_1 [35]),
         .I1(state[1]),
         .O(req_data0_in[35]));
-  (* SOFT_HLUTNM = "soft_lutpair225" *) 
+  (* SOFT_HLUTNM = "soft_lutpair224" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[36]_i_1 
        (.I0(\req_data_reg[39]_1 [36]),
         .I1(state[1]),
         .O(req_data0_in[36]));
-  (* SOFT_HLUTNM = "soft_lutpair225" *) 
+  (* SOFT_HLUTNM = "soft_lutpair224" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[37]_i_1 
        (.I0(\req_data_reg[39]_1 [37]),
         .I1(state[1]),
         .O(req_data0_in[37]));
-  (* SOFT_HLUTNM = "soft_lutpair226" *) 
+  (* SOFT_HLUTNM = "soft_lutpair225" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[38]_i_1 
        (.I0(\req_data_reg[39]_1 [38]),
         .I1(state[1]),
         .O(req_data0_in[38]));
-  (* SOFT_HLUTNM = "soft_lutpair226" *) 
+  (* SOFT_HLUTNM = "soft_lutpair225" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[39]_i_1 
        (.I0(\req_data_reg[39]_1 [39]),
         .I1(state[1]),
         .O(req_data0_in[39]));
-  (* SOFT_HLUTNM = "soft_lutpair208" *) 
+  (* SOFT_HLUTNM = "soft_lutpair207" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[3]_i_1 
        (.I0(\req_data_reg[39]_1 [3]),
         .I1(state[1]),
         .O(req_data0_in[3]));
-  (* SOFT_HLUTNM = "soft_lutpair209" *) 
+  (* SOFT_HLUTNM = "soft_lutpair208" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[4]_i_1 
        (.I0(\req_data_reg[39]_1 [4]),
         .I1(state[1]),
         .O(req_data0_in[4]));
-  (* SOFT_HLUTNM = "soft_lutpair209" *) 
+  (* SOFT_HLUTNM = "soft_lutpair208" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[5]_i_1 
        (.I0(\req_data_reg[39]_1 [5]),
         .I1(state[1]),
         .O(req_data0_in[5]));
-  (* SOFT_HLUTNM = "soft_lutpair210" *) 
+  (* SOFT_HLUTNM = "soft_lutpair209" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[6]_i_1 
        (.I0(\req_data_reg[39]_1 [6]),
         .I1(state[1]),
         .O(req_data0_in[6]));
-  (* SOFT_HLUTNM = "soft_lutpair210" *) 
+  (* SOFT_HLUTNM = "soft_lutpair209" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[7]_i_1 
        (.I0(\req_data_reg[39]_1 [7]),
         .I1(state[1]),
         .O(req_data0_in[7]));
-  (* SOFT_HLUTNM = "soft_lutpair211" *) 
+  (* SOFT_HLUTNM = "soft_lutpair210" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[8]_i_1 
        (.I0(\req_data_reg[39]_1 [8]),
         .I1(state[1]),
         .O(req_data0_in[8]));
-  (* SOFT_HLUTNM = "soft_lutpair211" *) 
+  (* SOFT_HLUTNM = "soft_lutpair210" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[9]_i_1 
@@ -40854,7 +40837,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_tx
         .I3(state[2]),
         .I4(ack),
         .O(state_next[0]));
-  (* SOFT_HLUTNM = "soft_lutpair206" *) 
+  (* SOFT_HLUTNM = "soft_lutpair205" *) 
   LUT5 #(
     .INIT(32'h00080308)) 
     \state[1]_i_1 
@@ -40864,7 +40847,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_tx
         .I3(state[1]),
         .I4(ack),
         .O(state_next[1]));
-  (* SOFT_HLUTNM = "soft_lutpair206" *) 
+  (* SOFT_HLUTNM = "soft_lutpair205" *) 
   LUT4 #(
     .INIT(16'h0440)) 
     \state[2]_i_1 
@@ -40977,175 +40960,175 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_tx_27
         .CLR(p_0_in0),
         .D(ack_d_reg_n_0),
         .Q(ack_0));
-  (* SOFT_HLUTNM = "soft_lutpair165" *) 
+  (* SOFT_HLUTNM = "soft_lutpair164" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[10]_i_1 
        (.I0(\req_data_reg[33]_0 [8]),
         .I1(Q),
         .O(\req_data[10]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair165" *) 
+  (* SOFT_HLUTNM = "soft_lutpair164" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[11]_i_1 
        (.I0(\req_data_reg[33]_0 [9]),
         .I1(Q),
         .O(\req_data[11]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair164" *) 
+  (* SOFT_HLUTNM = "soft_lutpair163" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[12]_i_1 
        (.I0(\req_data_reg[33]_0 [10]),
         .I1(Q),
         .O(\req_data[12]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair164" *) 
+  (* SOFT_HLUTNM = "soft_lutpair163" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[13]_i_1 
        (.I0(\req_data_reg[33]_0 [11]),
         .I1(Q),
         .O(\req_data[13]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair163" *) 
+  (* SOFT_HLUTNM = "soft_lutpair162" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[14]_i_1 
        (.I0(\req_data_reg[33]_0 [12]),
         .I1(Q),
         .O(\req_data[14]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair163" *) 
+  (* SOFT_HLUTNM = "soft_lutpair162" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[15]_i_1 
        (.I0(\req_data_reg[33]_0 [13]),
         .I1(Q),
         .O(\req_data[15]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair162" *) 
+  (* SOFT_HLUTNM = "soft_lutpair161" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[16]_i_1 
        (.I0(\req_data_reg[33]_0 [14]),
         .I1(Q),
         .O(\req_data[16]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair162" *) 
+  (* SOFT_HLUTNM = "soft_lutpair161" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[17]_i_1 
        (.I0(\req_data_reg[33]_0 [15]),
         .I1(Q),
         .O(\req_data[17]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair161" *) 
+  (* SOFT_HLUTNM = "soft_lutpair160" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[18]_i_1 
        (.I0(\req_data_reg[33]_0 [16]),
         .I1(Q),
         .O(\req_data[18]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair161" *) 
+  (* SOFT_HLUTNM = "soft_lutpair160" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[19]_i_1 
        (.I0(\req_data_reg[33]_0 [17]),
         .I1(Q),
         .O(\req_data[19]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair160" *) 
+  (* SOFT_HLUTNM = "soft_lutpair159" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[20]_i_1 
        (.I0(\req_data_reg[33]_0 [18]),
         .I1(Q),
         .O(\req_data[20]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair160" *) 
+  (* SOFT_HLUTNM = "soft_lutpair159" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[21]_i_1 
        (.I0(\req_data_reg[33]_0 [19]),
         .I1(Q),
         .O(\req_data[21]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair159" *) 
+  (* SOFT_HLUTNM = "soft_lutpair158" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[22]_i_1 
        (.I0(\req_data_reg[33]_0 [20]),
         .I1(Q),
         .O(\req_data[22]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair159" *) 
+  (* SOFT_HLUTNM = "soft_lutpair158" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[23]_i_1 
        (.I0(\req_data_reg[33]_0 [21]),
         .I1(Q),
         .O(\req_data[23]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair158" *) 
+  (* SOFT_HLUTNM = "soft_lutpair157" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[24]_i_1 
        (.I0(\req_data_reg[33]_0 [22]),
         .I1(Q),
         .O(\req_data[24]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair158" *) 
+  (* SOFT_HLUTNM = "soft_lutpair157" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[25]_i_1 
        (.I0(\req_data_reg[33]_0 [23]),
         .I1(Q),
         .O(\req_data[25]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair157" *) 
+  (* SOFT_HLUTNM = "soft_lutpair156" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[26]_i_1 
        (.I0(\req_data_reg[33]_0 [24]),
         .I1(Q),
         .O(\req_data[26]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair157" *) 
+  (* SOFT_HLUTNM = "soft_lutpair156" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[27]_i_1 
        (.I0(\req_data_reg[33]_0 [25]),
         .I1(Q),
         .O(\req_data[27]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair156" *) 
+  (* SOFT_HLUTNM = "soft_lutpair155" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[28]_i_1 
        (.I0(\req_data_reg[33]_0 [26]),
         .I1(Q),
         .O(\req_data[28]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair154" *) 
+  (* SOFT_HLUTNM = "soft_lutpair153" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[29]_i_1 
        (.I0(\req_data_reg[33]_0 [27]),
         .I1(Q),
         .O(\req_data[29]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair169" *) 
+  (* SOFT_HLUTNM = "soft_lutpair168" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[2]_i_1 
        (.I0(\req_data_reg[33]_0 [0]),
         .I1(Q),
         .O(\req_data[2]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair156" *) 
+  (* SOFT_HLUTNM = "soft_lutpair155" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[30]_i_1 
        (.I0(\req_data_reg[33]_0 [28]),
         .I1(Q),
         .O(\req_data[30]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair155" *) 
+  (* SOFT_HLUTNM = "soft_lutpair154" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[31]_i_1 
        (.I0(\req_data_reg[33]_0 [29]),
         .I1(Q),
         .O(\req_data[31]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair155" *) 
+  (* SOFT_HLUTNM = "soft_lutpair154" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[32]_i_1 
        (.I0(\req_data_reg[33]_0 [30]),
         .I1(Q),
         .O(\req_data[32]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair154" *) 
+  (* SOFT_HLUTNM = "soft_lutpair153" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[33]_i_1 
@@ -41161,49 +41144,49 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_tx_27
         .I3(state[0]),
         .I4(need_resp),
         .O(req_data));
-  (* SOFT_HLUTNM = "soft_lutpair169" *) 
+  (* SOFT_HLUTNM = "soft_lutpair168" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[3]_i_1 
        (.I0(\req_data_reg[33]_0 [1]),
         .I1(Q),
         .O(\req_data[3]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair168" *) 
+  (* SOFT_HLUTNM = "soft_lutpair167" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[4]_i_1 
        (.I0(\req_data_reg[33]_0 [2]),
         .I1(Q),
         .O(\req_data[4]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair168" *) 
+  (* SOFT_HLUTNM = "soft_lutpair167" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[5]_i_1 
        (.I0(\req_data_reg[33]_0 [3]),
         .I1(Q),
         .O(\req_data[5]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair167" *) 
+  (* SOFT_HLUTNM = "soft_lutpair166" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[6]_i_1 
        (.I0(\req_data_reg[33]_0 [4]),
         .I1(Q),
         .O(\req_data[6]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair167" *) 
+  (* SOFT_HLUTNM = "soft_lutpair166" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[7]_i_1 
        (.I0(\req_data_reg[33]_0 [5]),
         .I1(Q),
         .O(\req_data[7]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair166" *) 
+  (* SOFT_HLUTNM = "soft_lutpair165" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[8]_i_1 
        (.I0(\req_data_reg[33]_0 [6]),
         .I1(Q),
         .O(\req_data[8]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair166" *) 
+  (* SOFT_HLUTNM = "soft_lutpair165" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \req_data[9]_i_1 
@@ -41463,7 +41446,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_tx_27
         .I3(Q),
         .I4(state[2]),
         .O(state_next[0]));
-  (* SOFT_HLUTNM = "soft_lutpair153" *) 
+  (* SOFT_HLUTNM = "soft_lutpair152" *) 
   LUT5 #(
     .INIT(32'h03100010)) 
     \state[1]_i_1__1 
@@ -41473,7 +41456,7 @@ module design_1_tinyriscv_top_IO_0_0_full_handshake_tx_27
         .I3(state[0]),
         .I4(need_resp),
         .O(state_next[1]));
-  (* SOFT_HLUTNM = "soft_lutpair153" *) 
+  (* SOFT_HLUTNM = "soft_lutpair152" *) 
   LUT4 #(
     .INIT(16'h0220)) 
     \state[2]_i_1__1 
@@ -43068,7 +43051,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
   wire [8:0]regs_rdata2_o;
   wire rst;
 
-  (* SOFT_HLUTNM = "soft_lutpair1009" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1008" *) 
   LUT1 #(
     .INIT(2'h1)) 
     \cause[1]_i_1 
@@ -43084,7 +43067,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[28]_0 ),
         .I5(\qout_r_reg[21]_0 ),
         .O(cause1_out[2]));
-  (* SOFT_HLUTNM = "soft_lutpair1009" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1008" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \cause[3]_i_1 
@@ -43110,7 +43093,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I3(Q),
         .I4(\csr_state_reg[3] ),
         .O(D[1]));
-  (* SOFT_HLUTNM = "soft_lutpair949" *) 
+  (* SOFT_HLUTNM = "soft_lutpair948" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \csr_state[3]_i_2 
@@ -43138,7 +43121,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I3(\qout_r_reg[23]_1 ),
         .I4(\csr_state[4]_i_13_n_0 ),
         .O(\csr_state[4]_i_10_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair976" *) 
+  (* SOFT_HLUTNM = "soft_lutpair975" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \csr_state[4]_i_11 
@@ -43147,7 +43130,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I2(if_inst_o[11]),
         .I3(if_inst_o[10]),
         .O(\csr_state[4]_i_11_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair943" *) 
+  (* SOFT_HLUTNM = "soft_lutpair942" *) 
   LUT5 #(
     .INIT(32'hFFFFFFFE)) 
     \csr_state[4]_i_12 
@@ -43157,7 +43140,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I3(\qout_r_reg[13]_0 ),
         .I4(\csr_state[4]_i_14_n_0 ),
         .O(\csr_state[4]_i_12_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair948" *) 
+  (* SOFT_HLUTNM = "soft_lutpair947" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \csr_state[4]_i_13 
@@ -43166,7 +43149,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I2(\qout_r_reg[31]_0 ),
         .I3(\qout_r_reg[30]_0 ),
         .O(\csr_state[4]_i_13_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair975" *) 
+  (* SOFT_HLUTNM = "soft_lutpair974" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \csr_state[4]_i_14 
@@ -43175,7 +43158,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I2(\qout_r_reg[19]_2 ),
         .I3(\qout_r_reg[18]_1 ),
         .O(\csr_state[4]_i_14_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair938" *) 
+  (* SOFT_HLUTNM = "soft_lutpair937" *) 
   LUT5 #(
     .INIT(32'h08000000)) 
     \csr_state[4]_i_4 
@@ -43195,7 +43178,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[2]_0 ),
         .I5(\csr_state[4]_i_10_n_0 ),
         .O(\csr_state[4]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair938" *) 
+  (* SOFT_HLUTNM = "soft_lutpair937" *) 
   LUT3 #(
     .INIT(8'hFE)) 
     \csr_state[4]_i_7 
@@ -43233,14 +43216,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[28]_1 [0]),
         .I5(\qout_r_reg[23]_0 ),
         .O(\reg_wdata_o_reg[31]_0 [0]));
-  (* SOFT_HLUTNM = "soft_lutpair984" *) 
+  (* SOFT_HLUTNM = "soft_lutpair983" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[0]_i_1__10 
        (.I0(\qout_r[11]_i_2__4_n_0 ),
         .I1(\qout_r_reg[20]_0 ),
         .O(id_csr_raddr_o[0]));
-  (* SOFT_HLUTNM = "soft_lutpair1008" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1007" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \qout_r[0]_i_1__11 
@@ -43277,14 +43260,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[20]_0 ),
         .I5(\qout_r[0]_i_3__1_n_0 ),
         .O(id_op2_o[0]));
-  (* SOFT_HLUTNM = "soft_lutpair952" *) 
+  (* SOFT_HLUTNM = "soft_lutpair951" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[0]_i_1__6 
        (.I0(\qout_r[31]_i_2__2_n_0 ),
         .I1(\qout_r_reg[20]_0 ),
         .O(id_op2_jump_o[0]));
-  (* SOFT_HLUTNM = "soft_lutpair1007" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1006" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[0]_i_1__7 
@@ -43301,7 +43284,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r[0]_i_3__2_n_0 ),
         .I5(\qout_r[0]_i_4_n_0 ),
         .O(id_reg_we_o));
-  (* SOFT_HLUTNM = "soft_lutpair986" *) 
+  (* SOFT_HLUTNM = "soft_lutpair985" *) 
   LUT3 #(
     .INIT(8'hE0)) 
     \qout_r[0]_i_1__9 
@@ -43309,14 +43292,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I1(\qout_r_reg[13]_0 ),
         .I2(\qout_r[11]_i_2__4_n_0 ),
         .O(id_csr_we_o));
-  (* SOFT_HLUTNM = "soft_lutpair953" *) 
+  (* SOFT_HLUTNM = "soft_lutpair952" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[0]_i_2__1 
        (.I0(\qout_r[31]_i_3__3_n_0 ),
         .I1(\qout_r_reg[1]_7 [0]),
         .O(\qout_r[0]_i_2__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair966" *) 
+  (* SOFT_HLUTNM = "soft_lutpair965" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[0]_i_2__2 
@@ -43339,7 +43322,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
        (.I0(\qout_r[4]_i_3__0_n_0 ),
         .I1(\qout_r_reg[7]_0 ),
         .O(\qout_r[0]_i_3__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair997" *) 
+  (* SOFT_HLUTNM = "soft_lutpair996" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \qout_r[0]_i_3__2 
@@ -43433,35 +43416,35 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[23]_0 ),
         .I5(\qout_r[31]_i_3__5_n_0 ),
         .O(id_op2_o[10]));
-  (* SOFT_HLUTNM = "soft_lutpair999" *) 
+  (* SOFT_HLUTNM = "soft_lutpair998" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[10]_i_1__5 
        (.I0(\qout_r[31]_i_2__3_n_0 ),
         .I1(\qout_r_reg[30]_0 ),
         .O(id_op2_jump_o[10]));
-  (* SOFT_HLUTNM = "soft_lutpair1006" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1005" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[10]_i_1__6 
        (.I0(\qout_r[11]_i_2__4_n_0 ),
         .I1(\qout_r_reg[30]_0 ),
         .O(id_csr_raddr_o[10]));
-  (* SOFT_HLUTNM = "soft_lutpair960" *) 
+  (* SOFT_HLUTNM = "soft_lutpair959" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[10]_i_2__0 
        (.I0(\qout_r[31]_i_3__3_n_0 ),
         .I1(if_inst_addr_o[8]),
         .O(\qout_r[10]_i_2__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair987" *) 
+  (* SOFT_HLUTNM = "soft_lutpair986" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[10]_i_2__1 
        (.I0(\qout_r[31]_i_4__2_n_0 ),
         .I1(if_inst_addr_o[8]),
         .O(\qout_r[10]_i_2__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair999" *) 
+  (* SOFT_HLUTNM = "soft_lutpair998" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[10]_i_2__2 
@@ -43528,14 +43511,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[7]_0 ),
         .I5(\qout_r[11]_i_2__2_n_0 ),
         .O(id_op2_jump_o[11]));
-  (* SOFT_HLUTNM = "soft_lutpair1006" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1005" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[11]_i_1__6 
        (.I0(\qout_r[11]_i_2__4_n_0 ),
         .I1(\qout_r_reg[31]_0 ),
         .O(id_csr_raddr_o[11]));
-  (* SOFT_HLUTNM = "soft_lutpair963" *) 
+  (* SOFT_HLUTNM = "soft_lutpair962" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[11]_i_2__1 
@@ -43552,7 +43535,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[6]_0 ),
         .I5(\qout_r[31]_i_8__3_n_0 ),
         .O(\qout_r[11]_i_2__2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair988" *) 
+  (* SOFT_HLUTNM = "soft_lutpair987" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[11]_i_2__3 
@@ -43568,7 +43551,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I3(\qout_r[11]_i_3__1_n_0 ),
         .I4(\qout_r_reg[2]_0 ),
         .O(\qout_r[11]_i_2__4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair946" *) 
+  (* SOFT_HLUTNM = "soft_lutpair945" *) 
   LUT3 #(
     .INIT(8'h08)) 
     \qout_r[11]_i_3__1 
@@ -43606,7 +43589,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(if_inst_addr_o[10]),
         .I5(\qout_r[31]_i_4__2_n_0 ),
         .O(id_op1_o[12]));
-  (* SOFT_HLUTNM = "soft_lutpair964" *) 
+  (* SOFT_HLUTNM = "soft_lutpair963" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[12]_i_1__3 
@@ -43624,7 +43607,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I3(\qout_r_reg[12]_0 ),
         .I4(\qout_r[30]_i_3__0_n_0 ),
         .O(id_op2_o[12]));
-  (* SOFT_HLUTNM = "soft_lutpair980" *) 
+  (* SOFT_HLUTNM = "soft_lutpair979" *) 
   LUT3 #(
     .INIT(8'hF8)) 
     \qout_r[12]_i_1__5 
@@ -43662,7 +43645,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(if_inst_addr_o[11]),
         .I5(\qout_r[31]_i_4__2_n_0 ),
         .O(id_op1_o[13]));
-  (* SOFT_HLUTNM = "soft_lutpair963" *) 
+  (* SOFT_HLUTNM = "soft_lutpair962" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[13]_i_1__3 
@@ -43680,7 +43663,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I3(\qout_r_reg[13]_0 ),
         .I4(\qout_r[30]_i_3__0_n_0 ),
         .O(id_op2_o[13]));
-  (* SOFT_HLUTNM = "soft_lutpair981" *) 
+  (* SOFT_HLUTNM = "soft_lutpair980" *) 
   LUT3 #(
     .INIT(8'hF8)) 
     \qout_r[13]_i_1__5 
@@ -43698,7 +43681,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(if_inst_addr_o[12]),
         .I5(\qout_r[31]_i_4__2_n_0 ),
         .O(id_op1_o[14]));
-  (* SOFT_HLUTNM = "soft_lutpair960" *) 
+  (* SOFT_HLUTNM = "soft_lutpair959" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[14]_i_1__3 
@@ -43716,7 +43699,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I3(\qout_r_reg[14]_0 ),
         .I4(\qout_r[30]_i_3__0_n_0 ),
         .O(id_op2_o[14]));
-  (* SOFT_HLUTNM = "soft_lutpair982" *) 
+  (* SOFT_HLUTNM = "soft_lutpair981" *) 
   LUT3 #(
     .INIT(8'hF8)) 
     \qout_r[14]_i_1__5 
@@ -43774,7 +43757,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[15]_0 ),
         .I5(\qout_r[30]_i_3__0_n_0 ),
         .O(id_op2_o[15]));
-  (* SOFT_HLUTNM = "soft_lutpair983" *) 
+  (* SOFT_HLUTNM = "soft_lutpair982" *) 
   LUT3 #(
     .INIT(8'hF8)) 
     \qout_r[15]_i_1__5 
@@ -43782,14 +43765,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I1(\qout_r[19]_i_2__3_n_0 ),
         .I2(\qout_r[19]_i_3__1_n_0 ),
         .O(id_op2_jump_o[15]));
-  (* SOFT_HLUTNM = "soft_lutpair964" *) 
+  (* SOFT_HLUTNM = "soft_lutpair963" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[15]_i_3__1 
        (.I0(\qout_r[31]_i_3__3_n_0 ),
         .I1(if_inst_addr_o[13]),
         .O(\qout_r[15]_i_3__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair989" *) 
+  (* SOFT_HLUTNM = "soft_lutpair988" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[15]_i_3__2 
@@ -43846,7 +43829,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[16]_0 ),
         .I5(\qout_r[30]_i_3__0_n_0 ),
         .O(id_op2_o[16]));
-  (* SOFT_HLUTNM = "soft_lutpair982" *) 
+  (* SOFT_HLUTNM = "soft_lutpair981" *) 
   LUT3 #(
     .INIT(8'hF8)) 
     \qout_r[16]_i_1__5 
@@ -43854,14 +43837,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I1(\qout_r[19]_i_2__3_n_0 ),
         .I2(\qout_r[19]_i_3__1_n_0 ),
         .O(id_op2_jump_o[16]));
-  (* SOFT_HLUTNM = "soft_lutpair965" *) 
+  (* SOFT_HLUTNM = "soft_lutpair964" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[16]_i_3__1 
        (.I0(\qout_r[31]_i_3__3_n_0 ),
         .I1(if_inst_addr_o[14]),
         .O(\qout_r[16]_i_3__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair991" *) 
+  (* SOFT_HLUTNM = "soft_lutpair990" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[16]_i_3__2 
@@ -43918,7 +43901,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[17]_0 ),
         .I5(\qout_r[30]_i_3__0_n_0 ),
         .O(id_op2_o[17]));
-  (* SOFT_HLUTNM = "soft_lutpair983" *) 
+  (* SOFT_HLUTNM = "soft_lutpair982" *) 
   LUT3 #(
     .INIT(8'hF8)) 
     \qout_r[17]_i_1__5 
@@ -43926,14 +43909,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I1(\qout_r[19]_i_2__3_n_0 ),
         .I2(\qout_r[19]_i_3__1_n_0 ),
         .O(id_op2_jump_o[17]));
-  (* SOFT_HLUTNM = "soft_lutpair967" *) 
+  (* SOFT_HLUTNM = "soft_lutpair966" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[17]_i_3__1 
        (.I0(\qout_r[31]_i_3__3_n_0 ),
         .I1(if_inst_addr_o[15]),
         .O(\qout_r[17]_i_3__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair990" *) 
+  (* SOFT_HLUTNM = "soft_lutpair989" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[17]_i_3__2 
@@ -43950,7 +43933,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(if_inst_addr_o[16]),
         .I5(\qout_r[31]_i_4__2_n_0 ),
         .O(id_op1_o[18]));
-  (* SOFT_HLUTNM = "soft_lutpair958" *) 
+  (* SOFT_HLUTNM = "soft_lutpair957" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[18]_i_1__3 
@@ -43968,7 +43951,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I3(\qout_r_reg[18]_1 ),
         .I4(\qout_r[30]_i_3__0_n_0 ),
         .O(id_op2_o[18]));
-  (* SOFT_HLUTNM = "soft_lutpair981" *) 
+  (* SOFT_HLUTNM = "soft_lutpair980" *) 
   LUT3 #(
     .INIT(8'hF8)) 
     \qout_r[18]_i_1__5 
@@ -44026,7 +44009,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[19]_2 ),
         .I5(\qout_r[30]_i_3__0_n_0 ),
         .O(id_op2_o[19]));
-  (* SOFT_HLUTNM = "soft_lutpair980" *) 
+  (* SOFT_HLUTNM = "soft_lutpair979" *) 
   LUT3 #(
     .INIT(8'hF8)) 
     \qout_r[19]_i_1__5 
@@ -44034,7 +44017,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I1(\qout_r[19]_i_2__3_n_0 ),
         .I2(\qout_r[19]_i_3__1_n_0 ),
         .O(id_op2_jump_o[19]));
-  (* SOFT_HLUTNM = "soft_lutpair944" *) 
+  (* SOFT_HLUTNM = "soft_lutpair943" *) 
   LUT5 #(
     .INIT(32'h80000000)) 
     \qout_r[19]_i_2__3 
@@ -44054,14 +44037,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[13]_0 ),
         .I5(\qout_r_reg[31]_0 ),
         .O(\qout_r[19]_i_3__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair969" *) 
+  (* SOFT_HLUTNM = "soft_lutpair968" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[19]_i_3__2 
        (.I0(\qout_r[31]_i_3__3_n_0 ),
         .I1(if_inst_addr_o[17]),
         .O(\qout_r[19]_i_3__2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair991" *) 
+  (* SOFT_HLUTNM = "soft_lutpair990" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[19]_i_3__3 
@@ -44124,7 +44107,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
        (.I0(\qout_r[4]_i_2__0_n_0 ),
         .I1(\qout_r_reg[8]_0 ),
         .O(id_reg_waddr_o[1]));
-  (* SOFT_HLUTNM = "soft_lutpair972" *) 
+  (* SOFT_HLUTNM = "soft_lutpair971" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[1]_i_1__6 
@@ -44133,28 +44116,28 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I2(\qout_r_reg[21]_0 ),
         .I3(\qout_r[2]_i_6_n_0 ),
         .O(id_op2_jump_o[1]));
-  (* SOFT_HLUTNM = "soft_lutpair949" *) 
+  (* SOFT_HLUTNM = "soft_lutpair948" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[1]_i_1__7 
        (.I0(\qout_r[11]_i_2__4_n_0 ),
         .I1(\qout_r_reg[21]_0 ),
         .O(id_csr_raddr_o[1]));
-  (* SOFT_HLUTNM = "soft_lutpair954" *) 
+  (* SOFT_HLUTNM = "soft_lutpair953" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[1]_i_2__1 
        (.I0(\qout_r[31]_i_3__3_n_0 ),
         .I1(\qout_r_reg[1]_7 [1]),
         .O(\qout_r[1]_i_2__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair968" *) 
+  (* SOFT_HLUTNM = "soft_lutpair967" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[1]_i_2__2 
        (.I0(\qout_r[31]_i_4__2_n_0 ),
         .I1(\qout_r_reg[1]_7 [1]),
         .O(\qout_r[1]_i_2__2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair972" *) 
+  (* SOFT_HLUTNM = "soft_lutpair971" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[1]_i_3__1 
@@ -44171,7 +44154,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(if_inst_addr_o[18]),
         .I5(\qout_r[31]_i_4__2_n_0 ),
         .O(id_op1_o[20]));
-  (* SOFT_HLUTNM = "soft_lutpair959" *) 
+  (* SOFT_HLUTNM = "soft_lutpair958" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[20]_i_1__3 
@@ -44239,14 +44222,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[21]_0 ),
         .I5(\qout_r[30]_i_3__0_n_0 ),
         .O(id_op2_o[21]));
-  (* SOFT_HLUTNM = "soft_lutpair974" *) 
+  (* SOFT_HLUTNM = "soft_lutpair973" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[21]_i_3__1 
        (.I0(\qout_r[31]_i_3__3_n_0 ),
         .I1(if_inst_addr_o[19]),
         .O(\qout_r[21]_i_3__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair992" *) 
+  (* SOFT_HLUTNM = "soft_lutpair991" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[21]_i_3__2 
@@ -44303,14 +44286,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[22]_0 ),
         .I5(\qout_r[30]_i_3__0_n_0 ),
         .O(id_op2_o[22]));
-  (* SOFT_HLUTNM = "soft_lutpair998" *) 
+  (* SOFT_HLUTNM = "soft_lutpair997" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[22]_i_3__1 
        (.I0(\qout_r[31]_i_3__3_n_0 ),
         .I1(if_inst_addr_o[20]),
         .O(\qout_r[22]_i_3__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair993" *) 
+  (* SOFT_HLUTNM = "soft_lutpair992" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[22]_i_3__2 
@@ -44327,7 +44310,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(if_inst_addr_o[21]),
         .I5(\qout_r[31]_i_4__2_n_0 ),
         .O(id_op1_o[23]));
-  (* SOFT_HLUTNM = "soft_lutpair957" *) 
+  (* SOFT_HLUTNM = "soft_lutpair956" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[23]_i_1__3 
@@ -44355,7 +44338,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(if_inst_addr_o[22]),
         .I5(\qout_r[31]_i_4__2_n_0 ),
         .O(id_op1_o[24]));
-  (* SOFT_HLUTNM = "soft_lutpair956" *) 
+  (* SOFT_HLUTNM = "soft_lutpair955" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[24]_i_1__3 
@@ -44383,7 +44366,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(if_inst_addr_o[23]),
         .I5(\qout_r[31]_i_4__2_n_0 ),
         .O(id_op1_o[25]));
-  (* SOFT_HLUTNM = "soft_lutpair954" *) 
+  (* SOFT_HLUTNM = "soft_lutpair953" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[25]_i_1__3 
@@ -44451,14 +44434,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[26]_0 ),
         .I5(\qout_r[30]_i_3__0_n_0 ),
         .O(id_op2_o[26]));
-  (* SOFT_HLUTNM = "soft_lutpair998" *) 
+  (* SOFT_HLUTNM = "soft_lutpair997" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[26]_i_3__1 
        (.I0(\qout_r[31]_i_3__3_n_0 ),
         .I1(if_inst_addr_o[24]),
         .O(\qout_r[26]_i_3__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair992" *) 
+  (* SOFT_HLUTNM = "soft_lutpair991" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[26]_i_3__2 
@@ -44475,7 +44458,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(if_inst_addr_o[25]),
         .I5(\qout_r[31]_i_4__2_n_0 ),
         .O(id_op1_o[27]));
-  (* SOFT_HLUTNM = "soft_lutpair953" *) 
+  (* SOFT_HLUTNM = "soft_lutpair952" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[27]_i_1__3 
@@ -44523,7 +44506,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[6]_0 ),
         .I5(\qout_r[31]_i_8__3_n_0 ),
         .O(\qout_r[28]_i_15_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair977" *) 
+  (* SOFT_HLUTNM = "soft_lutpair976" *) 
   LUT4 #(
     .INIT(16'h0100)) 
     \qout_r[28]_i_15__0 
@@ -44572,14 +44555,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[28]_0 ),
         .I5(\qout_r[30]_i_3__0_n_0 ),
         .O(id_op2_o[28]));
-  (* SOFT_HLUTNM = "soft_lutpair975" *) 
+  (* SOFT_HLUTNM = "soft_lutpair974" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[28]_i_3__1 
        (.I0(\qout_r[28]_i_7_n_0 ),
         .I1(\qout_r_reg[19]_2 ),
         .O(\qout_r_reg[19]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair979" *) 
+  (* SOFT_HLUTNM = "soft_lutpair978" *) 
   LUT3 #(
     .INIT(8'hF8)) 
     \qout_r[28]_i_3__2 
@@ -44593,7 +44576,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
        (.I0(\qout_r[31]_i_3__3_n_0 ),
         .I1(if_inst_addr_o[26]),
         .O(\qout_r[28]_i_3__3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair993" *) 
+  (* SOFT_HLUTNM = "soft_lutpair992" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[28]_i_3__4 
@@ -44640,7 +44623,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(if_inst_addr_o[27]),
         .I5(\qout_r[31]_i_4__2_n_0 ),
         .O(id_op1_o[29]));
-  (* SOFT_HLUTNM = "soft_lutpair955" *) 
+  (* SOFT_HLUTNM = "soft_lutpair954" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[29]_i_1__3 
@@ -44668,7 +44651,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[28]_1 [2]),
         .I5(\qout_r_reg[18]_0 ),
         .O(\reg_wdata_o_reg[31] [2]));
-  (* SOFT_HLUTNM = "soft_lutpair941" *) 
+  (* SOFT_HLUTNM = "soft_lutpair940" *) 
   LUT5 #(
     .INIT(32'h08080008)) 
     \qout_r[2]_i_10__1 
@@ -44678,7 +44661,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I3(\qout_r_reg[13]_0 ),
         .I4(\qout_r_reg[14]_0 ),
         .O(\qout_r[2]_i_10__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair951" *) 
+  (* SOFT_HLUTNM = "soft_lutpair950" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \qout_r[2]_i_11__1 
@@ -44695,7 +44678,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[28]_1 [2]),
         .I5(\qout_r_reg[23]_0 ),
         .O(\reg_wdata_o_reg[31]_0 [2]));
-  (* SOFT_HLUTNM = "soft_lutpair970" *) 
+  (* SOFT_HLUTNM = "soft_lutpair969" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[2]_i_1__2 
@@ -44704,7 +44687,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I2(\reg_wdata_o_reg[31] [2]),
         .I3(\qout_r[31]_i_3__2_n_0 ),
         .O(id_op1_o[2]));
-  (* SOFT_HLUTNM = "soft_lutpair969" *) 
+  (* SOFT_HLUTNM = "soft_lutpair968" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[2]_i_1__3 
@@ -44723,7 +44706,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r[2]_i_6_n_0 ),
         .I5(\qout_r[2]_i_7_n_0 ),
         .O(id_op2_o[2]));
-  (* SOFT_HLUTNM = "soft_lutpair1007" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1006" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[2]_i_1__5 
@@ -44740,7 +44723,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r[2]_i_2__0_n_0 ),
         .I5(\qout_r[2]_i_3__1_n_0 ),
         .O(id_op2_jump_o[2]));
-  (* SOFT_HLUTNM = "soft_lutpair1003" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1002" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[2]_i_1__7 
@@ -44757,7 +44740,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[5]_0 ),
         .I5(\qout_r[2]_i_4_n_0 ),
         .O(\qout_r[2]_i_2__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1003" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1002" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[2]_i_2__1 
@@ -44784,7 +44767,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[4]_0 ),
         .I5(\qout_r[2]_i_4__0_n_0 ),
         .O(\qout_r[2]_i_3__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair939" *) 
+  (* SOFT_HLUTNM = "soft_lutpair938" *) 
   LUT5 #(
     .INIT(32'h00008000)) 
     \qout_r[2]_i_4 
@@ -44794,7 +44777,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I3(\qout_r_reg[2]_0 ),
         .I4(\qout_r_reg[6]_0 ),
         .O(\qout_r[2]_i_4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair946" *) 
+  (* SOFT_HLUTNM = "soft_lutpair945" *) 
   LUT5 #(
     .INIT(32'h00400000)) 
     \qout_r[2]_i_4__0 
@@ -44834,7 +44817,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[5]_0 ),
         .I5(\qout_r_reg[4]_0 ),
         .O(\qout_r[2]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair976" *) 
+  (* SOFT_HLUTNM = "soft_lutpair975" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[2]_i_7 
@@ -44861,7 +44844,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(if_inst_addr_o[28]),
         .I5(\qout_r[31]_i_4__2_n_0 ),
         .O(id_op1_o[30]));
-  (* SOFT_HLUTNM = "soft_lutpair952" *) 
+  (* SOFT_HLUTNM = "soft_lutpair951" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[30]_i_1__3 
@@ -44879,14 +44862,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I3(\qout_r_reg[30]_0 ),
         .I4(\qout_r[30]_i_3__0_n_0 ),
         .O(id_op2_o[30]));
-  (* SOFT_HLUTNM = "soft_lutpair1002" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1001" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[30]_i_2__2 
        (.I0(\qout_r[30]_i_4_n_0 ),
         .I1(\qout_r_reg[31]_0 ),
         .O(\qout_r[30]_i_2__2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair942" *) 
+  (* SOFT_HLUTNM = "soft_lutpair941" *) 
   LUT5 #(
     .INIT(32'h00000080)) 
     \qout_r[30]_i_3__0 
@@ -44925,7 +44908,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(ex_reg_waddr_o[1]),
         .I5(id_reg2_raddr_o[1]),
         .O(\qout_r[31]_i_10_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair973" *) 
+  (* SOFT_HLUTNM = "soft_lutpair972" *) 
   LUT4 #(
     .INIT(16'hDFFF)) 
     \qout_r[31]_i_10__0 
@@ -44940,7 +44923,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
        (.I0(\qout_r[28]_i_7_n_0 ),
         .I1(\qout_r_reg[18]_1 ),
         .O(id_reg1_raddr_o[3]));
-  (* SOFT_HLUTNM = "soft_lutpair950" *) 
+  (* SOFT_HLUTNM = "soft_lutpair949" *) 
   LUT4 #(
     .INIT(16'h0007)) 
     \qout_r[31]_i_10__2 
@@ -44979,7 +44962,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r[31]_i_24__0_n_0 ),
         .I5(\qout_r[28]_i_8_n_0 ),
         .O(id_reg2_raddr_o[1]));
-  (* SOFT_HLUTNM = "soft_lutpair943" *) 
+  (* SOFT_HLUTNM = "soft_lutpair942" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \qout_r[31]_i_11__1 
@@ -45066,7 +45049,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r[31]_i_26__0_n_0 ),
         .I5(\qout_r_reg[17]_0 ),
         .O(id_reg1_raddr_o[2]));
-  (* SOFT_HLUTNM = "soft_lutpair940" *) 
+  (* SOFT_HLUTNM = "soft_lutpair939" *) 
   LUT5 #(
     .INIT(32'h001010A0)) 
     \qout_r[31]_i_18__1 
@@ -45105,7 +45088,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(if_inst_addr_o[29]),
         .I5(\qout_r[31]_i_4__2_n_0 ),
         .O(id_op1_o[31]));
-  (* SOFT_HLUTNM = "soft_lutpair974" *) 
+  (* SOFT_HLUTNM = "soft_lutpair973" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[31]_i_1__4 
@@ -45122,7 +45105,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I2(\reg_wdata_o_reg[31]_0 [22]),
         .I3(\qout_r[31]_i_4__3_n_0 ),
         .O(id_op2_o[31]));
-  (* SOFT_HLUTNM = "soft_lutpair994" *) 
+  (* SOFT_HLUTNM = "soft_lutpair993" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[31]_i_1__6 
@@ -45149,7 +45132,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[27]_0 ),
         .I5(\qout_r_reg[28]_0 ),
         .O(\qout_r[31]_i_21__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair940" *) 
+  (* SOFT_HLUTNM = "soft_lutpair939" *) 
   LUT4 #(
     .INIT(16'hF9FF)) 
     \qout_r[31]_i_22__0 
@@ -45218,7 +45201,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[4]_0 ),
         .I5(\qout_r_reg[6]_0 ),
         .O(\qout_r[31]_i_24__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair971" *) 
+  (* SOFT_HLUTNM = "soft_lutpair970" *) 
   LUT4 #(
     .INIT(16'hFE00)) 
     \qout_r[31]_i_25 
@@ -45267,7 +45250,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r[31]_i_3__4_n_0 ),
         .I5(\qout_r_reg[14]_0 ),
         .O(\qout_r[31]_i_26__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair971" *) 
+  (* SOFT_HLUTNM = "soft_lutpair970" *) 
   LUT3 #(
     .INIT(8'hE0)) 
     \qout_r[31]_i_27 
@@ -45281,7 +45264,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
        (.I0(\qout_r_reg[2]_0 ),
         .I1(\qout_r_reg[3]_0 ),
         .O(\qout_r[31]_i_27__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair984" *) 
+  (* SOFT_HLUTNM = "soft_lutpair983" *) 
   LUT3 #(
     .INIT(8'h1F)) 
     \qout_r[31]_i_28 
@@ -45289,7 +45272,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I1(\qout_r_reg[20]_0 ),
         .I2(\qout_r[11]_i_2__4_n_0 ),
         .O(\qout_r[31]_i_28_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair951" *) 
+  (* SOFT_HLUTNM = "soft_lutpair950" *) 
   LUT4 #(
     .INIT(16'h0004)) 
     \qout_r[31]_i_28__0 
@@ -45298,7 +45281,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I2(\qout_r_reg[28]_0 ),
         .I3(\qout_r_reg[27]_0 ),
         .O(\qout_r[31]_i_28__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair985" *) 
+  (* SOFT_HLUTNM = "soft_lutpair984" *) 
   LUT3 #(
     .INIT(8'h1F)) 
     \qout_r[31]_i_29 
@@ -45306,7 +45289,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I1(\qout_r_reg[21]_0 ),
         .I2(\qout_r[11]_i_2__4_n_0 ),
         .O(\qout_r[31]_i_29_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair986" *) 
+  (* SOFT_HLUTNM = "soft_lutpair985" *) 
   LUT3 #(
     .INIT(8'h01)) 
     \qout_r[31]_i_29__0 
@@ -45333,7 +45316,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[3]_0 ),
         .I5(\qout_r[31]_i_3__4_n_0 ),
         .O(\qout_r[31]_i_2__3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair947" *) 
+  (* SOFT_HLUTNM = "soft_lutpair946" *) 
   LUT5 #(
     .INIT(32'h00200000)) 
     \qout_r[31]_i_2__4 
@@ -45343,7 +45326,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I3(\qout_r_reg[5]_0 ),
         .I4(\qout_r[11]_i_3__1_n_0 ),
         .O(\qout_r[31]_i_2__4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair942" *) 
+  (* SOFT_HLUTNM = "soft_lutpair941" *) 
   LUT5 #(
     .INIT(32'h00800000)) 
     \qout_r[31]_i_2__5 
@@ -45363,7 +45346,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(id_reg1_raddr_o[3]),
         .I5(\qout_r_reg[31]_3 ),
         .O(\qout_r_reg[19]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair950" *) 
+  (* SOFT_HLUTNM = "soft_lutpair949" *) 
   LUT3 #(
     .INIT(8'h80)) 
     \qout_r[31]_i_30 
@@ -45371,7 +45354,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I1(\qout_r_reg[31]_0 ),
         .I2(\qout_r[11]_i_2__4_n_0 ),
         .O(\qout_r[31]_i_30_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair945" *) 
+  (* SOFT_HLUTNM = "soft_lutpair944" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[31]_i_30__0 
@@ -45417,7 +45400,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I3(\qout_r_reg[5]_0 ),
         .I4(\qout_r[31]_i_7_n_0 ),
         .O(\qout_r[31]_i_3__3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair947" *) 
+  (* SOFT_HLUTNM = "soft_lutpair946" *) 
   LUT3 #(
     .INIT(8'h40)) 
     \qout_r[31]_i_3__4 
@@ -45474,7 +45457,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[13]_0 ),
         .I5(\qout_r_reg[12]_0 ),
         .O(\qout_r[31]_i_4__3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair941" *) 
+  (* SOFT_HLUTNM = "soft_lutpair940" *) 
   LUT5 #(
     .INIT(32'h1011101D)) 
     \qout_r[31]_i_5__0 
@@ -45494,7 +45477,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[2]_0 ),
         .I5(\qout_r_reg[14]_0 ),
         .O(\qout_r[31]_i_5__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair977" *) 
+  (* SOFT_HLUTNM = "soft_lutpair976" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \qout_r[31]_i_5__2 
@@ -45510,7 +45493,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I3(\qout_r_reg[19]_0 ),
         .I4(id_reg1_raddr_o[2]),
         .O(\qout_r_reg[18]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair997" *) 
+  (* SOFT_HLUTNM = "soft_lutpair996" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \qout_r[31]_i_6__1 
@@ -45567,7 +45550,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[4]_0 ),
         .I5(\qout_r[31]_i_11__1_n_0 ),
         .O(\qout_r[31]_i_7__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair948" *) 
+  (* SOFT_HLUTNM = "soft_lutpair947" *) 
   LUT3 #(
     .INIT(8'hE0)) 
     \qout_r[31]_i_8 
@@ -45582,7 +45565,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I1(\qout_r[28]_i_7__0_n_0 ),
         .I2(\qout_r[28]_i_8_n_0 ),
         .O(id_reg2_raddr_o[3]));
-  (* SOFT_HLUTNM = "soft_lutpair978" *) 
+  (* SOFT_HLUTNM = "soft_lutpair977" *) 
   LUT4 #(
     .INIT(16'h0800)) 
     \qout_r[31]_i_8__1 
@@ -45601,7 +45584,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[2]_0 ),
         .I5(\qout_r_reg[14]_0 ),
         .O(\qout_r[31]_i_8__2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair944" *) 
+  (* SOFT_HLUTNM = "soft_lutpair943" *) 
   LUT4 #(
     .INIT(16'h0040)) 
     \qout_r[31]_i_8__3 
@@ -45620,7 +45603,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r[11]_i_2__4_n_0 ),
         .I5(\qout_r_reg[22]_0 ),
         .O(\qout_r[31]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair978" *) 
+  (* SOFT_HLUTNM = "soft_lutpair977" *) 
   LUT4 #(
     .INIT(16'h0008)) 
     \qout_r[31]_i_9__0 
@@ -45629,7 +45612,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I2(\qout_r_reg[5]_0 ),
         .I3(\qout_r_reg[4]_0 ),
         .O(\qout_r[31]_i_9__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1008" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1007" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[31]_i_9__1 
@@ -45656,7 +45639,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[28]_1 [3]),
         .I5(\qout_r_reg[23]_0 ),
         .O(\reg_wdata_o_reg[31]_0 [3]));
-  (* SOFT_HLUTNM = "soft_lutpair968" *) 
+  (* SOFT_HLUTNM = "soft_lutpair967" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[3]_i_1__2 
@@ -45665,7 +45648,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I2(\reg_wdata_o_reg[31] [3]),
         .I3(\qout_r[31]_i_3__2_n_0 ),
         .O(id_op1_o[3]));
-  (* SOFT_HLUTNM = "soft_lutpair967" *) 
+  (* SOFT_HLUTNM = "soft_lutpair966" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[3]_i_1__3 
@@ -45684,14 +45667,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(if_inst_o[10]),
         .I5(\qout_r[4]_i_3__0_n_0 ),
         .O(id_op2_o[3]));
-  (* SOFT_HLUTNM = "soft_lutpair961" *) 
+  (* SOFT_HLUTNM = "soft_lutpair960" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[3]_i_1__5 
        (.I0(\qout_r[4]_i_2__0_n_0 ),
         .I1(if_inst_o[10]),
         .O(id_reg_waddr_o[3]));
-  (* SOFT_HLUTNM = "soft_lutpair961" *) 
+  (* SOFT_HLUTNM = "soft_lutpair960" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[3]_i_1__6 
@@ -45700,7 +45683,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I2(\qout_r_reg[23]_1 ),
         .I3(\qout_r[2]_i_6_n_0 ),
         .O(id_op2_jump_o[3]));
-  (* SOFT_HLUTNM = "soft_lutpair1004" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1003" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[3]_i_1__7 
@@ -45727,7 +45710,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[28]_1 [4]),
         .I5(\qout_r_reg[23]_0 ),
         .O(\reg_wdata_o_reg[31]_0 [4]));
-  (* SOFT_HLUTNM = "soft_lutpair966" *) 
+  (* SOFT_HLUTNM = "soft_lutpair965" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[4]_i_1__2 
@@ -45736,7 +45719,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I2(\reg_wdata_o_reg[31] [4]),
         .I3(\qout_r[31]_i_3__2_n_0 ),
         .O(id_op1_o[4]));
-  (* SOFT_HLUTNM = "soft_lutpair965" *) 
+  (* SOFT_HLUTNM = "soft_lutpair964" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[4]_i_1__3 
@@ -45755,14 +45738,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(if_inst_o[11]),
         .I5(\qout_r[4]_i_3__0_n_0 ),
         .O(id_op2_o[4]));
-  (* SOFT_HLUTNM = "soft_lutpair962" *) 
+  (* SOFT_HLUTNM = "soft_lutpair961" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[4]_i_1__5 
        (.I0(\qout_r[4]_i_2__0_n_0 ),
         .I1(if_inst_o[11]),
         .O(id_reg_waddr_o[4]));
-  (* SOFT_HLUTNM = "soft_lutpair962" *) 
+  (* SOFT_HLUTNM = "soft_lutpair961" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[4]_i_1__6 
@@ -45771,7 +45754,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I2(\qout_r_reg[24]_2 ),
         .I3(\qout_r[2]_i_6_n_0 ),
         .O(id_op2_jump_o[4]));
-  (* SOFT_HLUTNM = "soft_lutpair979" *) 
+  (* SOFT_HLUTNM = "soft_lutpair978" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[4]_i_1__7 
@@ -45818,7 +45801,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[13]_0 ),
         .I5(\qout_r_reg[12]_0 ),
         .O(\qout_r[4]_i_3__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair945" *) 
+  (* SOFT_HLUTNM = "soft_lutpair944" *) 
   LUT5 #(
     .INIT(32'h10000000)) 
     \qout_r[4]_i_4 
@@ -45828,7 +45811,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I3(\qout_r[11]_i_3__1_n_0 ),
         .I4(\qout_r[31]_i_6__3_n_0 ),
         .O(\qout_r[4]_i_4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair939" *) 
+  (* SOFT_HLUTNM = "soft_lutpair938" *) 
   LUT5 #(
     .INIT(32'h00000040)) 
     \qout_r[4]_i_4__0 
@@ -45888,35 +45871,35 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[23]_0 ),
         .I5(\qout_r[31]_i_3__5_n_0 ),
         .O(id_op2_o[5]));
-  (* SOFT_HLUTNM = "soft_lutpair994" *) 
+  (* SOFT_HLUTNM = "soft_lutpair993" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[5]_i_1__5 
        (.I0(\qout_r[31]_i_2__3_n_0 ),
         .I1(\qout_r_reg[25]_0 ),
         .O(id_op2_jump_o[5]));
-  (* SOFT_HLUTNM = "soft_lutpair1004" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1003" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[5]_i_1__6 
        (.I0(\qout_r[11]_i_2__4_n_0 ),
         .I1(\qout_r_reg[25]_0 ),
         .O(id_csr_raddr_o[5]));
-  (* SOFT_HLUTNM = "soft_lutpair955" *) 
+  (* SOFT_HLUTNM = "soft_lutpair954" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[5]_i_2__0 
        (.I0(\qout_r[31]_i_3__3_n_0 ),
         .I1(if_inst_addr_o[3]),
         .O(\qout_r[5]_i_2__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair970" *) 
+  (* SOFT_HLUTNM = "soft_lutpair969" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[5]_i_2__1 
        (.I0(\qout_r[31]_i_4__2_n_0 ),
         .I1(if_inst_addr_o[3]),
         .O(\qout_r[5]_i_2__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1000" *) 
+  (* SOFT_HLUTNM = "soft_lutpair999" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[5]_i_2__2 
@@ -45973,35 +45956,35 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[23]_0 ),
         .I5(\qout_r[31]_i_3__5_n_0 ),
         .O(id_op2_o[6]));
-  (* SOFT_HLUTNM = "soft_lutpair995" *) 
+  (* SOFT_HLUTNM = "soft_lutpair994" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[6]_i_1__5 
        (.I0(\qout_r[31]_i_2__3_n_0 ),
         .I1(\qout_r_reg[26]_0 ),
         .O(id_op2_jump_o[6]));
-  (* SOFT_HLUTNM = "soft_lutpair985" *) 
+  (* SOFT_HLUTNM = "soft_lutpair984" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[6]_i_1__6 
        (.I0(\qout_r[11]_i_2__4_n_0 ),
         .I1(\qout_r_reg[26]_0 ),
         .O(id_csr_raddr_o[6]));
-  (* SOFT_HLUTNM = "soft_lutpair956" *) 
+  (* SOFT_HLUTNM = "soft_lutpair955" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[6]_i_2__0 
        (.I0(\qout_r[31]_i_3__3_n_0 ),
         .I1(if_inst_addr_o[4]),
         .O(\qout_r[6]_i_2__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair987" *) 
+  (* SOFT_HLUTNM = "soft_lutpair986" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[6]_i_2__1 
        (.I0(\qout_r[31]_i_4__2_n_0 ),
         .I1(if_inst_addr_o[4]),
         .O(\qout_r[6]_i_2__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1000" *) 
+  (* SOFT_HLUTNM = "soft_lutpair999" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[6]_i_2__2 
@@ -46058,35 +46041,35 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[23]_0 ),
         .I5(\qout_r[31]_i_3__5_n_0 ),
         .O(id_op2_o[7]));
-  (* SOFT_HLUTNM = "soft_lutpair996" *) 
+  (* SOFT_HLUTNM = "soft_lutpair995" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[7]_i_1__5 
        (.I0(\qout_r[31]_i_2__3_n_0 ),
         .I1(\qout_r_reg[27]_0 ),
         .O(id_op2_jump_o[7]));
-  (* SOFT_HLUTNM = "soft_lutpair973" *) 
+  (* SOFT_HLUTNM = "soft_lutpair972" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[7]_i_1__6 
        (.I0(\qout_r[11]_i_2__4_n_0 ),
         .I1(\qout_r_reg[27]_0 ),
         .O(id_csr_raddr_o[7]));
-  (* SOFT_HLUTNM = "soft_lutpair957" *) 
+  (* SOFT_HLUTNM = "soft_lutpair956" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[7]_i_2__0 
        (.I0(\qout_r[31]_i_3__3_n_0 ),
         .I1(if_inst_addr_o[5]),
         .O(\qout_r[7]_i_2__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair988" *) 
+  (* SOFT_HLUTNM = "soft_lutpair987" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[7]_i_2__1 
        (.I0(\qout_r[31]_i_4__2_n_0 ),
         .I1(if_inst_addr_o[5]),
         .O(\qout_r[7]_i_2__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1001" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1000" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[7]_i_2__2 
@@ -46143,35 +46126,35 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[23]_0 ),
         .I5(\qout_r[31]_i_3__5_n_0 ),
         .O(id_op2_o[8]));
-  (* SOFT_HLUTNM = "soft_lutpair996" *) 
+  (* SOFT_HLUTNM = "soft_lutpair995" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[8]_i_1__5 
        (.I0(\qout_r[31]_i_2__3_n_0 ),
         .I1(\qout_r_reg[28]_0 ),
         .O(id_op2_jump_o[8]));
-  (* SOFT_HLUTNM = "soft_lutpair1005" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1004" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[8]_i_1__6 
        (.I0(\qout_r[11]_i_2__4_n_0 ),
         .I1(\qout_r_reg[28]_0 ),
         .O(id_csr_raddr_o[8]));
-  (* SOFT_HLUTNM = "soft_lutpair958" *) 
+  (* SOFT_HLUTNM = "soft_lutpair957" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[8]_i_2__0 
        (.I0(\qout_r[31]_i_3__3_n_0 ),
         .I1(if_inst_addr_o[6]),
         .O(\qout_r[8]_i_2__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair989" *) 
+  (* SOFT_HLUTNM = "soft_lutpair988" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[8]_i_2__1 
        (.I0(\qout_r[31]_i_4__2_n_0 ),
         .I1(if_inst_addr_o[6]),
         .O(\qout_r[8]_i_2__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1001" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1000" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[8]_i_2__2 
@@ -46228,35 +46211,35 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_0
         .I4(\qout_r_reg[23]_0 ),
         .I5(\qout_r[31]_i_3__5_n_0 ),
         .O(id_op2_o[9]));
-  (* SOFT_HLUTNM = "soft_lutpair995" *) 
+  (* SOFT_HLUTNM = "soft_lutpair994" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[9]_i_1__5 
        (.I0(\qout_r[31]_i_2__3_n_0 ),
         .I1(\qout_r_reg[29]_0 ),
         .O(id_op2_jump_o[9]));
-  (* SOFT_HLUTNM = "soft_lutpair1005" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1004" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[9]_i_1__6 
        (.I0(\qout_r[11]_i_2__4_n_0 ),
         .I1(\qout_r_reg[29]_0 ),
         .O(id_csr_raddr_o[9]));
-  (* SOFT_HLUTNM = "soft_lutpair959" *) 
+  (* SOFT_HLUTNM = "soft_lutpair958" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[9]_i_2__0 
        (.I0(\qout_r[31]_i_3__3_n_0 ),
         .I1(if_inst_addr_o[7]),
         .O(\qout_r[9]_i_2__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair990" *) 
+  (* SOFT_HLUTNM = "soft_lutpair989" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[9]_i_2__1 
        (.I0(\qout_r[31]_i_4__2_n_0 ),
         .I1(if_inst_addr_o[7]),
         .O(\qout_r[9]_i_2__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1002" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1001" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[9]_i_2__2 
@@ -48295,7 +48278,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I3(if_int_flag_o),
         .I4(\csr_state_reg[3] ),
         .O(D));
-  (* SOFT_HLUTNM = "soft_lutpair597" *) 
+  (* SOFT_HLUTNM = "soft_lutpair596" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \csr_state[3]_i_2__0 
@@ -48304,7 +48287,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I2(\qout_r_reg[29]_1 ),
         .I3(\csr_state[4]_i_6__0_n_0 ),
         .O(\qout_r_reg[21]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair596" *) 
+  (* SOFT_HLUTNM = "soft_lutpair595" *) 
   LUT4 #(
     .INIT(16'hDFFF)) 
     \csr_state[4]_i_10__0 
@@ -48321,7 +48304,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I2(\qout_r_reg[17]_0 ),
         .I3(\qout_r_reg[16]_0 ),
         .O(\csr_state[4]_i_11__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair592" *) 
+  (* SOFT_HLUTNM = "soft_lutpair591" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \csr_state[4]_i_12__0 
@@ -48370,7 +48353,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[3]_0 ),
         .I5(\qout_r_reg[2]_0 ),
         .O(\csr_state[4]_i_8__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair593" *) 
+  (* SOFT_HLUTNM = "soft_lutpair592" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \csr_state[4]_i_9__0 
@@ -48419,7 +48402,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[31]_2 [0]),
         .I5(\qout_r_reg[23]_0 ),
         .O(\qout_r_reg[24]_0 [0]));
-  (* SOFT_HLUTNM = "soft_lutpair591" *) 
+  (* SOFT_HLUTNM = "soft_lutpair590" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[0]_i_1__16 
@@ -48446,7 +48429,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[7]_0 ),
         .I5(\qout_r[4]_i_3__3_n_0 ),
         .O(id_op2_o[0]));
-  (* SOFT_HLUTNM = "soft_lutpair616" *) 
+  (* SOFT_HLUTNM = "soft_lutpair615" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[0]_i_1__19 
@@ -48462,14 +48445,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I3(\qout_r[13]_i_2__3_n_0 ),
         .I4(\qout_r[0]_i_4__1_n_0 ),
         .O(id_reg_we_o));
-  (* SOFT_HLUTNM = "soft_lutpair585" *) 
+  (* SOFT_HLUTNM = "soft_lutpair584" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[0]_i_1__21 
        (.I0(\qout_r[31]_i_3__12_n_0 ),
         .I1(\qout_r_reg[20]_0 ),
         .O(id_op2_jump_o[0]));
-  (* SOFT_HLUTNM = "soft_lutpair605" *) 
+  (* SOFT_HLUTNM = "soft_lutpair604" *) 
   LUT3 #(
     .INIT(8'hE0)) 
     \qout_r[0]_i_1__22 
@@ -48477,14 +48460,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I1(\qout_r_reg[12]_0 ),
         .I2(\qout_r[11]_i_2__10_n_0 ),
         .O(id_csr_we_o));
-  (* SOFT_HLUTNM = "soft_lutpair604" *) 
+  (* SOFT_HLUTNM = "soft_lutpair603" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[0]_i_1__23 
        (.I0(\qout_r[11]_i_2__10_n_0 ),
         .I1(\qout_r_reg[20]_0 ),
         .O(id_csr_raddr_o[0]));
-  (* SOFT_HLUTNM = "soft_lutpair615" *) 
+  (* SOFT_HLUTNM = "soft_lutpair614" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \qout_r[0]_i_1__24 
@@ -48501,7 +48484,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[12]_0 ),
         .I5(\qout_r[0]_i_9__4_n_0 ),
         .O(\qout_r[0]_i_2__5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair566" *) 
+  (* SOFT_HLUTNM = "soft_lutpair565" *) 
   LUT4 #(
     .INIT(16'h0100)) 
     \qout_r[0]_i_3__4 
@@ -48596,14 +48579,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r[31]_i_3__13_n_0 ),
         .I5(\qout_r[10]_i_3__4_n_0 ),
         .O(id_op2_o[10]));
-  (* SOFT_HLUTNM = "soft_lutpair607" *) 
+  (* SOFT_HLUTNM = "soft_lutpair606" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[10]_i_1__13 
        (.I0(\qout_r[31]_i_2__9_n_0 ),
         .I1(\qout_r_reg[30]_0 ),
         .O(id_op2_jump_o[10]));
-  (* SOFT_HLUTNM = "soft_lutpair603" *) 
+  (* SOFT_HLUTNM = "soft_lutpair602" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[10]_i_1__14 
@@ -48630,21 +48613,21 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[31]_2 [10]),
         .I5(\qout_r_reg[23]_0 ),
         .O(\qout_r_reg[24]_0 [10]));
-  (* SOFT_HLUTNM = "soft_lutpair574" *) 
+  (* SOFT_HLUTNM = "soft_lutpair573" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[10]_i_2__6 
        (.I0(\qout_r[31]_i_2__8_n_0 ),
         .I1(if_inst_addr_o[8]),
         .O(\qout_r[10]_i_2__6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair588" *) 
+  (* SOFT_HLUTNM = "soft_lutpair587" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[10]_i_3__3 
        (.I0(\qout_r[31]_i_4__5_n_0 ),
         .I1(if_inst_addr_o[8]),
         .O(\qout_r[10]_i_3__3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair611" *) 
+  (* SOFT_HLUTNM = "soft_lutpair610" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[10]_i_3__4 
@@ -48691,7 +48674,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[7]_0 ),
         .I5(\qout_r[11]_i_2__9_n_0 ),
         .O(id_op2_jump_o[11]));
-  (* SOFT_HLUTNM = "soft_lutpair612" *) 
+  (* SOFT_HLUTNM = "soft_lutpair611" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[11]_i_1__14 
@@ -48718,7 +48701,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[31]_2 [11]),
         .I5(\qout_r_reg[23]_0 ),
         .O(\qout_r_reg[24]_0 [11]));
-  (* SOFT_HLUTNM = "soft_lutpair563" *) 
+  (* SOFT_HLUTNM = "soft_lutpair562" *) 
   LUT5 #(
     .INIT(32'h00008000)) 
     \qout_r[11]_i_2__10 
@@ -48728,7 +48711,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I3(\qout_r[4]_i_3__4_n_0 ),
         .I4(\qout_r_reg[2]_0 ),
         .O(\qout_r[11]_i_2__10_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair575" *) 
+  (* SOFT_HLUTNM = "soft_lutpair574" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[11]_i_2__8 
@@ -48745,7 +48728,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[6]_0 ),
         .I5(\qout_r[31]_i_8__5_n_0 ),
         .O(\qout_r[11]_i_2__9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair589" *) 
+  (* SOFT_HLUTNM = "soft_lutpair588" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[11]_i_3__3 
@@ -48772,7 +48755,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[12]_0 ),
         .I5(\qout_r[30]_i_4__1_n_0 ),
         .O(id_op2_o[12]));
-  (* SOFT_HLUTNM = "soft_lutpair600" *) 
+  (* SOFT_HLUTNM = "soft_lutpair599" *) 
   LUT3 #(
     .INIT(8'hF8)) 
     \qout_r[12]_i_1__12 
@@ -48820,14 +48803,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[19]_1 ),
         .I5(\qout_r_reg[12]_1 ),
         .O(\qout_r[12]_i_2__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair576" *) 
+  (* SOFT_HLUTNM = "soft_lutpair575" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[12]_i_2__3 
        (.I0(\qout_r[31]_i_2__8_n_0 ),
         .I1(if_inst_addr_o[10]),
         .O(\qout_r[12]_i_2__3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair590" *) 
+  (* SOFT_HLUTNM = "soft_lutpair589" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[12]_i_3__2 
@@ -48904,14 +48887,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[19]_1 ),
         .I5(\qout_r_reg[13]_1 ),
         .O(\qout_r[13]_i_2__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair577" *) 
+  (* SOFT_HLUTNM = "soft_lutpair576" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[13]_i_2__2 
        (.I0(\qout_r[31]_i_2__8_n_0 ),
         .I1(if_inst_addr_o[11]),
         .O(\qout_r[13]_i_2__2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair559" *) 
+  (* SOFT_HLUTNM = "soft_lutpair558" *) 
   LUT4 #(
     .INIT(16'h8000)) 
     \qout_r[13]_i_2__3 
@@ -48930,7 +48913,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r[13]_i_5_n_0 ),
         .I5(\qout_r[13]_i_6_n_0 ),
         .O(\qout_r[13]_i_2__4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair591" *) 
+  (* SOFT_HLUTNM = "soft_lutpair590" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[13]_i_3__3 
@@ -48967,7 +48950,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[6]_0 ),
         .I5(\qout_r_reg[4]_0 ),
         .O(\qout_r[13]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair581" *) 
+  (* SOFT_HLUTNM = "soft_lutpair580" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[14]_i_1__10 
@@ -48985,7 +48968,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I3(\qout_r_reg[14]_0 ),
         .I4(\qout_r[30]_i_4__1_n_0 ),
         .O(id_op2_o[14]));
-  (* SOFT_HLUTNM = "soft_lutpair601" *) 
+  (* SOFT_HLUTNM = "soft_lutpair600" *) 
   LUT3 #(
     .INIT(8'hF8)) 
     \qout_r[14]_i_1__12 
@@ -49023,7 +49006,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(if_inst_addr_o[12]),
         .I5(\qout_r[31]_i_4__5_n_0 ),
         .O(id_op1_o[14]));
-  (* SOFT_HLUTNM = "soft_lutpair580" *) 
+  (* SOFT_HLUTNM = "soft_lutpair579" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[15]_i_1__10 
@@ -49041,7 +49024,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I3(\qout_r_reg[15]_0 ),
         .I4(\qout_r[30]_i_4__1_n_0 ),
         .O(id_op2_o[15]));
-  (* SOFT_HLUTNM = "soft_lutpair600" *) 
+  (* SOFT_HLUTNM = "soft_lutpair599" *) 
   LUT3 #(
     .INIT(8'hF8)) 
     \qout_r[15]_i_1__12 
@@ -49079,7 +49062,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(if_inst_addr_o[13]),
         .I5(\qout_r[31]_i_4__5_n_0 ),
         .O(id_op1_o[15]));
-  (* SOFT_HLUTNM = "soft_lutpair579" *) 
+  (* SOFT_HLUTNM = "soft_lutpair578" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[16]_i_1__10 
@@ -49097,7 +49080,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I3(\qout_r_reg[16]_0 ),
         .I4(\qout_r[30]_i_4__1_n_0 ),
         .O(id_op2_o[16]));
-  (* SOFT_HLUTNM = "soft_lutpair601" *) 
+  (* SOFT_HLUTNM = "soft_lutpair600" *) 
   LUT3 #(
     .INIT(8'hF8)) 
     \qout_r[16]_i_1__12 
@@ -49132,7 +49115,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I3(\qout_r_reg[17]_0 ),
         .I4(\qout_r[30]_i_4__1_n_0 ),
         .O(id_op2_o[17]));
-  (* SOFT_HLUTNM = "soft_lutpair602" *) 
+  (* SOFT_HLUTNM = "soft_lutpair601" *) 
   LUT3 #(
     .INIT(8'hF8)) 
     \qout_r[17]_i_1__12 
@@ -49170,7 +49153,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(if_inst_addr_o[15]),
         .I5(\qout_r[31]_i_4__5_n_0 ),
         .O(id_op1_o[17]));
-  (* SOFT_HLUTNM = "soft_lutpair577" *) 
+  (* SOFT_HLUTNM = "soft_lutpair576" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[18]_i_1__10 
@@ -49188,7 +49171,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I3(\qout_r_reg[18]_1 ),
         .I4(\qout_r[30]_i_4__1_n_0 ),
         .O(id_op2_o[18]));
-  (* SOFT_HLUTNM = "soft_lutpair602" *) 
+  (* SOFT_HLUTNM = "soft_lutpair601" *) 
   LUT3 #(
     .INIT(8'hF8)) 
     \qout_r[18]_i_1__12 
@@ -49226,7 +49209,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(if_inst_addr_o[16]),
         .I5(\qout_r[31]_i_4__5_n_0 ),
         .O(id_op1_o[18]));
-  (* SOFT_HLUTNM = "soft_lutpair576" *) 
+  (* SOFT_HLUTNM = "soft_lutpair575" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[19]_i_1__10 
@@ -49281,7 +49264,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(if_inst_addr_o[17]),
         .I5(\qout_r[31]_i_4__5_n_0 ),
         .O(id_op1_o[19]));
-  (* SOFT_HLUTNM = "soft_lutpair559" *) 
+  (* SOFT_HLUTNM = "soft_lutpair558" *) 
   LUT5 #(
     .INIT(32'h80000000)) 
     \qout_r[19]_i_2__5 
@@ -49301,7 +49284,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r[4]_i_3__4_n_0 ),
         .I5(\qout_r[2]_i_6__1_n_0 ),
         .O(\qout_r[19]_i_3__5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair590" *) 
+  (* SOFT_HLUTNM = "soft_lutpair589" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[1]_i_1__11 
@@ -49328,14 +49311,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[8]_0 ),
         .I5(\qout_r[4]_i_3__3_n_0 ),
         .O(id_op2_o[1]));
-  (* SOFT_HLUTNM = "soft_lutpair594" *) 
+  (* SOFT_HLUTNM = "soft_lutpair593" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[1]_i_1__14 
        (.I0(\qout_r[4]_i_2__3_n_0 ),
         .I1(\qout_r_reg[8]_0 ),
         .O(id_reg_waddr_o[1]));
-  (* SOFT_HLUTNM = "soft_lutpair594" *) 
+  (* SOFT_HLUTNM = "soft_lutpair593" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[1]_i_1__15 
@@ -49344,7 +49327,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I2(\qout_r_reg[8]_0 ),
         .I3(\qout_r[11]_i_2__9_n_0 ),
         .O(id_op2_jump_o[1]));
-  (* SOFT_HLUTNM = "soft_lutpair564" *) 
+  (* SOFT_HLUTNM = "soft_lutpair563" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[1]_i_1__16 
@@ -49410,7 +49393,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(if_inst_addr_o[18]),
         .I5(\qout_r[31]_i_4__5_n_0 ),
         .O(id_op1_o[20]));
-  (* SOFT_HLUTNM = "soft_lutpair575" *) 
+  (* SOFT_HLUTNM = "soft_lutpair574" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[20]_i_1__9 
@@ -49458,7 +49441,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(if_inst_addr_o[19]),
         .I5(\qout_r[31]_i_4__5_n_0 ),
         .O(id_op1_o[21]));
-  (* SOFT_HLUTNM = "soft_lutpair574" *) 
+  (* SOFT_HLUTNM = "soft_lutpair573" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[21]_i_1__9 
@@ -49506,7 +49489,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(if_inst_addr_o[20]),
         .I5(\qout_r[31]_i_4__5_n_0 ),
         .O(id_op1_o[22]));
-  (* SOFT_HLUTNM = "soft_lutpair578" *) 
+  (* SOFT_HLUTNM = "soft_lutpair577" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[22]_i_1__9 
@@ -49554,7 +49537,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(if_inst_addr_o[21]),
         .I5(\qout_r[31]_i_4__5_n_0 ),
         .O(id_op1_o[23]));
-  (* SOFT_HLUTNM = "soft_lutpair585" *) 
+  (* SOFT_HLUTNM = "soft_lutpair584" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[23]_i_1__9 
@@ -49602,7 +49585,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(if_inst_addr_o[22]),
         .I5(\qout_r[31]_i_4__5_n_0 ),
         .O(id_op1_o[24]));
-  (* SOFT_HLUTNM = "soft_lutpair571" *) 
+  (* SOFT_HLUTNM = "soft_lutpair570" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[24]_i_1__9 
@@ -49661,14 +49644,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[18]_0 ),
         .I5(\qout_r[31]_i_3__12_n_0 ),
         .O(id_op1_jump_o[25]));
-  (* SOFT_HLUTNM = "soft_lutpair578" *) 
+  (* SOFT_HLUTNM = "soft_lutpair577" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[25]_i_2__5 
        (.I0(\qout_r[31]_i_2__8_n_0 ),
         .I1(if_inst_addr_o[23]),
         .O(\qout_r[25]_i_2__5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair608" *) 
+  (* SOFT_HLUTNM = "soft_lutpair607" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[25]_i_3__3 
@@ -49714,7 +49697,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(if_inst_addr_o[24]),
         .I5(\qout_r[31]_i_4__5_n_0 ),
         .O(id_op1_o[26]));
-  (* SOFT_HLUTNM = "soft_lutpair569" *) 
+  (* SOFT_HLUTNM = "soft_lutpair568" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[26]_i_1__9 
@@ -49773,14 +49756,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[18]_0 ),
         .I5(\qout_r[31]_i_3__12_n_0 ),
         .O(id_op1_jump_o[27]));
-  (* SOFT_HLUTNM = "soft_lutpair579" *) 
+  (* SOFT_HLUTNM = "soft_lutpair578" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[27]_i_2__5 
        (.I0(\qout_r[31]_i_2__8_n_0 ),
         .I1(if_inst_addr_o[25]),
         .O(\qout_r[27]_i_2__5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair609" *) 
+  (* SOFT_HLUTNM = "soft_lutpair608" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[27]_i_3__3 
@@ -49837,14 +49820,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[18]_0 ),
         .I5(\qout_r[31]_i_3__12_n_0 ),
         .O(id_op1_jump_o[28]));
-  (* SOFT_HLUTNM = "soft_lutpair580" *) 
+  (* SOFT_HLUTNM = "soft_lutpair579" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[28]_i_2__6 
        (.I0(\qout_r[31]_i_2__8_n_0 ),
         .I1(if_inst_addr_o[26]),
         .O(\qout_r[28]_i_2__6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair608" *) 
+  (* SOFT_HLUTNM = "soft_lutpair607" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[28]_i_3__7 
@@ -49901,21 +49884,21 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[18]_0 ),
         .I5(\qout_r[31]_i_3__12_n_0 ),
         .O(id_op1_jump_o[29]));
-  (* SOFT_HLUTNM = "soft_lutpair581" *) 
+  (* SOFT_HLUTNM = "soft_lutpair580" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[29]_i_2__5 
        (.I0(\qout_r[31]_i_2__8_n_0 ),
         .I1(if_inst_addr_o[27]),
         .O(\qout_r[29]_i_2__5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair609" *) 
+  (* SOFT_HLUTNM = "soft_lutpair608" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[29]_i_3__3 
        (.I0(\qout_r[31]_i_4__5_n_0 ),
         .I1(if_inst_addr_o[27]),
         .O(\qout_r[29]_i_3__3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair589" *) 
+  (* SOFT_HLUTNM = "soft_lutpair588" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[2]_i_1__11 
@@ -49942,7 +49925,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r[4]_i_2__5_n_0 ),
         .I5(\qout_r_reg[22]_0 ),
         .O(id_op2_o[2]));
-  (* SOFT_HLUTNM = "soft_lutpair616" *) 
+  (* SOFT_HLUTNM = "soft_lutpair615" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[2]_i_1__14 
@@ -49958,7 +49941,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I3(\qout_r_reg[22]_0 ),
         .I4(\qout_r[4]_i_2__4_n_0 ),
         .O(id_op2_jump_o[2]));
-  (* SOFT_HLUTNM = "soft_lutpair613" *) 
+  (* SOFT_HLUTNM = "soft_lutpair612" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[2]_i_1__16 
@@ -50015,7 +49998,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[24]_0 [2]),
         .I5(\qout_r[4]_i_2__4_n_0 ),
         .O(\qout_r[2]_i_3__4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair565" *) 
+  (* SOFT_HLUTNM = "soft_lutpair564" *) 
   LUT5 #(
     .INIT(32'h00100000)) 
     \qout_r[2]_i_3__5 
@@ -50041,7 +50024,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
        (.I0(\qout_r_reg[25]_0 ),
         .I1(\qout_r_reg[30]_0 ),
         .O(\qout_r[2]_i_4__3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair598" *) 
+  (* SOFT_HLUTNM = "soft_lutpair597" *) 
   LUT4 #(
     .INIT(16'h0001)) 
     \qout_r[2]_i_5__2 
@@ -50050,7 +50033,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I2(\qout_r_reg[31]_1 ),
         .I3(\qout_r_reg[29]_1 ),
         .O(\qout_r[2]_i_5__2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair573" *) 
+  (* SOFT_HLUTNM = "soft_lutpair572" *) 
   LUT4 #(
     .INIT(16'h0001)) 
     \qout_r[2]_i_5__3 
@@ -50059,7 +50042,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I2(\qout_r_reg[27]_0 ),
         .I3(\qout_r_reg[26]_0 ),
         .O(\qout_r[2]_i_5__3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair563" *) 
+  (* SOFT_HLUTNM = "soft_lutpair562" *) 
   LUT3 #(
     .INIT(8'h40)) 
     \qout_r[2]_i_6__1 
@@ -50117,14 +50100,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[18]_0 ),
         .I5(\qout_r[31]_i_3__12_n_0 ),
         .O(id_op1_jump_o[30]));
-  (* SOFT_HLUTNM = "soft_lutpair584" *) 
+  (* SOFT_HLUTNM = "soft_lutpair583" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[30]_i_2__5 
        (.I0(\qout_r[31]_i_2__8_n_0 ),
         .I1(if_inst_addr_o[28]),
         .O(\qout_r[30]_i_2__5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair611" *) 
+  (* SOFT_HLUTNM = "soft_lutpair610" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[30]_i_2__6 
@@ -50137,7 +50120,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
        (.I0(\qout_r[31]_i_4__5_n_0 ),
         .I1(if_inst_addr_o[28]),
         .O(\qout_r[30]_i_3__5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair561" *) 
+  (* SOFT_HLUTNM = "soft_lutpair560" *) 
   LUT5 #(
     .INIT(32'h00002000)) 
     \qout_r[30]_i_4__1 
@@ -50177,7 +50160,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r[31]_i_5__8_n_0 ),
         .I5(\qout_r_reg[6]_0 ),
         .O(\qout_r[31]_i_10__6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair605" *) 
+  (* SOFT_HLUTNM = "soft_lutpair604" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \qout_r[31]_i_10__7 
@@ -50262,7 +50245,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r[31]_i_21__4_n_0 ),
         .I5(\qout_r_reg[15]_0 ),
         .O(id_reg1_raddr_o[0]));
-  (* SOFT_HLUTNM = "soft_lutpair582" *) 
+  (* SOFT_HLUTNM = "soft_lutpair581" *) 
   LUT4 #(
     .INIT(16'hFE00)) 
     \qout_r[31]_i_16__3 
@@ -50287,7 +50270,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
        (.I0(\qout_r[31]_i_10__5_n_0 ),
         .I1(\qout_r_reg[17]_0 ),
         .O(id_reg1_raddr_o[2]));
-  (* SOFT_HLUTNM = "soft_lutpair604" *) 
+  (* SOFT_HLUTNM = "soft_lutpair603" *) 
   LUT3 #(
     .INIT(8'h1F)) 
     \qout_r[31]_i_17__4 
@@ -50305,7 +50288,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[6]_0 ),
         .I5(\qout_r[31]_i_11__3_n_0 ),
         .O(id_reg2_raddr_o[2]));
-  (* SOFT_HLUTNM = "soft_lutpair562" *) 
+  (* SOFT_HLUTNM = "soft_lutpair561" *) 
   LUT3 #(
     .INIT(8'h1F)) 
     \qout_r[31]_i_18__4 
@@ -50333,7 +50316,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(if_inst_addr_o[29]),
         .I5(\qout_r[31]_i_4__5_n_0 ),
         .O(id_op1_o[31]));
-  (* SOFT_HLUTNM = "soft_lutpair570" *) 
+  (* SOFT_HLUTNM = "soft_lutpair569" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[31]_i_1__13 
@@ -50352,7 +50335,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[31]_1 ),
         .I5(\qout_r_reg[5]_0 ),
         .O(id_op2_o[31]));
-  (* SOFT_HLUTNM = "soft_lutpair612" *) 
+  (* SOFT_HLUTNM = "soft_lutpair611" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[31]_i_1__15 
@@ -50389,7 +50372,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(id_csr_raddr_o[6]),
         .I5(id_csr_raddr_o[1]),
         .O(\qout_r[31]_i_20__4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair573" *) 
+  (* SOFT_HLUTNM = "soft_lutpair572" *) 
   LUT4 #(
     .INIT(16'hDFFF)) 
     \qout_r[31]_i_21__3 
@@ -50398,7 +50381,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I2(\qout_r_reg[29]_1 ),
         .I3(\qout_r[11]_i_2__10_n_0 ),
         .O(\qout_r[31]_i_21__3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair567" *) 
+  (* SOFT_HLUTNM = "soft_lutpair566" *) 
   LUT5 #(
     .INIT(32'h40000000)) 
     \qout_r[31]_i_21__4 
@@ -50408,7 +50391,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I3(\qout_r_reg[6]_0 ),
         .I4(\qout_r[31]_i_7__4_n_0 ),
         .O(\qout_r[31]_i_21__4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair603" *) 
+  (* SOFT_HLUTNM = "soft_lutpair602" *) 
   LUT3 #(
     .INIT(8'hE0)) 
     \qout_r[31]_i_22__2 
@@ -50466,7 +50449,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[29]_1 ),
         .I5(\qout_r[11]_i_2__10_n_0 ),
         .O(\qout_r[31]_i_24__4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair564" *) 
+  (* SOFT_HLUTNM = "soft_lutpair563" *) 
   LUT5 #(
     .INIT(32'h001010A0)) 
     \qout_r[31]_i_25__4 
@@ -50476,7 +50459,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I3(\qout_r_reg[27]_0 ),
         .I4(\qout_r_reg[22]_0 ),
         .O(\qout_r[31]_i_25__4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair562" *) 
+  (* SOFT_HLUTNM = "soft_lutpair561" *) 
   LUT5 #(
     .INIT(32'h1F0F0FBF)) 
     \qout_r[31]_i_26__3 
@@ -50486,7 +50469,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I3(\qout_r_reg[20]_0 ),
         .I4(\qout_r_reg[22]_0 ),
         .O(\qout_r[31]_i_26__3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair558" *) 
+  (* SOFT_HLUTNM = "soft_lutpair557" *) 
   LUT5 #(
     .INIT(32'h90050095)) 
     \qout_r[31]_i_27__2 
@@ -50512,7 +50495,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
        (.I0(\qout_r_reg[6]_0 ),
         .I1(\qout_r_reg[12]_0 ),
         .O(\qout_r[31]_i_28__2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair592" *) 
+  (* SOFT_HLUTNM = "soft_lutpair591" *) 
   LUT4 #(
     .INIT(16'h0008)) 
     \qout_r[31]_i_29__1 
@@ -50567,7 +50550,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
        (.I0(\qout_r[31]_i_10__5_n_0 ),
         .I1(\qout_r_reg[19]_3 ),
         .O(\qout_r_reg[19]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair561" *) 
+  (* SOFT_HLUTNM = "soft_lutpair560" *) 
   LUT5 #(
     .INIT(32'h20000000)) 
     \qout_r[31]_i_3__11 
@@ -50596,7 +50579,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[4]_0 ),
         .I5(\qout_r_reg[6]_0 ),
         .O(\qout_r[31]_i_3__13_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair617" *) 
+  (* SOFT_HLUTNM = "soft_lutpair616" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \qout_r[31]_i_3__8 
@@ -50649,7 +50632,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(id_reg2_raddr_o[3]),
         .I5(ex_reg_we_o),
         .O(\qout_r_reg[24]_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair560" *) 
+  (* SOFT_HLUTNM = "soft_lutpair559" *) 
   LUT5 #(
     .INIT(32'h00000040)) 
     \qout_r[31]_i_5__7 
@@ -50687,21 +50670,21 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I3(\qout_r_reg[24]_1 ),
         .I4(id_reg2_raddr_o[2]),
         .O(\qout_r_reg[23]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair617" *) 
+  (* SOFT_HLUTNM = "soft_lutpair616" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \qout_r[31]_i_6__7 
        (.I0(\qout_r[31]_i_9__2_n_0 ),
         .I1(\qout_r[31]_i_8__4_n_0 ),
         .O(\qout_r_reg[23]_3 ));
-  (* SOFT_HLUTNM = "soft_lutpair596" *) 
+  (* SOFT_HLUTNM = "soft_lutpair595" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \qout_r[31]_i_6__8 
        (.I0(\qout_r_reg[5]_0 ),
         .I1(\qout_r_reg[4]_0 ),
         .O(\qout_r[31]_i_6__8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair567" *) 
+  (* SOFT_HLUTNM = "soft_lutpair566" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \qout_r[31]_i_6__9 
@@ -50721,7 +50704,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
        (.I0(\qout_r[31]_i_10__5_n_0 ),
         .I1(\qout_r_reg[18]_1 ),
         .O(id_reg1_raddr_o[3]));
-  (* SOFT_HLUTNM = "soft_lutpair568" *) 
+  (* SOFT_HLUTNM = "soft_lutpair567" *) 
   LUT5 #(
     .INIT(32'h00400000)) 
     \qout_r[31]_i_7__4 
@@ -50731,7 +50714,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I3(\qout_r_reg[3]_0 ),
         .I4(\qout_r_reg[5]_0 ),
         .O(\qout_r[31]_i_7__4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair566" *) 
+  (* SOFT_HLUTNM = "soft_lutpair565" *) 
   LUT5 #(
     .INIT(32'h1011101D)) 
     \qout_r[31]_i_7__5 
@@ -50751,7 +50734,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r[31]_i_19__4_n_0 ),
         .I5(\qout_r[31]_i_20__4_n_0 ),
         .O(\qout_r[31]_i_8__4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair560" *) 
+  (* SOFT_HLUTNM = "soft_lutpair559" *) 
   LUT4 #(
     .INIT(16'h0040)) 
     \qout_r[31]_i_8__5 
@@ -50770,14 +50753,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r[31]_i_22__2_n_0 ),
         .I5(\qout_r[31]_i_23__3_n_0 ),
         .O(\qout_r[31]_i_9__2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair615" *) 
+  (* SOFT_HLUTNM = "soft_lutpair614" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[31]_i_9__3 
        (.I0(if_inst_o[0]),
         .I1(\qout_r_reg[1]_0 ),
         .O(\qout_r[31]_i_9__3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair588" *) 
+  (* SOFT_HLUTNM = "soft_lutpair587" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[3]_i_1__11 
@@ -50804,14 +50787,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(if_inst_o[10]),
         .I5(\qout_r[4]_i_3__3_n_0 ),
         .O(id_op2_o[3]));
-  (* SOFT_HLUTNM = "soft_lutpair595" *) 
+  (* SOFT_HLUTNM = "soft_lutpair594" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[3]_i_1__14 
        (.I0(\qout_r[4]_i_2__3_n_0 ),
         .I1(if_inst_o[10]),
         .O(id_reg_waddr_o[3]));
-  (* SOFT_HLUTNM = "soft_lutpair595" *) 
+  (* SOFT_HLUTNM = "soft_lutpair594" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[3]_i_1__15 
@@ -50820,7 +50803,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I2(if_inst_o[10]),
         .I3(\qout_r[11]_i_2__9_n_0 ),
         .O(id_op2_jump_o[3]));
-  (* SOFT_HLUTNM = "soft_lutpair558" *) 
+  (* SOFT_HLUTNM = "soft_lutpair557" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[3]_i_1__16 
@@ -50847,7 +50830,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[31]_2 [3]),
         .I5(\qout_r_reg[23]_0 ),
         .O(\qout_r_reg[24]_0 [3]));
-  (* SOFT_HLUTNM = "soft_lutpair587" *) 
+  (* SOFT_HLUTNM = "soft_lutpair586" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[4]_i_1__11 
@@ -50874,7 +50857,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(if_inst_o[11]),
         .I5(\qout_r[4]_i_3__3_n_0 ),
         .O(id_op2_o[4]));
-  (* SOFT_HLUTNM = "soft_lutpair593" *) 
+  (* SOFT_HLUTNM = "soft_lutpair592" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[4]_i_1__14 
@@ -50889,7 +50872,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I2(if_inst_o[11]),
         .I3(\qout_r[11]_i_2__9_n_0 ),
         .O(id_op2_jump_o[4]));
-  (* SOFT_HLUTNM = "soft_lutpair582" *) 
+  (* SOFT_HLUTNM = "soft_lutpair581" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[4]_i_1__16 
@@ -50956,7 +50939,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[4]_0 ),
         .I5(\qout_r_reg[5]_0 ),
         .O(\qout_r[4]_i_3__3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair568" *) 
+  (* SOFT_HLUTNM = "soft_lutpair567" *) 
   LUT3 #(
     .INIT(8'h08)) 
     \qout_r[4]_i_3__4 
@@ -50964,7 +50947,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I1(if_inst_o[0]),
         .I2(\qout_r_reg[3]_0 ),
         .O(\qout_r[4]_i_3__4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair565" *) 
+  (* SOFT_HLUTNM = "soft_lutpair564" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \qout_r[4]_i_4__1 
@@ -50991,7 +50974,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[2]_0 ),
         .I5(\qout_r[0]_i_3__4_n_0 ),
         .O(\qout_r[4]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair586" *) 
+  (* SOFT_HLUTNM = "soft_lutpair585" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[5]_i_1__10 
@@ -51000,7 +50983,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I2(if_inst_addr_o[3]),
         .I3(\qout_r[31]_i_4__5_n_0 ),
         .O(id_op1_o[5]));
-  (* SOFT_HLUTNM = "soft_lutpair584" *) 
+  (* SOFT_HLUTNM = "soft_lutpair583" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[5]_i_1__11 
@@ -51009,7 +50992,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I2(\qout_r_reg[19]_0 [5]),
         .I3(\qout_r[31]_i_3__12_n_0 ),
         .O(id_op1_jump_o[5]));
-  (* SOFT_HLUTNM = "soft_lutpair572" *) 
+  (* SOFT_HLUTNM = "soft_lutpair571" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[5]_i_1__12 
@@ -51018,14 +51001,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I2(\qout_r_reg[25]_0 ),
         .I3(\qout_r[8]_i_2__4_n_0 ),
         .O(id_op2_o[5]));
-  (* SOFT_HLUTNM = "soft_lutpair572" *) 
+  (* SOFT_HLUTNM = "soft_lutpair571" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[5]_i_1__13 
        (.I0(\qout_r[31]_i_2__9_n_0 ),
         .I1(\qout_r_reg[25]_0 ),
         .O(id_op2_jump_o[5]));
-  (* SOFT_HLUTNM = "soft_lutpair613" *) 
+  (* SOFT_HLUTNM = "soft_lutpair612" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[5]_i_1__14 
@@ -51082,14 +51065,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r[31]_i_3__13_n_0 ),
         .I5(\qout_r[6]_i_3__4_n_0 ),
         .O(id_op2_o[6]));
-  (* SOFT_HLUTNM = "soft_lutpair606" *) 
+  (* SOFT_HLUTNM = "soft_lutpair605" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[6]_i_1__13 
        (.I0(\qout_r[31]_i_2__9_n_0 ),
         .I1(\qout_r_reg[26]_0 ),
         .O(id_op2_jump_o[6]));
-  (* SOFT_HLUTNM = "soft_lutpair614" *) 
+  (* SOFT_HLUTNM = "soft_lutpair613" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[6]_i_1__14 
@@ -51116,21 +51099,21 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[31]_2 [6]),
         .I5(\qout_r_reg[23]_0 ),
         .O(\qout_r_reg[24]_0 [6]));
-  (* SOFT_HLUTNM = "soft_lutpair569" *) 
+  (* SOFT_HLUTNM = "soft_lutpair568" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[6]_i_2__6 
        (.I0(\qout_r[31]_i_2__8_n_0 ),
         .I1(if_inst_addr_o[4]),
         .O(\qout_r[6]_i_2__6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair583" *) 
+  (* SOFT_HLUTNM = "soft_lutpair582" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[6]_i_3__3 
        (.I0(\qout_r[31]_i_4__5_n_0 ),
         .I1(if_inst_addr_o[4]),
         .O(\qout_r[6]_i_3__3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair599" *) 
+  (* SOFT_HLUTNM = "soft_lutpair598" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[6]_i_3__4 
@@ -51167,14 +51150,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r[31]_i_3__13_n_0 ),
         .I5(\qout_r[7]_i_3__4_n_0 ),
         .O(id_op2_o[7]));
-  (* SOFT_HLUTNM = "soft_lutpair607" *) 
+  (* SOFT_HLUTNM = "soft_lutpair606" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[7]_i_1__13 
        (.I0(\qout_r[31]_i_2__9_n_0 ),
         .I1(\qout_r_reg[27]_0 ),
         .O(id_op2_jump_o[7]));
-  (* SOFT_HLUTNM = "soft_lutpair614" *) 
+  (* SOFT_HLUTNM = "soft_lutpair613" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[7]_i_1__14 
@@ -51201,28 +51184,28 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[31]_2 [7]),
         .I5(\qout_r_reg[23]_0 ),
         .O(\qout_r_reg[24]_0 [7]));
-  (* SOFT_HLUTNM = "soft_lutpair570" *) 
+  (* SOFT_HLUTNM = "soft_lutpair569" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[7]_i_2__6 
        (.I0(\qout_r[31]_i_2__8_n_0 ),
         .I1(if_inst_addr_o[5]),
         .O(\qout_r[7]_i_2__6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair586" *) 
+  (* SOFT_HLUTNM = "soft_lutpair585" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[7]_i_3__3 
        (.I0(\qout_r[31]_i_4__5_n_0 ),
         .I1(if_inst_addr_o[5]),
         .O(\qout_r[7]_i_3__3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair610" *) 
+  (* SOFT_HLUTNM = "soft_lutpair609" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[7]_i_3__4 
        (.I0(\qout_r[8]_i_2__4_n_0 ),
         .I1(\qout_r_reg[27]_0 ),
         .O(\qout_r[7]_i_3__4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair583" *) 
+  (* SOFT_HLUTNM = "soft_lutpair582" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[8]_i_1__10 
@@ -51239,7 +51222,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I2(\qout_r_reg[19]_0 [8]),
         .I3(\qout_r[31]_i_3__12_n_0 ),
         .O(id_op1_jump_o[8]));
-  (* SOFT_HLUTNM = "soft_lutpair599" *) 
+  (* SOFT_HLUTNM = "soft_lutpair598" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \qout_r[8]_i_1__12 
@@ -51248,14 +51231,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I2(\qout_r_reg[28]_0 ),
         .I3(\qout_r[8]_i_2__4_n_0 ),
         .O(id_op2_o[8]));
-  (* SOFT_HLUTNM = "soft_lutpair597" *) 
+  (* SOFT_HLUTNM = "soft_lutpair596" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[8]_i_1__13 
        (.I0(\qout_r[31]_i_2__9_n_0 ),
         .I1(\qout_r_reg[28]_0 ),
         .O(id_op2_jump_o[8]));
-  (* SOFT_HLUTNM = "soft_lutpair598" *) 
+  (* SOFT_HLUTNM = "soft_lutpair597" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[8]_i_1__14 
@@ -51322,7 +51305,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r[31]_i_3__13_n_0 ),
         .I5(\qout_r[9]_i_3__4_n_0 ),
         .O(id_op2_o[9]));
-  (* SOFT_HLUTNM = "soft_lutpair606" *) 
+  (* SOFT_HLUTNM = "soft_lutpair605" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[9]_i_1__13 
@@ -51355,21 +51338,21 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_12
         .I4(\qout_r_reg[31]_2 [9]),
         .I5(\qout_r_reg[23]_0 ),
         .O(\qout_r_reg[24]_0 [9]));
-  (* SOFT_HLUTNM = "soft_lutpair571" *) 
+  (* SOFT_HLUTNM = "soft_lutpair570" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[9]_i_2__6 
        (.I0(\qout_r[31]_i_2__8_n_0 ),
         .I1(if_inst_addr_o[7]),
         .O(\qout_r[9]_i_2__6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair587" *) 
+  (* SOFT_HLUTNM = "soft_lutpair586" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[9]_i_3__3 
        (.I0(\qout_r[31]_i_4__5_n_0 ),
         .I1(if_inst_addr_o[7]),
         .O(\qout_r[9]_i_3__3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair610" *) 
+  (* SOFT_HLUTNM = "soft_lutpair609" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[9]_i_3__4 
@@ -52094,7 +52077,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_15
         .I4(ie_csr_waddr_o[2]),
         .I5(\mie[31]_i_2__0_n_0 ),
         .O(\qout_r_reg[7]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair327" *) 
+  (* SOFT_HLUTNM = "soft_lutpair326" *) 
   LUT5 #(
     .INIT(32'h00010000)) 
     \mie[31]_i_2__0 
@@ -52123,7 +52106,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_15
         .I4(ie_csr_waddr_o[6]),
         .I5(ie_csr_waddr_o[0]),
         .O(\qout_r_reg[2]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair327" *) 
+  (* SOFT_HLUTNM = "soft_lutpair326" *) 
   LUT3 #(
     .INIT(8'hFE)) 
     \mscratch[31]_i_3__0 
@@ -56389,7 +56372,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\spi_ctrl_reg[31] [30]),
         .I5(\B2_reg[1]_0 ),
         .O(data_i[30]));
-  (* SOFT_HLUTNM = "soft_lutpair465" *) 
+  (* SOFT_HLUTNM = "soft_lutpair464" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \C[31]_i_20 
@@ -56397,7 +56380,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(m0_addr_i_zb[17]),
         .I2(chip_sel),
         .O(m0_addr_i[17]));
-  (* SOFT_HLUTNM = "soft_lutpair489" *) 
+  (* SOFT_HLUTNM = "soft_lutpair488" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \C[31]_i_23 
@@ -56668,7 +56651,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(\FSM_sequential_state[2]_i_15_n_0 ),
         .I3(\FSM_onehot_state[2]_i_6_n_0 ),
         .O(\FSM_onehot_state[2]_i_6_29 ));
-  (* SOFT_HLUTNM = "soft_lutpair434" *) 
+  (* SOFT_HLUTNM = "soft_lutpair433" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[10]_i_1 
@@ -56676,7 +56659,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [9]),
         .O(\IIC_DATA_IN_reg[30] [9]));
-  (* SOFT_HLUTNM = "soft_lutpair433" *) 
+  (* SOFT_HLUTNM = "soft_lutpair432" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[11]_i_1 
@@ -56684,7 +56667,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [10]),
         .O(\IIC_DATA_IN_reg[30] [10]));
-  (* SOFT_HLUTNM = "soft_lutpair432" *) 
+  (* SOFT_HLUTNM = "soft_lutpair431" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[12]_i_1 
@@ -56692,7 +56675,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [11]),
         .O(\IIC_DATA_IN_reg[30] [11]));
-  (* SOFT_HLUTNM = "soft_lutpair431" *) 
+  (* SOFT_HLUTNM = "soft_lutpair430" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[13]_i_1 
@@ -56700,7 +56683,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [12]),
         .O(\IIC_DATA_IN_reg[30] [12]));
-  (* SOFT_HLUTNM = "soft_lutpair430" *) 
+  (* SOFT_HLUTNM = "soft_lutpair429" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[14]_i_1 
@@ -56708,7 +56691,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [13]),
         .O(\IIC_DATA_IN_reg[30] [13]));
-  (* SOFT_HLUTNM = "soft_lutpair429" *) 
+  (* SOFT_HLUTNM = "soft_lutpair428" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[15]_i_1 
@@ -56716,7 +56699,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [14]),
         .O(\IIC_DATA_IN_reg[30] [14]));
-  (* SOFT_HLUTNM = "soft_lutpair428" *) 
+  (* SOFT_HLUTNM = "soft_lutpair427" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[16]_i_1 
@@ -56724,7 +56707,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [15]),
         .O(\IIC_DATA_IN_reg[30] [15]));
-  (* SOFT_HLUTNM = "soft_lutpair427" *) 
+  (* SOFT_HLUTNM = "soft_lutpair426" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[17]_i_1 
@@ -56732,7 +56715,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [16]),
         .O(\IIC_DATA_IN_reg[30] [16]));
-  (* SOFT_HLUTNM = "soft_lutpair417" *) 
+  (* SOFT_HLUTNM = "soft_lutpair416" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[18]_i_1 
@@ -56740,7 +56723,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [17]),
         .O(\IIC_DATA_IN_reg[30] [17]));
-  (* SOFT_HLUTNM = "soft_lutpair448" *) 
+  (* SOFT_HLUTNM = "soft_lutpair447" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[19]_i_1 
@@ -56748,7 +56731,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [18]),
         .O(\IIC_DATA_IN_reg[30] [18]));
-  (* SOFT_HLUTNM = "soft_lutpair447" *) 
+  (* SOFT_HLUTNM = "soft_lutpair446" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[1]_i_1 
@@ -56756,7 +56739,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [0]),
         .O(\IIC_DATA_IN_reg[30] [0]));
-  (* SOFT_HLUTNM = "soft_lutpair446" *) 
+  (* SOFT_HLUTNM = "soft_lutpair445" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[20]_i_1 
@@ -56764,7 +56747,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [19]),
         .O(\IIC_DATA_IN_reg[30] [19]));
-  (* SOFT_HLUTNM = "soft_lutpair444" *) 
+  (* SOFT_HLUTNM = "soft_lutpair443" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[21]_i_1 
@@ -56772,7 +56755,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [20]),
         .O(\IIC_DATA_IN_reg[30] [20]));
-  (* SOFT_HLUTNM = "soft_lutpair437" *) 
+  (* SOFT_HLUTNM = "soft_lutpair436" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[22]_i_1 
@@ -56780,7 +56763,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [21]),
         .O(\IIC_DATA_IN_reg[30] [21]));
-  (* SOFT_HLUTNM = "soft_lutpair403" *) 
+  (* SOFT_HLUTNM = "soft_lutpair402" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[23]_i_1 
@@ -56788,7 +56771,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [22]),
         .O(\IIC_DATA_IN_reg[30] [22]));
-  (* SOFT_HLUTNM = "soft_lutpair402" *) 
+  (* SOFT_HLUTNM = "soft_lutpair401" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[24]_i_1 
@@ -56796,7 +56779,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [23]),
         .O(\IIC_DATA_IN_reg[30] [23]));
-  (* SOFT_HLUTNM = "soft_lutpair425" *) 
+  (* SOFT_HLUTNM = "soft_lutpair424" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[25]_i_1 
@@ -56804,7 +56787,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [24]),
         .O(\IIC_DATA_IN_reg[30] [24]));
-  (* SOFT_HLUTNM = "soft_lutpair400" *) 
+  (* SOFT_HLUTNM = "soft_lutpair399" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[26]_i_1 
@@ -56812,7 +56795,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [25]),
         .O(\IIC_DATA_IN_reg[30] [25]));
-  (* SOFT_HLUTNM = "soft_lutpair399" *) 
+  (* SOFT_HLUTNM = "soft_lutpair398" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[27]_i_1 
@@ -56820,7 +56803,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [26]),
         .O(\IIC_DATA_IN_reg[30] [26]));
-  (* SOFT_HLUTNM = "soft_lutpair398" *) 
+  (* SOFT_HLUTNM = "soft_lutpair397" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[28]_i_1 
@@ -56828,7 +56811,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [27]),
         .O(\IIC_DATA_IN_reg[30] [27]));
-  (* SOFT_HLUTNM = "soft_lutpair397" *) 
+  (* SOFT_HLUTNM = "soft_lutpair396" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[29]_i_1 
@@ -56836,7 +56819,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [28]),
         .O(\IIC_DATA_IN_reg[30] [28]));
-  (* SOFT_HLUTNM = "soft_lutpair445" *) 
+  (* SOFT_HLUTNM = "soft_lutpair444" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[2]_i_1 
@@ -56844,7 +56827,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [1]),
         .O(\IIC_DATA_IN_reg[30] [1]));
-  (* SOFT_HLUTNM = "soft_lutpair396" *) 
+  (* SOFT_HLUTNM = "soft_lutpair395" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[30]_i_1 
@@ -56852,7 +56835,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [29]),
         .O(\IIC_DATA_IN_reg[30] [29]));
-  (* SOFT_HLUTNM = "soft_lutpair395" *) 
+  (* SOFT_HLUTNM = "soft_lutpair394" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[31]_i_2 
@@ -56866,7 +56849,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
        (.I0(\mem_addr_o_reg[12] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(\mem_addr_o_reg[17] ));
-  (* SOFT_HLUTNM = "soft_lutpair443" *) 
+  (* SOFT_HLUTNM = "soft_lutpair442" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[3]_i_1 
@@ -56874,7 +56857,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [2]),
         .O(\IIC_DATA_IN_reg[30] [2]));
-  (* SOFT_HLUTNM = "soft_lutpair442" *) 
+  (* SOFT_HLUTNM = "soft_lutpair441" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[4]_i_1 
@@ -56882,7 +56865,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [3]),
         .O(\IIC_DATA_IN_reg[30] [3]));
-  (* SOFT_HLUTNM = "soft_lutpair441" *) 
+  (* SOFT_HLUTNM = "soft_lutpair440" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[5]_i_1 
@@ -56890,7 +56873,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [4]),
         .O(\IIC_DATA_IN_reg[30] [4]));
-  (* SOFT_HLUTNM = "soft_lutpair440" *) 
+  (* SOFT_HLUTNM = "soft_lutpair439" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[6]_i_1 
@@ -56898,7 +56881,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [5]),
         .O(\IIC_DATA_IN_reg[30] [5]));
-  (* SOFT_HLUTNM = "soft_lutpair439" *) 
+  (* SOFT_HLUTNM = "soft_lutpair438" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[7]_i_1 
@@ -56906,7 +56889,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [6]),
         .O(\IIC_DATA_IN_reg[30] [6]));
-  (* SOFT_HLUTNM = "soft_lutpair438" *) 
+  (* SOFT_HLUTNM = "soft_lutpair437" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[8]_i_1 
@@ -56914,7 +56897,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [7]),
         .O(\IIC_DATA_IN_reg[30] [7]));
-  (* SOFT_HLUTNM = "soft_lutpair435" *) 
+  (* SOFT_HLUTNM = "soft_lutpair434" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_DATA_IN[9]_i_1 
@@ -56922,7 +56905,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(dm_mem_we_reg),
         .I2(\IIC_DATA_IN_reg[31] [8]),
         .O(\IIC_DATA_IN_reg[30] [8]));
-  (* SOFT_HLUTNM = "soft_lutpair447" *) 
+  (* SOFT_HLUTNM = "soft_lutpair446" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_DATA_OUT[31]_i_1 
@@ -57534,217 +57517,217 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\spi_ctrl_reg[31] [8]),
         .I5(\IIC_DEVICE_ADDR_reg[1]_0 ),
         .O(\dm_mem_wdata_reg[9] ));
-  (* SOFT_HLUTNM = "soft_lutpair434" *) 
+  (* SOFT_HLUTNM = "soft_lutpair433" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[10]_i_1 
        (.I0(\dm_mem_wdata_reg[10] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[8]));
-  (* SOFT_HLUTNM = "soft_lutpair433" *) 
+  (* SOFT_HLUTNM = "soft_lutpair432" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[11]_i_1 
        (.I0(\dm_mem_wdata_reg[11] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[9]));
-  (* SOFT_HLUTNM = "soft_lutpair432" *) 
+  (* SOFT_HLUTNM = "soft_lutpair431" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[12]_i_1 
        (.I0(\dm_mem_wdata_reg[12] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[10]));
-  (* SOFT_HLUTNM = "soft_lutpair431" *) 
+  (* SOFT_HLUTNM = "soft_lutpair430" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[13]_i_1 
        (.I0(\dm_mem_wdata_reg[13] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[11]));
-  (* SOFT_HLUTNM = "soft_lutpair430" *) 
+  (* SOFT_HLUTNM = "soft_lutpair429" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[14]_i_1 
        (.I0(\dm_mem_wdata_reg[14] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[12]));
-  (* SOFT_HLUTNM = "soft_lutpair429" *) 
+  (* SOFT_HLUTNM = "soft_lutpair428" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[15]_i_1 
        (.I0(\dm_mem_wdata_reg[15] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[13]));
-  (* SOFT_HLUTNM = "soft_lutpair428" *) 
+  (* SOFT_HLUTNM = "soft_lutpair427" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[16]_i_1 
        (.I0(\dm_mem_wdata_reg[16] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[14]));
-  (* SOFT_HLUTNM = "soft_lutpair427" *) 
+  (* SOFT_HLUTNM = "soft_lutpair426" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[17]_i_1 
        (.I0(\dm_mem_wdata_reg[17] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[15]));
-  (* SOFT_HLUTNM = "soft_lutpair417" *) 
+  (* SOFT_HLUTNM = "soft_lutpair416" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[18]_i_1 
        (.I0(\dm_mem_wdata_reg[18] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[16]));
-  (* SOFT_HLUTNM = "soft_lutpair448" *) 
+  (* SOFT_HLUTNM = "soft_lutpair447" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[19]_i_1 
        (.I0(\dm_mem_wdata_reg[19] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[17]));
-  (* SOFT_HLUTNM = "soft_lutpair446" *) 
+  (* SOFT_HLUTNM = "soft_lutpair445" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[20]_i_1 
        (.I0(\dm_mem_wdata_reg[20] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[18]));
-  (* SOFT_HLUTNM = "soft_lutpair444" *) 
+  (* SOFT_HLUTNM = "soft_lutpair443" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[21]_i_1 
        (.I0(\dm_mem_wdata_reg[21] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[19]));
-  (* SOFT_HLUTNM = "soft_lutpair437" *) 
+  (* SOFT_HLUTNM = "soft_lutpair436" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[22]_i_1 
        (.I0(\dm_mem_wdata_reg[22] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[20]));
-  (* SOFT_HLUTNM = "soft_lutpair403" *) 
+  (* SOFT_HLUTNM = "soft_lutpair402" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[23]_i_1 
        (.I0(\dm_mem_wdata_reg[23] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[21]));
-  (* SOFT_HLUTNM = "soft_lutpair402" *) 
+  (* SOFT_HLUTNM = "soft_lutpair401" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[24]_i_1 
        (.I0(\dm_mem_wdata_reg[24] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[22]));
-  (* SOFT_HLUTNM = "soft_lutpair425" *) 
+  (* SOFT_HLUTNM = "soft_lutpair424" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[25]_i_1 
        (.I0(\dm_mem_wdata_reg[25] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[23]));
-  (* SOFT_HLUTNM = "soft_lutpair400" *) 
+  (* SOFT_HLUTNM = "soft_lutpair399" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[26]_i_1 
        (.I0(\dm_mem_wdata_reg[26] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[24]));
-  (* SOFT_HLUTNM = "soft_lutpair399" *) 
+  (* SOFT_HLUTNM = "soft_lutpair398" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[27]_i_1 
        (.I0(\dm_mem_wdata_reg[27] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[25]));
-  (* SOFT_HLUTNM = "soft_lutpair398" *) 
+  (* SOFT_HLUTNM = "soft_lutpair397" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[28]_i_1 
        (.I0(\dm_mem_wdata_reg[28] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[26]));
-  (* SOFT_HLUTNM = "soft_lutpair397" *) 
+  (* SOFT_HLUTNM = "soft_lutpair396" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[29]_i_1 
        (.I0(\dm_mem_wdata_reg[29] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[27]));
-  (* SOFT_HLUTNM = "soft_lutpair445" *) 
+  (* SOFT_HLUTNM = "soft_lutpair444" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[2]_i_1 
        (.I0(\dm_mem_wdata_reg[2] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[0]));
-  (* SOFT_HLUTNM = "soft_lutpair396" *) 
+  (* SOFT_HLUTNM = "soft_lutpair395" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[30]_i_1 
        (.I0(\dm_mem_wdata_reg[30] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[28]));
-  (* SOFT_HLUTNM = "soft_lutpair395" *) 
+  (* SOFT_HLUTNM = "soft_lutpair394" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[31]_i_3 
        (.I0(\dm_mem_wdata_reg[31] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[29]));
-  (* SOFT_HLUTNM = "soft_lutpair443" *) 
+  (* SOFT_HLUTNM = "soft_lutpair442" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[3]_i_1 
        (.I0(\dm_mem_wdata_reg[3] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[1]));
-  (* SOFT_HLUTNM = "soft_lutpair442" *) 
+  (* SOFT_HLUTNM = "soft_lutpair441" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[4]_i_1 
        (.I0(\dm_mem_wdata_reg[4] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[2]));
-  (* SOFT_HLUTNM = "soft_lutpair441" *) 
+  (* SOFT_HLUTNM = "soft_lutpair440" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[5]_i_1 
        (.I0(\dm_mem_wdata_reg[5] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[3]));
-  (* SOFT_HLUTNM = "soft_lutpair440" *) 
+  (* SOFT_HLUTNM = "soft_lutpair439" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[6]_i_1 
        (.I0(\dm_mem_wdata_reg[6] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[4]));
-  (* SOFT_HLUTNM = "soft_lutpair439" *) 
+  (* SOFT_HLUTNM = "soft_lutpair438" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[7]_i_1 
        (.I0(\dm_mem_wdata_reg[7] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[5]));
-  (* SOFT_HLUTNM = "soft_lutpair438" *) 
+  (* SOFT_HLUTNM = "soft_lutpair437" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[8]_i_1 
        (.I0(\dm_mem_wdata_reg[8] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[6]));
-  (* SOFT_HLUTNM = "soft_lutpair435" *) 
+  (* SOFT_HLUTNM = "soft_lutpair434" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \IIC_STATE[9]_i_1 
        (.I0(\dm_mem_wdata_reg[9] ),
         .I1(\IIC_STATE_reg[2] [1]),
         .O(D[7]));
-  (* SOFT_HLUTNM = "soft_lutpair416" *) 
+  (* SOFT_HLUTNM = "soft_lutpair415" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     _ram_reg_0_15_0_0_i_10
@@ -57851,7 +57834,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r_reg[31]_0 [3]),
         .I5(\spi_ctrl[7]_i_12_n_0 ),
         .O(_ram_reg_0_15_0_0_i_27_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair357" *) 
+  (* SOFT_HLUTNM = "soft_lutpair356" *) 
   LUT2 #(
     .INIT(4'hE)) 
     _ram_reg_0_15_0_0_i_28
@@ -58268,7 +58251,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(_rom_reg_0_255_0_0_i_10),
         .I5(m1_addr_i[2]),
         .O(\dm_mem_addr_reg[2]_4 ));
-  (* SOFT_HLUTNM = "soft_lutpair345" *) 
+  (* SOFT_HLUTNM = "soft_lutpair344" *) 
   LUT5 #(
     .INIT(32'h00000001)) 
     _rom_reg_0_255_0_0_i_25
@@ -58664,230 +58647,230 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\spi_ctrl_reg[31] [8]),
         .I5(_rom_reg_0_255_31_31_0),
         .O(\dm_mem_wdata_reg[31]_2 [8]));
-  (* SOFT_HLUTNM = "soft_lutpair477" *) 
+  (* SOFT_HLUTNM = "soft_lutpair476" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[10]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[10] ),
         .O(rst_12));
-  (* SOFT_HLUTNM = "soft_lutpair478" *) 
+  (* SOFT_HLUTNM = "soft_lutpair477" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[11]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[11] ),
         .O(rst_13));
-  (* SOFT_HLUTNM = "soft_lutpair479" *) 
+  (* SOFT_HLUTNM = "soft_lutpair478" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[12]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[12] ),
         .O(rst_14));
-  (* SOFT_HLUTNM = "soft_lutpair480" *) 
+  (* SOFT_HLUTNM = "soft_lutpair479" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[13]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[13] ),
         .O(rst_15));
-  (* SOFT_HLUTNM = "soft_lutpair481" *) 
+  (* SOFT_HLUTNM = "soft_lutpair480" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[14]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[14] ),
         .O(rst_16));
-  (* SOFT_HLUTNM = "soft_lutpair482" *) 
+  (* SOFT_HLUTNM = "soft_lutpair481" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[15]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[15] ),
         .O(rst_17));
-  (* SOFT_HLUTNM = "soft_lutpair483" *) 
+  (* SOFT_HLUTNM = "soft_lutpair482" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[16]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[16] ),
         .O(rst_18));
-  (* SOFT_HLUTNM = "soft_lutpair484" *) 
+  (* SOFT_HLUTNM = "soft_lutpair483" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[17]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[17] ),
         .O(rst_19));
-  (* SOFT_HLUTNM = "soft_lutpair485" *) 
+  (* SOFT_HLUTNM = "soft_lutpair484" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[18]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[18] ),
         .O(rst_20));
-  (* SOFT_HLUTNM = "soft_lutpair485" *) 
+  (* SOFT_HLUTNM = "soft_lutpair484" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[19]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[19] ),
         .O(rst_21));
-  (* SOFT_HLUTNM = "soft_lutpair366" *) 
+  (* SOFT_HLUTNM = "soft_lutpair365" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[1]_i_1 
        (.I0(rst),
         .I1(s7_data_o),
         .O(rst_3));
-  (* SOFT_HLUTNM = "soft_lutpair484" *) 
+  (* SOFT_HLUTNM = "soft_lutpair483" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[20]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[20] ),
         .O(rst_22));
-  (* SOFT_HLUTNM = "soft_lutpair483" *) 
+  (* SOFT_HLUTNM = "soft_lutpair482" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[21]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[21] ),
         .O(rst_23));
-  (* SOFT_HLUTNM = "soft_lutpair482" *) 
+  (* SOFT_HLUTNM = "soft_lutpair481" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[22]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[22] ),
         .O(rst_24));
-  (* SOFT_HLUTNM = "soft_lutpair481" *) 
+  (* SOFT_HLUTNM = "soft_lutpair480" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[23]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[23] ),
         .O(rst_25));
-  (* SOFT_HLUTNM = "soft_lutpair480" *) 
+  (* SOFT_HLUTNM = "soft_lutpair479" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[24]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[24] ),
         .O(rst_26));
-  (* SOFT_HLUTNM = "soft_lutpair479" *) 
+  (* SOFT_HLUTNM = "soft_lutpair478" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[25]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[25] ),
         .O(rst_27));
-  (* SOFT_HLUTNM = "soft_lutpair478" *) 
+  (* SOFT_HLUTNM = "soft_lutpair477" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[26]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[26] ),
         .O(rst_28));
-  (* SOFT_HLUTNM = "soft_lutpair477" *) 
+  (* SOFT_HLUTNM = "soft_lutpair476" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[27]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[27] ),
         .O(rst_29));
-  (* SOFT_HLUTNM = "soft_lutpair476" *) 
+  (* SOFT_HLUTNM = "soft_lutpair475" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[28]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[28] ),
         .O(rst_30));
-  (* SOFT_HLUTNM = "soft_lutpair475" *) 
+  (* SOFT_HLUTNM = "soft_lutpair474" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[29]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[29] ),
         .O(rst_31));
-  (* SOFT_HLUTNM = "soft_lutpair456" *) 
+  (* SOFT_HLUTNM = "soft_lutpair455" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[2]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[2] ),
         .O(rst_4));
-  (* SOFT_HLUTNM = "soft_lutpair474" *) 
+  (* SOFT_HLUTNM = "soft_lutpair473" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[30]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[30] ),
         .O(rst_32));
-  (* SOFT_HLUTNM = "soft_lutpair473" *) 
+  (* SOFT_HLUTNM = "soft_lutpair472" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[31]_i_2 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[31] ),
         .O(rst_33));
-  (* SOFT_HLUTNM = "soft_lutpair468" *) 
+  (* SOFT_HLUTNM = "soft_lutpair467" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[3]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[3] ),
         .O(rst_5));
-  (* SOFT_HLUTNM = "soft_lutpair472" *) 
+  (* SOFT_HLUTNM = "soft_lutpair471" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[4]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[4] ),
         .O(rst_6));
-  (* SOFT_HLUTNM = "soft_lutpair473" *) 
+  (* SOFT_HLUTNM = "soft_lutpair472" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[5]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[5] ),
         .O(rst_7));
-  (* SOFT_HLUTNM = "soft_lutpair474" *) 
+  (* SOFT_HLUTNM = "soft_lutpair473" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[6]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[6] ),
         .O(rst_8));
-  (* SOFT_HLUTNM = "soft_lutpair475" *) 
+  (* SOFT_HLUTNM = "soft_lutpair474" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[7]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[7] ),
         .O(rst_9));
-  (* SOFT_HLUTNM = "soft_lutpair476" *) 
+  (* SOFT_HLUTNM = "soft_lutpair475" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[8]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[8] ),
         .O(rst_10));
-  (* SOFT_HLUTNM = "soft_lutpair468" *) 
+  (* SOFT_HLUTNM = "soft_lutpair467" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \addr[9]_i_1 
        (.I0(rst),
         .I1(\dm_mem_wdata_reg[9] ),
         .O(rst_11));
-  (* SOFT_HLUTNM = "soft_lutpair346" *) 
+  (* SOFT_HLUTNM = "soft_lutpair345" *) 
   LUT1 #(
     .INIT(2'h1)) 
     \cause[1]_i_1__0 
        (.I0(rst_1),
         .O(cause1_out[0]));
-  (* SOFT_HLUTNM = "soft_lutpair456" *) 
+  (* SOFT_HLUTNM = "soft_lutpair455" *) 
   LUT3 #(
     .INIT(8'hFD)) 
     \cause[31]_i_1__0 
@@ -59230,7 +59213,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\gpio_ctrl_reg[31] ),
         .I5(m1_addr_i[2]),
         .O(\dm_mem_addr_reg[2]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair330" *) 
+  (* SOFT_HLUTNM = "soft_lutpair329" *) 
   LUT5 #(
     .INIT(32'h00080808)) 
     \gpio_ctrl[31]_i_17 
@@ -59350,7 +59333,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\spi_ctrl_reg[31] [8]),
         .I5(\gpio_ctrl_reg[1]_0 ),
         .O(\dm_mem_wdata_reg[31]_1 [8]));
-  (* SOFT_HLUTNM = "soft_lutpair455" *) 
+  (* SOFT_HLUTNM = "soft_lutpair454" *) 
   LUT3 #(
     .INIT(8'hE4)) 
     \gpio_data[0]_i_2 
@@ -59358,7 +59341,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(gpio[0]),
         .I2(\gpio_data_reg[0] ),
         .O(p_2_in[0]));
-  (* SOFT_HLUTNM = "soft_lutpair461" *) 
+  (* SOFT_HLUTNM = "soft_lutpair460" *) 
   LUT3 #(
     .INIT(8'hE4)) 
     \gpio_data[10]_i_2 
@@ -59366,7 +59349,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(gpio[10]),
         .I2(\dm_mem_wdata_reg[31]_1 [9]),
         .O(p_2_in[10]));
-  (* SOFT_HLUTNM = "soft_lutpair459" *) 
+  (* SOFT_HLUTNM = "soft_lutpair458" *) 
   LUT3 #(
     .INIT(8'hE4)) 
     \gpio_data[11]_i_2 
@@ -59374,7 +59357,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(gpio[11]),
         .I2(\dm_mem_wdata_reg[31]_1 [10]),
         .O(p_2_in[11]));
-  (* SOFT_HLUTNM = "soft_lutpair458" *) 
+  (* SOFT_HLUTNM = "soft_lutpair457" *) 
   LUT3 #(
     .INIT(8'hE4)) 
     \gpio_data[12]_i_2 
@@ -59382,7 +59365,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(gpio[12]),
         .I2(\dm_mem_wdata_reg[31]_1 [11]),
         .O(p_2_in[12]));
-  (* SOFT_HLUTNM = "soft_lutpair457" *) 
+  (* SOFT_HLUTNM = "soft_lutpair456" *) 
   LUT3 #(
     .INIT(8'hE4)) 
     \gpio_data[13]_i_2 
@@ -59390,7 +59373,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(gpio[13]),
         .I2(\dm_mem_wdata_reg[31]_1 [12]),
         .O(p_2_in[13]));
-  (* SOFT_HLUTNM = "soft_lutpair455" *) 
+  (* SOFT_HLUTNM = "soft_lutpair454" *) 
   LUT3 #(
     .INIT(8'hE4)) 
     \gpio_data[14]_i_2 
@@ -59398,7 +59381,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(gpio[14]),
         .I2(\dm_mem_wdata_reg[31]_1 [13]),
         .O(p_2_in[14]));
-  (* SOFT_HLUTNM = "soft_lutpair454" *) 
+  (* SOFT_HLUTNM = "soft_lutpair453" *) 
   LUT3 #(
     .INIT(8'hE4)) 
     \gpio_data[15]_i_2 
@@ -59406,7 +59389,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(gpio[15]),
         .I2(\dm_mem_wdata_reg[31]_1 [14]),
         .O(p_2_in[15]));
-  (* SOFT_HLUTNM = "soft_lutpair457" *) 
+  (* SOFT_HLUTNM = "soft_lutpair456" *) 
   LUT3 #(
     .INIT(8'hE4)) 
     \gpio_data[1]_i_2 
@@ -59414,7 +59397,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(gpio[1]),
         .I2(\dm_mem_wdata_reg[31]_1 [0]),
         .O(p_2_in[1]));
-  (* SOFT_HLUTNM = "soft_lutpair458" *) 
+  (* SOFT_HLUTNM = "soft_lutpair457" *) 
   LUT3 #(
     .INIT(8'hE4)) 
     \gpio_data[2]_i_2 
@@ -59422,14 +59405,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(gpio[2]),
         .I2(\dm_mem_wdata_reg[31]_1 [1]),
         .O(p_2_in[2]));
-  (* SOFT_HLUTNM = "soft_lutpair454" *) 
+  (* SOFT_HLUTNM = "soft_lutpair453" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \gpio_data[31]_i_1 
        (.I0(dm_mem_we_reg_0),
         .I1(gpio_data0),
         .O(dm_mem_we_reg_1));
-  (* SOFT_HLUTNM = "soft_lutpair459" *) 
+  (* SOFT_HLUTNM = "soft_lutpair458" *) 
   LUT3 #(
     .INIT(8'hE4)) 
     \gpio_data[3]_i_2 
@@ -59437,7 +59420,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(gpio[3]),
         .I2(\dm_mem_wdata_reg[31]_1 [2]),
         .O(p_2_in[3]));
-  (* SOFT_HLUTNM = "soft_lutpair461" *) 
+  (* SOFT_HLUTNM = "soft_lutpair460" *) 
   LUT3 #(
     .INIT(8'hE4)) 
     \gpio_data[4]_i_2 
@@ -59445,7 +59428,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(gpio[4]),
         .I2(\dm_mem_wdata_reg[31]_1 [3]),
         .O(p_2_in[4]));
-  (* SOFT_HLUTNM = "soft_lutpair462" *) 
+  (* SOFT_HLUTNM = "soft_lutpair461" *) 
   LUT3 #(
     .INIT(8'hE4)) 
     \gpio_data[5]_i_2 
@@ -59453,7 +59436,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(gpio[5]),
         .I2(\dm_mem_wdata_reg[31]_1 [4]),
         .O(p_2_in[5]));
-  (* SOFT_HLUTNM = "soft_lutpair463" *) 
+  (* SOFT_HLUTNM = "soft_lutpair462" *) 
   LUT3 #(
     .INIT(8'hE4)) 
     \gpio_data[6]_i_2 
@@ -59468,7 +59451,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(gpio[7]),
         .I2(\dm_mem_wdata_reg[31]_1 [6]),
         .O(p_2_in[7]));
-  (* SOFT_HLUTNM = "soft_lutpair463" *) 
+  (* SOFT_HLUTNM = "soft_lutpair462" *) 
   LUT3 #(
     .INIT(8'hE4)) 
     \gpio_data[8]_i_2 
@@ -59476,7 +59459,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(gpio[8]),
         .I2(\dm_mem_wdata_reg[31]_1 [7]),
         .O(p_2_in[8]));
-  (* SOFT_HLUTNM = "soft_lutpair462" *) 
+  (* SOFT_HLUTNM = "soft_lutpair461" *) 
   LUT3 #(
     .INIT(8'hE4)) 
     \gpio_data[9]_i_2 
@@ -59494,7 +59477,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(chip_sel),
         .I5(m0_req_i_zb),
         .O(m0_req_i));
-  (* SOFT_HLUTNM = "soft_lutpair329" *) 
+  (* SOFT_HLUTNM = "soft_lutpair328" *) 
   LUT5 #(
     .INIT(32'h00000080)) 
     hold_flag_o_i_18
@@ -59504,7 +59487,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I3(ie_inst_o_0[6]),
         .I4(ie_inst_o_0[4]),
         .O(hold_flag_o_i_18_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair348" *) 
+  (* SOFT_HLUTNM = "soft_lutpair347" *) 
   LUT2 #(
     .INIT(4'h1)) 
     hold_flag_o_i_19
@@ -59520,7 +59503,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I3(ie_inst_o_0[5]),
         .I4(clint_int_assert_o),
         .O(hold_flag_o_i_20_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair366" *) 
+  (* SOFT_HLUTNM = "soft_lutpair365" *) 
   LUT4 #(
     .INIT(16'hFFF8)) 
     hold_flag_o_i_4
@@ -59563,7 +59546,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(mul_temp__0_i_18__0_n_0),
         .I5(\qout_r[16]_i_4__0_n_0 ),
         .O(\qout_r_reg[30]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair358" *) 
+  (* SOFT_HLUTNM = "soft_lutpair357" *) 
   LUT4 #(
     .INIT(16'h0800)) 
     i__i_3
@@ -59591,7 +59574,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(ie_inst_o_0[5]),
         .I5(i__i_8_n_0),
         .O(i__i_5_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair342" *) 
+  (* SOFT_HLUTNM = "soft_lutpair341" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     i__i_6
@@ -59600,7 +59583,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(\qout_r_reg[31]_0 [9]),
         .I3(\qout_r_reg[31]_0 [12]),
         .O(i__i_6_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair328" *) 
+  (* SOFT_HLUTNM = "soft_lutpair327" *) 
   LUT5 #(
     .INIT(32'hB0008000)) 
     i__i_8
@@ -59684,7 +59667,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(clint_int_assert_o),
         .I3(\pc_o_reg[31]_0 [15]),
         .O(int_assert_o_reg_2[2]));
-  (* SOFT_HLUTNM = "soft_lutpair346" *) 
+  (* SOFT_HLUTNM = "soft_lutpair345" *) 
   LUT5 #(
     .INIT(32'hFCB87430)) 
     \inst_addr[1]_i_1__0 
@@ -59878,7 +59861,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(clint_int_assert_o),
         .I3(\mie_reg[31] [0]),
         .O(\qout_r_reg[0]_1 [0]));
-  (* SOFT_HLUTNM = "soft_lutpair357" *) 
+  (* SOFT_HLUTNM = "soft_lutpair356" *) 
   LUT4 #(
     .INIT(16'h0054)) 
     \mstatus[0]_i_2__0 
@@ -60085,7 +60068,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(clint_int_assert_o),
         .I3(\mie_reg[31] [1]),
         .O(\qout_r_reg[0]_1 [1]));
-  (* SOFT_HLUTNM = "soft_lutpair354" *) 
+  (* SOFT_HLUTNM = "soft_lutpair353" *) 
   LUT4 #(
     .INIT(16'h0054)) 
     \mstatus[1]_i_2__0 
@@ -60292,7 +60275,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(clint_int_assert_o),
         .I3(\mie_reg[31] [2]),
         .O(\qout_r_reg[0]_1 [2]));
-  (* SOFT_HLUTNM = "soft_lutpair355" *) 
+  (* SOFT_HLUTNM = "soft_lutpair354" *) 
   LUT4 #(
     .INIT(16'h0054)) 
     \mstatus[2]_i_2__0 
@@ -60365,7 +60348,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(clint_int_assert_o),
         .I3(\mie_reg[31] [3]),
         .O(\qout_r_reg[0]_1 [3]));
-  (* SOFT_HLUTNM = "soft_lutpair354" *) 
+  (* SOFT_HLUTNM = "soft_lutpair353" *) 
   LUT4 #(
     .INIT(16'h0054)) 
     \mstatus[3]_i_2__0 
@@ -60508,7 +60491,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
        (.I0(\qout_r_reg[12]_rep__1_1 ),
         .I1(\qout_r_reg[13]_0 ),
         .O(\qout_r_reg[12]_rep__1_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair338" *) 
+  (* SOFT_HLUTNM = "soft_lutpair337" *) 
   LUT3 #(
     .INIT(8'hDF)) 
     mul_temp__0_i_18__0
@@ -60566,21 +60549,21 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(mul_temp__0),
         .I5(\qout_r_reg[12]_rep__1_2 ),
         .O(\qout_r_reg[4]_11 ));
-  (* SOFT_HLUTNM = "soft_lutpair469" *) 
+  (* SOFT_HLUTNM = "soft_lutpair468" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \op_r[0]_i_1__0 
        (.I0(busy_o_reg),
         .I1(\qout_r_reg[12]_rep_1 ),
         .O(\qout_r_reg[14]_5 [0]));
-  (* SOFT_HLUTNM = "soft_lutpair379" *) 
+  (* SOFT_HLUTNM = "soft_lutpair378" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \op_r[1]_i_1__0 
        (.I0(busy_o_reg),
         .I1(\qout_r_reg[13]_0 ),
         .O(\qout_r_reg[14]_5 [1]));
-  (* SOFT_HLUTNM = "soft_lutpair418" *) 
+  (* SOFT_HLUTNM = "soft_lutpair417" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \op_r[2]_i_2__0 
@@ -61127,7 +61110,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(data4[11]),
         .I5(\qout_r[15]_i_8__3_1 ),
         .O(\qout_r[14]_i_22_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair347" *) 
+  (* SOFT_HLUTNM = "soft_lutpair346" *) 
   LUT5 #(
     .INIT(32'h88888880)) 
     \qout_r[14]_i_25__0 
@@ -61322,7 +61305,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(ie_inst_o_0[6]),
         .I5(\qout_r_reg[12]_rep__0_3 ),
         .O(\qout_r[16]_i_13__2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair419" *) 
+  (* SOFT_HLUTNM = "soft_lutpair418" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     \qout_r[16]_i_14__2 
@@ -61366,7 +61349,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(\qout_r_reg[12]_rep__0_0 ),
         .I2(\qout_r_reg[31]_1 ),
         .O(\qout_r[16]_i_27_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair355" *) 
+  (* SOFT_HLUTNM = "soft_lutpair354" *) 
   LUT3 #(
     .INIT(8'h40)) 
     \qout_r[16]_i_29 
@@ -61432,7 +61415,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r[16]_i_13__2_n_0 ),
         .I5(\qout_r[16]_i_14__2_n_0 ),
         .O(\qout_r[16]_i_5__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair329" *) 
+  (* SOFT_HLUTNM = "soft_lutpair328" *) 
   LUT4 #(
     .INIT(16'hCFBB)) 
     \qout_r[16]_i_9__2 
@@ -61518,7 +61501,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(s3_addr_o[4]),
         .I5(s3_addr_o[2]),
         .O(\qout_r[1]_i_12__3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair335" *) 
+  (* SOFT_HLUTNM = "soft_lutpair334" *) 
   LUT5 #(
     .INIT(32'h00200000)) 
     \qout_r[1]_i_13__3 
@@ -61528,7 +61511,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I3(s3_addr_o[4]),
         .I4(\qout_r[31]_i_20__5_0 [1]),
         .O(\qout_r[1]_i_13__3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair340" *) 
+  (* SOFT_HLUTNM = "soft_lutpair339" *) 
   LUT5 #(
     .INIT(32'h00200000)) 
     \qout_r[1]_i_14__3 
@@ -61690,7 +61673,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I3(\qout_r[25]_i_6_n_0 ),
         .I4(ie_inst_o_0[4]),
         .O(\qout_r[25]_i_4__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair422" *) 
+  (* SOFT_HLUTNM = "soft_lutpair421" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     \qout_r[25]_i_5 
@@ -61785,7 +61768,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(i__i_2_n_0),
         .I5(ie_inst_o_0[4]),
         .O(\qout_r[27]_i_4__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair424" *) 
+  (* SOFT_HLUTNM = "soft_lutpair423" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     \qout_r[27]_i_5 
@@ -61813,7 +61796,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r[27]_i_4__1_0 ),
         .I5(\regs[26][27]_i_12__0_n_0 ),
         .O(\qout_r[27]_i_7__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair369" *) 
+  (* SOFT_HLUTNM = "soft_lutpair368" *) 
   LUT4 #(
     .INIT(16'h2BEB)) 
     \qout_r[27]_i_8__2 
@@ -61880,7 +61863,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r[28]_i_7__1_n_0 ),
         .I5(ie_inst_o_0[4]),
         .O(\qout_r[28]_i_4__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair424" *) 
+  (* SOFT_HLUTNM = "soft_lutpair423" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     \qout_r[28]_i_5__0 
@@ -61908,7 +61891,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(ie_csr_rdata_o[28]),
         .I5(\regs[26][30]_i_10__0_n_0 ),
         .O(\qout_r[28]_i_7__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair371" *) 
+  (* SOFT_HLUTNM = "soft_lutpair370" *) 
   LUT4 #(
     .INIT(16'h2BEB)) 
     \qout_r[28]_i_8__2 
@@ -61975,7 +61958,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(i__i_2_n_0),
         .I5(ie_inst_o_0[4]),
         .O(\qout_r[29]_i_4__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair436" *) 
+  (* SOFT_HLUTNM = "soft_lutpair435" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     \qout_r[29]_i_5__0 
@@ -62003,7 +61986,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r[29]_i_4__1_0 ),
         .I5(\regs[26][29]_i_11_n_0 ),
         .O(\qout_r[29]_i_7__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair370" *) 
+  (* SOFT_HLUTNM = "soft_lutpair369" *) 
   LUT4 #(
     .INIT(16'h2BEB)) 
     \qout_r[29]_i_8__2 
@@ -62098,7 +62081,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\regs[26][30]_i_4__0_n_0 ),
         .I5(\regs[26][30]_i_5_n_0 ),
         .O(\qout_r[30]_i_5__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair436" *) 
+  (* SOFT_HLUTNM = "soft_lutpair435" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     \qout_r[30]_i_5__1 
@@ -62144,7 +62127,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r[31]_i_30__1_n_0 ),
         .I5(\qout_r[30]_i_15__2_n_0 ),
         .O(s3_data_i[30]));
-  (* SOFT_HLUTNM = "soft_lutpair472" *) 
+  (* SOFT_HLUTNM = "soft_lutpair471" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \qout_r[31]_i_1__11 
@@ -62171,7 +62154,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r[31]_i_30__1_n_0 ),
         .I5(\qout_r[31]_i_31_n_0 ),
         .O(s3_data_i[31]));
-  (* SOFT_HLUTNM = "soft_lutpair453" *) 
+  (* SOFT_HLUTNM = "soft_lutpair452" *) 
   LUT3 #(
     .INIT(8'h40)) 
     \qout_r[31]_i_29__2 
@@ -62179,7 +62162,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(\qout_r[7]_i_15__3_n_0 ),
         .I2(\dm_mem_addr_reg[2]_5 ),
         .O(\qout_r[31]_i_29__2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair453" *) 
+  (* SOFT_HLUTNM = "soft_lutpair452" *) 
   LUT3 #(
     .INIT(8'h04)) 
     \qout_r[31]_i_30__1 
@@ -62196,7 +62179,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I3(\qout_r[31]_i_42_n_0 ),
         .I4(\qout_r[31]_i_20__5_0 [31]),
         .O(\qout_r[31]_i_31_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair341" *) 
+  (* SOFT_HLUTNM = "soft_lutpair340" *) 
   LUT5 #(
     .INIT(32'h00010100)) 
     \qout_r[31]_i_39 
@@ -62206,7 +62189,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I3(s3_addr_o[2]),
         .I4(s3_addr_o[4]),
         .O(\dm_mem_addr_reg[3]_5 ));
-  (* SOFT_HLUTNM = "soft_lutpair341" *) 
+  (* SOFT_HLUTNM = "soft_lutpair340" *) 
   LUT5 #(
     .INIT(32'h00010100)) 
     \qout_r[31]_i_40 
@@ -62380,14 +62363,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
        (.I0(\dm_mem_addr_reg[2]_5 ),
         .I1(\dm_mem_addr_reg[3]_5 ),
         .O(\qout_r[7]_i_20_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair488" *) 
+  (* SOFT_HLUTNM = "soft_lutpair487" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \qout_r[7]_i_21 
        (.I0(\dm_mem_addr_reg[2]_5 ),
         .I1(\dm_mem_addr_reg[3]_5 ),
         .O(\qout_r[7]_i_21_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair488" *) 
+  (* SOFT_HLUTNM = "soft_lutpair487" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[7]_i_22 
@@ -62636,14 +62619,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .D(if_inst_o[7]),
         .Q(\qout_r_reg[31]_0 [1]),
         .R(dm_halt_req_reg_0));
-  (* SOFT_HLUTNM = "soft_lutpair470" *) 
+  (* SOFT_HLUTNM = "soft_lutpair469" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_waddr_o[0]_i_1__1 
        (.I0(busy_o_reg),
         .I1(ie_reg_waddr_o[0]),
         .O(\qout_r_reg[4]_12 [0]));
-  (* SOFT_HLUTNM = "soft_lutpair471" *) 
+  (* SOFT_HLUTNM = "soft_lutpair470" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_waddr_o[1]_i_1__1 
@@ -62656,14 +62639,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
        (.I0(busy_o_reg),
         .I1(ie_reg_waddr_o[2]),
         .O(\qout_r_reg[4]_12 [2]));
-  (* SOFT_HLUTNM = "soft_lutpair471" *) 
+  (* SOFT_HLUTNM = "soft_lutpair470" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_waddr_o[3]_i_1__1 
        (.I0(busy_o_reg),
         .I1(ie_reg_waddr_o[3]),
         .O(\qout_r_reg[4]_12 [3]));
-  (* SOFT_HLUTNM = "soft_lutpair470" *) 
+  (* SOFT_HLUTNM = "soft_lutpair469" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_waddr_o[4]_i_1__1 
@@ -63130,7 +63113,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\regs[26][0]_i_4__0_0 ),
         .I5(\regs[26][0]_i_18__0_n_0 ),
         .O(\regs[26][0]_i_11__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair331" *) 
+  (* SOFT_HLUTNM = "soft_lutpair330" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \regs[26][0]_i_12__0 
@@ -63184,7 +63167,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(ie_op2_o[0]),
         .I3(\qout_r_reg[12]_rep__1_1 ),
         .O(\regs[26][0]_i_18__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair389" *) 
+  (* SOFT_HLUTNM = "soft_lutpair388" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][0]_i_1__0 
@@ -63202,7 +63185,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r_reg[13]_0 ),
         .I5(\qout_r_reg[31]_0 [2]),
         .O(\qout_r_reg[30]_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair344" *) 
+  (* SOFT_HLUTNM = "soft_lutpair343" *) 
   LUT5 #(
     .INIT(32'hFFFEFFFF)) 
     \regs[26][0]_i_22 
@@ -63311,7 +63294,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(data4[7]),
         .I5(\regs[26][11]_i_8__0_0 ),
         .O(\regs[26][10]_i_17__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair394" *) 
+  (* SOFT_HLUTNM = "soft_lutpair393" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][10]_i_1__0 
@@ -63319,7 +63302,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(p_3_out),
         .I2(reg_wdata_o[10]),
         .O(\dm_reg_wdata_reg[31] [10]));
-  (* SOFT_HLUTNM = "soft_lutpair347" *) 
+  (* SOFT_HLUTNM = "soft_lutpair346" *) 
   LUT5 #(
     .INIT(32'hEA000000)) 
     \regs[26][10]_i_22__0 
@@ -63359,7 +63342,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\regs[26][15]_i_12__0_n_0 ),
         .I5(ie_inst_o_0[2]),
         .O(\regs[26][10]_i_4__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair384" *) 
+  (* SOFT_HLUTNM = "soft_lutpair383" *) 
   LUT4 #(
     .INIT(16'h2BEB)) 
     \regs[26][10]_i_5__0 
@@ -63438,7 +63421,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(data4[8]),
         .I5(\regs[26][11]_i_8__0_0 ),
         .O(\regs[26][11]_i_18__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair394" *) 
+  (* SOFT_HLUTNM = "soft_lutpair393" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][11]_i_1__0 
@@ -63492,7 +63475,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(ie_inst_o_0[2]),
         .I5(\regs[26][11]_i_11__0_n_0 ),
         .O(\regs[26][11]_i_4__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair385" *) 
+  (* SOFT_HLUTNM = "soft_lutpair384" *) 
   LUT4 #(
     .INIT(16'h2BEB)) 
     \regs[26][11]_i_5__0 
@@ -63551,7 +63534,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(data4[9]),
         .I5(\regs[26][13]_i_8__0_0 ),
         .O(\regs[26][12]_i_12__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair360" *) 
+  (* SOFT_HLUTNM = "soft_lutpair359" *) 
   LUT4 #(
     .INIT(16'h8880)) 
     \regs[26][12]_i_19__0 
@@ -63560,7 +63543,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(\qout_r_reg[31]_0 [5]),
         .I3(\qout_r_reg[31]_0 [6]),
         .O(\regs[26][12]_i_19__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair401" *) 
+  (* SOFT_HLUTNM = "soft_lutpair400" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][12]_i_1__0 
@@ -63608,7 +63591,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(ie_csr_rdata_o[12]),
         .I5(\regs[26][30]_i_10__0_n_0 ),
         .O(\regs[26][12]_i_5__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair381" *) 
+  (* SOFT_HLUTNM = "soft_lutpair380" *) 
   LUT4 #(
     .INIT(16'h2BEB)) 
     \regs[26][12]_i_6__0 
@@ -63665,7 +63648,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(data4[10]),
         .I5(\qout_r[14]_i_9__2_1 ),
         .O(\regs[26][13]_i_17__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair401" *) 
+  (* SOFT_HLUTNM = "soft_lutpair400" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][13]_i_1__0 
@@ -63713,7 +63696,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\regs[26][15]_i_12__0_n_0 ),
         .I5(ie_inst_o_0[2]),
         .O(\regs[26][13]_i_4__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair383" *) 
+  (* SOFT_HLUTNM = "soft_lutpair382" *) 
   LUT4 #(
     .INIT(16'h2BEB)) 
     \regs[26][13]_i_5__0 
@@ -63752,7 +63735,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\FSM_onehot_state[2]_i_6_0 ),
         .I5(\regs[26][15]_i_16__0_n_0 ),
         .O(\regs[26][13]_i_9__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair356" *) 
+  (* SOFT_HLUTNM = "soft_lutpair355" *) 
   LUT4 #(
     .INIT(16'hE3EF)) 
     \regs[26][14]_i_12__0 
@@ -63761,7 +63744,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(\qout_r_reg[13]_0 ),
         .I3(\regs[26][4]_i_10__0_n_0 ),
         .O(\regs[26][14]_i_12__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair404" *) 
+  (* SOFT_HLUTNM = "soft_lutpair403" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][14]_i_1__0 
@@ -63799,7 +63782,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\regs[26][15]_i_12__0_n_0 ),
         .I5(ie_inst_o_0[2]),
         .O(\regs[26][14]_i_4__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair382" *) 
+  (* SOFT_HLUTNM = "soft_lutpair381" *) 
   LUT4 #(
     .INIT(16'h2BEB)) 
     \regs[26][14]_i_5 
@@ -63828,7 +63811,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\regs[26][7]_i_11__0_n_0 ),
         .I5(\mie_reg[14] [2]),
         .O(\regs[26][14]_i_9__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair348" *) 
+  (* SOFT_HLUTNM = "soft_lutpair347" *) 
   LUT5 #(
     .INIT(32'hF7A7FFFF)) 
     \regs[26][15]_i_10__0 
@@ -63865,7 +63848,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(\FSM_onehot_state[2]_i_6_3 ),
         .I3(ie_inst_o),
         .O(\qout_r_reg[12]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair407" *) 
+  (* SOFT_HLUTNM = "soft_lutpair406" *) 
   LUT3 #(
     .INIT(8'hEF)) 
     \regs[26][15]_i_16__0 
@@ -63873,7 +63856,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(\qout_r_reg[31]_0 [2]),
         .I2(\regs[26][30]_i_13__0_n_0 ),
         .O(\regs[26][15]_i_16__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair404" *) 
+  (* SOFT_HLUTNM = "soft_lutpair403" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][15]_i_1__0 
@@ -63912,7 +63895,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r[15]_i_10__2_n_0 ),
         .I5(i__i_2_n_0),
         .O(\regs[26][15]_i_3__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair412" *) 
+  (* SOFT_HLUTNM = "soft_lutpair411" *) 
   LUT3 #(
     .INIT(8'hFD)) 
     \regs[26][15]_i_4__0 
@@ -63930,7 +63913,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\regs[26][15]_i_12__0_n_0 ),
         .I5(ie_inst_o_0[2]),
         .O(\regs[26][15]_i_5__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair380" *) 
+  (* SOFT_HLUTNM = "soft_lutpair379" *) 
   LUT4 #(
     .INIT(16'h2BEB)) 
     \regs[26][15]_i_6__0 
@@ -63949,7 +63932,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r_reg[31]_0 [2]),
         .I5(\FSM_onehot_state[2]_i_6_2 ),
         .O(\regs[26][15]_i_8__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair334" *) 
+  (* SOFT_HLUTNM = "soft_lutpair333" *) 
   LUT5 #(
     .INIT(32'h00000001)) 
     \regs[26][15]_i_9__0 
@@ -63959,7 +63942,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I3(ie_inst_o_0[6]),
         .I4(ie_inst_o_0[4]),
         .O(\regs[26][15]_i_9__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair405" *) 
+  (* SOFT_HLUTNM = "soft_lutpair404" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][16]_i_1__0 
@@ -64037,7 +64020,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r_reg[31]_0 [6]),
         .I5(\qout_r_reg[31]_0 [13]),
         .O(\regs[26][17]_i_19__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair405" *) 
+  (* SOFT_HLUTNM = "soft_lutpair404" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][17]_i_1__0 
@@ -64055,7 +64038,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r_reg[12]_rep__0_0 ),
         .I5(\qout_r_reg[13]_0 ),
         .O(\regs[26][17]_i_20__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair369" *) 
+  (* SOFT_HLUTNM = "soft_lutpair368" *) 
   LUT3 #(
     .INIT(8'h40)) 
     \regs[26][17]_i_21__0 
@@ -64093,7 +64076,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\regs[26][17]_i_12__0_n_0 ),
         .I5(\regs[26][20]_i_9__0_n_0 ),
         .O(\regs[26][17]_i_4__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair419" *) 
+  (* SOFT_HLUTNM = "soft_lutpair418" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     \regs[26][17]_i_5__0 
@@ -64149,7 +64132,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r[16]_i_27_n_0 ),
         .I5(\regs[26][18]_i_23_n_0 ),
         .O(\regs[26][18]_i_12__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair379" *) 
+  (* SOFT_HLUTNM = "soft_lutpair378" *) 
   LUT4 #(
     .INIT(16'h2BEB)) 
     \regs[26][18]_i_13__0 
@@ -64158,7 +64141,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(ie_op1_o[18]),
         .I3(\qout_r_reg[13]_0 ),
         .O(\qout_r_reg[12]_rep__0_4 ));
-  (* SOFT_HLUTNM = "soft_lutpair406" *) 
+  (* SOFT_HLUTNM = "soft_lutpair405" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][18]_i_1__0 
@@ -64166,7 +64149,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(p_3_out),
         .I2(reg_wdata_o[18]),
         .O(\dm_reg_wdata_reg[31] [18]));
-  (* SOFT_HLUTNM = "soft_lutpair350" *) 
+  (* SOFT_HLUTNM = "soft_lutpair349" *) 
   LUT5 #(
     .INIT(32'hAAAA8000)) 
     \regs[26][18]_i_21 
@@ -64186,7 +64169,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\regs[26][18]_i_27_n_0 ),
         .I5(\qout_r_reg[31]_0 [7]),
         .O(\regs[26][18]_i_22_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair370" *) 
+  (* SOFT_HLUTNM = "soft_lutpair369" *) 
   LUT3 #(
     .INIT(8'h40)) 
     \regs[26][18]_i_23 
@@ -64194,7 +64177,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(\qout_r_reg[12]_rep__1_1 ),
         .I2(\FSM_onehot_state[2]_i_6_6 ),
         .O(\regs[26][18]_i_23_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair352" *) 
+  (* SOFT_HLUTNM = "soft_lutpair351" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \regs[26][18]_i_27 
@@ -64230,7 +64213,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\regs[26][18]_i_11__0_n_0 ),
         .I5(\regs[26][20]_i_9__0_n_0 ),
         .O(\regs[26][18]_i_4__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair420" *) 
+  (* SOFT_HLUTNM = "soft_lutpair419" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     \regs[26][18]_i_5__0 
@@ -64288,7 +64271,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\regs[26][19]_i_31__0_n_0 ),
         .I5(\qout_r_reg[31]_0 [5]),
         .O(\regs[26][19]_i_16__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair367" *) 
+  (* SOFT_HLUTNM = "soft_lutpair366" *) 
   LUT4 #(
     .INIT(16'h2BEB)) 
     \regs[26][19]_i_18__0 
@@ -64297,7 +64280,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(ie_op1_o[19]),
         .I3(\qout_r_reg[13]_0 ),
         .O(\regs[26][19]_i_18__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair408" *) 
+  (* SOFT_HLUTNM = "soft_lutpair407" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][19]_i_1__0 
@@ -64305,7 +64288,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(p_3_out),
         .I2(reg_wdata_o[19]),
         .O(\dm_reg_wdata_reg[31] [19]));
-  (* SOFT_HLUTNM = "soft_lutpair371" *) 
+  (* SOFT_HLUTNM = "soft_lutpair370" *) 
   LUT3 #(
     .INIT(8'h40)) 
     \regs[26][19]_i_20__0 
@@ -64323,7 +64306,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\regs[26][19]_i_5__0_n_0 ),
         .I5(\regs[26][19]_i_6__0_n_0 ),
         .O(\qout_r_reg[4]_10 [16]));
-  (* SOFT_HLUTNM = "soft_lutpair415" *) 
+  (* SOFT_HLUTNM = "soft_lutpair414" *) 
   LUT3 #(
     .INIT(8'hE0)) 
     \regs[26][19]_i_31__0 
@@ -64371,7 +64354,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r_reg[13]_0 ),
         .I5(\regs[26][24]_i_7__0_n_0 ),
         .O(\regs[26][19]_i_6__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair420" *) 
+  (* SOFT_HLUTNM = "soft_lutpair419" *) 
   LUT3 #(
     .INIT(8'h0D)) 
     \regs[26][19]_i_7__0 
@@ -64448,7 +64431,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\FSM_onehot_state[2]_i_6_11 ),
         .I5(\qout_r_reg[12]_rep__1_1 ),
         .O(\regs[26][1]_i_17__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair387" *) 
+  (* SOFT_HLUTNM = "soft_lutpair386" *) 
   LUT4 #(
     .INIT(16'h7FFF)) 
     \regs[26][1]_i_18__0 
@@ -64457,7 +64440,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(\qout_r_reg[31]_0 [5]),
         .I3(\qout_r_reg[31]_0 [6]),
         .O(\regs[26][1]_i_18__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair390" *) 
+  (* SOFT_HLUTNM = "soft_lutpair389" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][1]_i_1__0 
@@ -64551,7 +64534,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\regs[26][7]_i_11__0_n_0 ),
         .I5(\mie_reg[22] [1]),
         .O(\regs[26][20]_i_10__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair378" *) 
+  (* SOFT_HLUTNM = "soft_lutpair377" *) 
   LUT4 #(
     .INIT(16'h2BEB)) 
     \regs[26][20]_i_11__0 
@@ -64560,7 +64543,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(ie_op1_o[20]),
         .I3(\qout_r_reg[13]_0 ),
         .O(\regs[26][20]_i_11__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair360" *) 
+  (* SOFT_HLUTNM = "soft_lutpair359" *) 
   LUT4 #(
     .INIT(16'hAA80)) 
     \regs[26][20]_i_18__0 
@@ -64579,7 +64562,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r_reg[31]_0 [5]),
         .I5(\qout_r_reg[31]_0 [7]),
         .O(\regs[26][20]_i_19__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair408" *) 
+  (* SOFT_HLUTNM = "soft_lutpair407" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][20]_i_1__0 
@@ -64587,7 +64570,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(p_3_out),
         .I2(reg_wdata_o[20]),
         .O(\dm_reg_wdata_reg[31] [20]));
-  (* SOFT_HLUTNM = "soft_lutpair372" *) 
+  (* SOFT_HLUTNM = "soft_lutpair371" *) 
   LUT3 #(
     .INIT(8'h40)) 
     \regs[26][20]_i_20__0 
@@ -64605,7 +64588,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r[16]_i_4__0_n_0 ),
         .I5(\regs[26][20]_i_6__0_n_0 ),
         .O(\qout_r_reg[4]_10 [17]));
-  (* SOFT_HLUTNM = "soft_lutpair421" *) 
+  (* SOFT_HLUTNM = "soft_lutpair420" *) 
   LUT3 #(
     .INIT(8'h0D)) 
     \regs[26][20]_i_3__0 
@@ -64700,7 +64683,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r[16]_i_27_n_0 ),
         .I5(\regs[26][23]_i_4__0_0 [1]),
         .O(\regs[26][21]_i_13__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair409" *) 
+  (* SOFT_HLUTNM = "soft_lutpair408" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][21]_i_1__0 
@@ -64718,7 +64701,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(mul_temp),
         .I5(\regs[26][21]_i_26_n_0 ),
         .O(\regs[26][21]_i_20__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair381" *) 
+  (* SOFT_HLUTNM = "soft_lutpair380" *) 
   LUT3 #(
     .INIT(8'hDF)) 
     \regs[26][21]_i_21__0 
@@ -64765,7 +64748,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I3(\regs[26][21]_i_11__0_n_0 ),
         .I4(\regs[26][21]_i_12__0_n_0 ),
         .O(\regs[26][21]_i_4__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair421" *) 
+  (* SOFT_HLUTNM = "soft_lutpair420" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     \regs[26][21]_i_5__0 
@@ -64783,7 +64766,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\regs[26][21]_i_13__0_n_0 ),
         .I5(\regs[26][7]_i_4_n_0 ),
         .O(\regs[26][21]_i_6__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair375" *) 
+  (* SOFT_HLUTNM = "soft_lutpair374" *) 
   LUT4 #(
     .INIT(16'h2BEB)) 
     \regs[26][21]_i_7__0 
@@ -64792,7 +64775,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(ie_op1_o[21]),
         .I3(\qout_r_reg[13]_0 ),
         .O(\regs[26][21]_i_7__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair377" *) 
+  (* SOFT_HLUTNM = "soft_lutpair376" *) 
   LUT4 #(
     .INIT(16'h2BEB)) 
     \regs[26][22]_i_10__0 
@@ -64801,7 +64784,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(ie_op1_o[22]),
         .I3(\qout_r_reg[13]_0 ),
         .O(\regs[26][22]_i_10__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair382" *) 
+  (* SOFT_HLUTNM = "soft_lutpair381" *) 
   LUT3 #(
     .INIT(8'hDF)) 
     \regs[26][22]_i_17__0 
@@ -64809,7 +64792,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(\qout_r_reg[13]_0 ),
         .I2(\qout_r_reg[12]_rep__1_1 ),
         .O(\regs[26][22]_i_17__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair409" *) 
+  (* SOFT_HLUTNM = "soft_lutpair408" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][22]_i_1__0 
@@ -64817,7 +64800,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(p_3_out),
         .I2(reg_wdata_o[22]),
         .O(\dm_reg_wdata_reg[31] [22]));
-  (* SOFT_HLUTNM = "soft_lutpair350" *) 
+  (* SOFT_HLUTNM = "soft_lutpair349" *) 
   LUT5 #(
     .INIT(32'hA8A8A8A0)) 
     \regs[26][22]_i_26__0 
@@ -64837,7 +64820,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r[16]_i_4__0_n_0 ),
         .I5(\regs[26][22]_i_6__0_n_0 ),
         .O(\qout_r_reg[4]_10 [19]));
-  (* SOFT_HLUTNM = "soft_lutpair422" *) 
+  (* SOFT_HLUTNM = "soft_lutpair421" *) 
   LUT3 #(
     .INIT(8'h0D)) 
     \regs[26][22]_i_3__0 
@@ -64904,14 +64887,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r[16]_i_27_n_0 ),
         .I5(\regs[26][23]_i_4__0_0 [2]),
         .O(\regs[26][22]_i_9__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair378" *) 
+  (* SOFT_HLUTNM = "soft_lutpair377" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \regs[26][23]_i_10__0 
        (.I0(\qout_r_reg[12]_rep__0_0 ),
         .I1(ie_op2_o[0]),
         .O(\qout_r_reg[12]_rep__0_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair376" *) 
+  (* SOFT_HLUTNM = "soft_lutpair375" *) 
   LUT4 #(
     .INIT(16'h2BEB)) 
     \regs[26][23]_i_13__0 
@@ -64940,7 +64923,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(data4[19]),
         .I5(\regs[26][23]_i_7__0_2 ),
         .O(\regs[26][23]_i_17__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair410" *) 
+  (* SOFT_HLUTNM = "soft_lutpair409" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][23]_i_1__0 
@@ -64948,7 +64931,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(p_3_out),
         .I2(reg_wdata_o[23]),
         .O(\dm_reg_wdata_reg[31] [23]));
-  (* SOFT_HLUTNM = "soft_lutpair373" *) 
+  (* SOFT_HLUTNM = "soft_lutpair372" *) 
   LUT3 #(
     .INIT(8'h40)) 
     \regs[26][23]_i_23 
@@ -65026,14 +65009,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r[16]_i_27_n_0 ),
         .I5(\regs[26][23]_i_23_n_0 ),
         .O(\regs[26][23]_i_9__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair367" *) 
+  (* SOFT_HLUTNM = "soft_lutpair366" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \regs[26][24]_i_10__0 
        (.I0(\qout_r_reg[12]_rep__0_0 ),
         .I1(ie_op2_o[0]),
         .O(\regs[26][24]_i_10__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair374" *) 
+  (* SOFT_HLUTNM = "soft_lutpair373" *) 
   LUT4 #(
     .INIT(16'h2BEB)) 
     \regs[26][24]_i_14__0 
@@ -65062,7 +65045,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r_reg[31]_0 [14]),
         .I5(\qout_r_reg[31]_0 [8]),
         .O(\regs[26][24]_i_19_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair410" *) 
+  (* SOFT_HLUTNM = "soft_lutpair409" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][24]_i_1__0 
@@ -65090,7 +65073,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\regs[26][24]_i_36_n_0 ),
         .I5(\qout_r_reg[12]_rep__1_2 ),
         .O(\regs[26][24]_i_21_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair374" *) 
+  (* SOFT_HLUTNM = "soft_lutpair373" *) 
   LUT3 #(
     .INIT(8'h40)) 
     \regs[26][24]_i_22 
@@ -65232,7 +65215,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(data4[21]),
         .I5(\regs[26][25]_i_5_0 ),
         .O(\regs[26][25]_i_11__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair375" *) 
+  (* SOFT_HLUTNM = "soft_lutpair374" *) 
   LUT3 #(
     .INIT(8'h40)) 
     \regs[26][25]_i_18__0 
@@ -65250,7 +65233,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r_reg[31]_0 [13]),
         .I5(mul_temp),
         .O(\regs[26][25]_i_19_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair411" *) 
+  (* SOFT_HLUTNM = "soft_lutpair410" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][25]_i_1__0 
@@ -65328,7 +65311,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\regs[26][7]_i_11__0_n_0 ),
         .I5(\mie_reg[26] [2]),
         .O(\regs[26][25]_i_8__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair372" *) 
+  (* SOFT_HLUTNM = "soft_lutpair371" *) 
   LUT4 #(
     .INIT(16'h2BEB)) 
     \regs[26][25]_i_9__0 
@@ -65347,7 +65330,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(data4[22]),
         .I5(\regs[26][27]_i_3__0_0 ),
         .O(\regs[26][26]_i_11__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair418" *) 
+  (* SOFT_HLUTNM = "soft_lutpair417" *) 
   LUT3 #(
     .INIT(8'h40)) 
     \regs[26][26]_i_15__0 
@@ -65355,7 +65338,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(\regs[26][26]_i_21__0_n_0 ),
         .I2(\qout_r_reg[31]_0 [8]),
         .O(\regs[26][26]_i_15__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair383" *) 
+  (* SOFT_HLUTNM = "soft_lutpair382" *) 
   LUT3 #(
     .INIT(8'hDF)) 
     \regs[26][26]_i_17__0 
@@ -65363,7 +65346,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(\qout_r_reg[13]_0 ),
         .I2(\qout_r_reg[12]_rep__1_1 ),
         .O(\regs[26][26]_i_17__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair343" *) 
+  (* SOFT_HLUTNM = "soft_lutpair342" *) 
   LUT5 #(
     .INIT(32'h0007FFFF)) 
     \regs[26][26]_i_18__0 
@@ -65373,7 +65356,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I3(\qout_r_reg[31]_0 [6]),
         .I4(\qout_r_reg[31]_0 [13]),
         .O(\qout_r_reg[22]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair411" *) 
+  (* SOFT_HLUTNM = "soft_lutpair410" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][26]_i_1__0 
@@ -65461,7 +65444,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r[16]_i_27_n_0 ),
         .I5(\regs[26][27]_i_4__0_0 [2]),
         .O(\regs[26][26]_i_8__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair373" *) 
+  (* SOFT_HLUTNM = "soft_lutpair372" *) 
   LUT4 #(
     .INIT(16'h2BEB)) 
     \regs[26][26]_i_9__0 
@@ -65490,7 +65473,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\regs[26][27]_i_7__0_2 ),
         .I5(\qout_r_reg[30]_0 ),
         .O(\regs[26][27]_i_12__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair384" *) 
+  (* SOFT_HLUTNM = "soft_lutpair383" *) 
   LUT3 #(
     .INIT(8'hDF)) 
     \regs[26][27]_i_19__0 
@@ -65498,7 +65481,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(\qout_r_reg[13]_0 ),
         .I2(\qout_r_reg[12]_rep__1_1 ),
         .O(\regs[26][27]_i_19__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair413" *) 
+  (* SOFT_HLUTNM = "soft_lutpair412" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][27]_i_1__0 
@@ -65596,7 +65579,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(mul_temp),
         .I5(\regs[26][28]_i_21__0_n_0 ),
         .O(\regs[26][28]_i_13_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair376" *) 
+  (* SOFT_HLUTNM = "soft_lutpair375" *) 
   LUT3 #(
     .INIT(8'h40)) 
     \regs[26][28]_i_14__0 
@@ -65604,7 +65587,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(\qout_r_reg[12]_rep__1_1 ),
         .I2(\FSM_onehot_state[2]_i_6_12 ),
         .O(\regs[26][28]_i_14__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair413" *) 
+  (* SOFT_HLUTNM = "soft_lutpair412" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][28]_i_1__0 
@@ -65622,7 +65605,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r_reg[31]_0 [6]),
         .I5(\qout_r_reg[31]_0 [7]),
         .O(\regs[26][28]_i_20__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair387" *) 
+  (* SOFT_HLUTNM = "soft_lutpair386" *) 
   LUT4 #(
     .INIT(16'h01FF)) 
     \regs[26][28]_i_21__0 
@@ -65729,7 +65712,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I3(\regs[26][29]_i_7__0_1 ),
         .I4(\qout_r_reg[30]_0 ),
         .O(\regs[26][29]_i_11_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair385" *) 
+  (* SOFT_HLUTNM = "soft_lutpair384" *) 
   LUT3 #(
     .INIT(8'hDF)) 
     \regs[26][29]_i_13 
@@ -65737,7 +65720,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(\qout_r_reg[13]_0 ),
         .I2(\qout_r_reg[12]_rep__1_1 ),
         .O(\regs[26][29]_i_13_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair352" *) 
+  (* SOFT_HLUTNM = "soft_lutpair351" *) 
   LUT5 #(
     .INIT(32'h00000002)) 
     \regs[26][29]_i_15 
@@ -65767,7 +65750,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r_reg[31]_0 [13]),
         .I5(\qout_r_reg[31]_0 [3]),
         .O(\regs[26][29]_i_17_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair414" *) 
+  (* SOFT_HLUTNM = "soft_lutpair413" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][29]_i_1__0 
@@ -65874,7 +65857,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\uart_ctrl[31]_i_21 [0]),
         .I5(\regs[26][2]_i_30__0_n_0 ),
         .O(\regs[26][2]_i_13__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair331" *) 
+  (* SOFT_HLUTNM = "soft_lutpair330" *) 
   LUT5 #(
     .INIT(32'h80808000)) 
     \regs[26][2]_i_14__0 
@@ -65884,7 +65867,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I3(\qout_r_reg[12]_rep__1_1 ),
         .I4(\qout_r_reg[13]_0 ),
         .O(\regs[26][2]_i_14__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair338" *) 
+  (* SOFT_HLUTNM = "soft_lutpair337" *) 
   LUT5 #(
     .INIT(32'hF7A7FFFF)) 
     \regs[26][2]_i_15__0 
@@ -65894,7 +65877,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I3(ie_inst_o_0[3]),
         .I4(\uart_ctrl[31]_i_21 [0]),
         .O(\regs[26][2]_i_15__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair391" *) 
+  (* SOFT_HLUTNM = "soft_lutpair390" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][2]_i_1__0 
@@ -65920,7 +65903,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(ie_op1_o[2]),
         .I3(\qout_r_reg[13]_0 ),
         .O(\regs[26][2]_i_24__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair343" *) 
+  (* SOFT_HLUTNM = "soft_lutpair342" *) 
   LUT5 #(
     .INIT(32'h7FFFFFFF)) 
     \regs[26][2]_i_25__0 
@@ -65940,7 +65923,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r_reg[31]_0 [5]),
         .I5(\qout_r_reg[31]_0 [4]),
         .O(\regs[26][2]_i_28__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair336" *) 
+  (* SOFT_HLUTNM = "soft_lutpair335" *) 
   LUT5 #(
     .INIT(32'hFFFEFFFF)) 
     \regs[26][2]_i_29__0 
@@ -65970,7 +65953,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r_reg[31]_0 [5]),
         .I5(\qout_r_reg[31]_0 [4]),
         .O(\regs[26][2]_i_30__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair380" *) 
+  (* SOFT_HLUTNM = "soft_lutpair379" *) 
   LUT3 #(
     .INIT(8'hDF)) 
     \regs[26][2]_i_31__0 
@@ -65978,7 +65961,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(\qout_r_reg[13]_0 ),
         .I2(\qout_r_reg[12]_rep__1_1 ),
         .O(\qout_r_reg[13]_4 ));
-  (* SOFT_HLUTNM = "soft_lutpair349" *) 
+  (* SOFT_HLUTNM = "soft_lutpair348" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \regs[26][2]_i_32 
@@ -66005,7 +65988,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\regs[26][2]_i_2__0_4 ),
         .I5(\qout_r_reg[30]_0 ),
         .O(\regs[26][2]_i_4__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair426" *) 
+  (* SOFT_HLUTNM = "soft_lutpair425" *) 
   LUT2 #(
     .INIT(4'h7)) 
     \regs[26][2]_i_55 
@@ -66040,7 +66023,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(ie_inst_o_0[6]),
         .I3(ie_inst_o_0[5]),
         .O(\regs[26][30]_i_10__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair334" *) 
+  (* SOFT_HLUTNM = "soft_lutpair333" *) 
   LUT3 #(
     .INIT(8'h01)) 
     \regs[26][30]_i_11__0 
@@ -66098,7 +66081,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\regs[26][31]_i_77_n_0 ),
         .I5(mul_temp),
         .O(\regs[26][30]_i_19_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair414" *) 
+  (* SOFT_HLUTNM = "soft_lutpair413" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][30]_i_1__0 
@@ -66106,7 +66089,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(p_3_out),
         .I2(reg_wdata_o[30]),
         .O(\dm_reg_wdata_reg[31] [30]));
-  (* SOFT_HLUTNM = "soft_lutpair353" *) 
+  (* SOFT_HLUTNM = "soft_lutpair352" *) 
   LUT4 #(
     .INIT(16'hF99F)) 
     \regs[26][30]_i_20 
@@ -66125,7 +66108,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(DI[1]),
         .I5(\qout_r_reg[31]_0 [4]),
         .O(\regs[26][30]_i_22_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair377" *) 
+  (* SOFT_HLUTNM = "soft_lutpair376" *) 
   LUT3 #(
     .INIT(8'h40)) 
     \regs[26][30]_i_23 
@@ -66243,14 +66226,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(ready_o_reg),
         .I5(\regs[26][31]_i_7__0_0 [31]),
         .O(\regs[26][31]_i_12__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair388" *) 
+  (* SOFT_HLUTNM = "soft_lutpair387" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \regs[26][31]_i_13__0 
        (.I0(\qout_r_reg[31]_0 [13]),
         .I1(\qout_r_reg[31]_0 [8]),
         .O(\regs[26][31]_i_13__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair342" *) 
+  (* SOFT_HLUTNM = "soft_lutpair341" *) 
   LUT5 #(
     .INIT(32'h00000001)) 
     \regs[26][31]_i_14 
@@ -66307,7 +66290,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r[16]_i_27_n_0 ),
         .I5(\regs[26][31]_i_12__0_0 [3]),
         .O(\regs[26][31]_i_23__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair406" *) 
+  (* SOFT_HLUTNM = "soft_lutpair405" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][31]_i_2__0 
@@ -66315,7 +66298,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(p_3_out),
         .I2(reg_wdata_o[31]),
         .O(\dm_reg_wdata_reg[31] [31]));
-  (* SOFT_HLUTNM = "soft_lutpair368" *) 
+  (* SOFT_HLUTNM = "soft_lutpair367" *) 
   LUT4 #(
     .INIT(16'h447D)) 
     \regs[26][31]_i_30__0 
@@ -66324,7 +66307,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(mul_temp__0),
         .I3(\qout_r_reg[13]_0 ),
         .O(\qout_r_reg[12]_rep__0_5 ));
-  (* SOFT_HLUTNM = "soft_lutpair368" *) 
+  (* SOFT_HLUTNM = "soft_lutpair367" *) 
   LUT4 #(
     .INIT(16'hF39F)) 
     \regs[26][31]_i_32__0 
@@ -66341,7 +66324,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(ie_op1_o[31]),
         .I3(\qout_r_reg[13]_0 ),
         .O(\regs[26][31]_i_34_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair388" *) 
+  (* SOFT_HLUTNM = "soft_lutpair387" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \regs[26][31]_i_35__0 
@@ -66368,7 +66351,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r_reg[31]_0 [13]),
         .I5(\regs[26][31]_i_34_n_0 ),
         .O(\regs[26][31]_i_40__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair386" *) 
+  (* SOFT_HLUTNM = "soft_lutpair385" *) 
   LUT3 #(
     .INIT(8'hDF)) 
     \regs[26][31]_i_45 
@@ -66376,7 +66359,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(\qout_r_reg[13]_0 ),
         .I2(\qout_r_reg[12]_rep__1_1 ),
         .O(\regs[26][31]_i_45_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair336" *) 
+  (* SOFT_HLUTNM = "soft_lutpair335" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \regs[26][31]_i_77 
@@ -66460,7 +66443,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\regs[26][3]_i_27__0_n_0 ),
         .I5(mul_temp),
         .O(\regs[26][3]_i_19__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair392" *) 
+  (* SOFT_HLUTNM = "soft_lutpair391" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][3]_i_1__0 
@@ -66565,7 +66548,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\FSM_onehot_state[2]_i_6_14 ),
         .I5(\qout_r_reg[12]_rep_1 ),
         .O(\regs[26][3]_i_9__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair332" *) 
+  (* SOFT_HLUTNM = "soft_lutpair331" *) 
   LUT4 #(
     .INIT(16'h1881)) 
     \regs[26][4]_i_10__0 
@@ -66602,7 +66585,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(\regs[26][4]_i_25__0_n_0 ),
         .I3(\FSM_onehot_state[2]_i_6_n_0 ),
         .O(\FSM_onehot_state[2]_i_6_27 ));
-  (* SOFT_HLUTNM = "soft_lutpair353" *) 
+  (* SOFT_HLUTNM = "soft_lutpair352" *) 
   LUT4 #(
     .INIT(16'h9666)) 
     \regs[26][4]_i_19__0 
@@ -66611,7 +66594,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(DI[0]),
         .I3(\qout_r_reg[31]_0 [3]),
         .O(\regs[26][4]_i_19__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair393" *) 
+  (* SOFT_HLUTNM = "soft_lutpair392" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][4]_i_1__0 
@@ -66784,7 +66767,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r_reg[31]_0 [4]),
         .I5(\FSM_onehot_state[2]_i_6_1 ),
         .O(\regs[26][5]_i_18__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair332" *) 
+  (* SOFT_HLUTNM = "soft_lutpair331" *) 
   LUT5 #(
     .INIT(32'h660F0F99)) 
     \regs[26][5]_i_19 
@@ -66794,7 +66777,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I3(DI[0]),
         .I4(\qout_r_reg[31]_0 [3]),
         .O(\regs[26][5]_i_19_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair393" *) 
+  (* SOFT_HLUTNM = "soft_lutpair392" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][5]_i_1__0 
@@ -66899,7 +66882,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(ie_op1_o[5]),
         .I3(\qout_r_reg[13]_0 ),
         .O(\regs[26][5]_i_8__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair365" *) 
+  (* SOFT_HLUTNM = "soft_lutpair364" *) 
   LUT4 #(
     .INIT(16'h0001)) 
     \regs[26][5]_i_9__0 
@@ -66956,7 +66939,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\FSM_onehot_state[2]_i_6_25 ),
         .I5(\regs[26][6]_i_23__0_n_0 ),
         .O(\regs[26][6]_i_16__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair392" *) 
+  (* SOFT_HLUTNM = "soft_lutpair391" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][6]_i_1__0 
@@ -66964,7 +66947,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(p_3_out),
         .I2(reg_wdata_o[6]),
         .O(\dm_reg_wdata_reg[31] [6]));
-  (* SOFT_HLUTNM = "soft_lutpair423" *) 
+  (* SOFT_HLUTNM = "soft_lutpair422" *) 
   LUT3 #(
     .INIT(8'h06)) 
     \regs[26][6]_i_22 
@@ -66982,7 +66965,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(chip_sel_5),
         .I5(s2_data_i[6]),
         .O(\regs[26][6]_i_22__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair356" *) 
+  (* SOFT_HLUTNM = "soft_lutpair355" *) 
   LUT3 #(
     .INIT(8'hA8)) 
     \regs[26][6]_i_23__0 
@@ -67050,7 +67033,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\FSM_onehot_state[2]_i_6_13 ),
         .I5(\regs[26][6]_i_16__0_n_0 ),
         .O(\regs[26][6]_i_7__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair349" *) 
+  (* SOFT_HLUTNM = "soft_lutpair348" *) 
   LUT5 #(
     .INIT(32'h44F44444)) 
     \regs[26][6]_i_8__0 
@@ -67133,7 +67116,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r_reg[12]_rep__1_2 ),
         .I5(\spi_ctrl[7]_i_10_n_0 ),
         .O(\regs[26][7]_i_18__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair390" *) 
+  (* SOFT_HLUTNM = "soft_lutpair389" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][7]_i_1__0 
@@ -67191,7 +67174,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r_reg[31]_0 [6]),
         .I5(mul_temp),
         .O(\regs[26][7]_i_32_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair423" *) 
+  (* SOFT_HLUTNM = "soft_lutpair422" *) 
   LUT3 #(
     .INIT(8'hFE)) 
     \regs[26][7]_i_37__0 
@@ -67209,7 +67192,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\FSM_onehot_state[2]_i_6_24 ),
         .I5(\regs[26][7]_i_8__0_n_0 ),
         .O(\regs[26][7]_i_3__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair328" *) 
+  (* SOFT_HLUTNM = "soft_lutpair327" *) 
   LUT3 #(
     .INIT(8'h80)) 
     \regs[26][7]_i_4 
@@ -67217,7 +67200,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(ie_inst_o_0[1]),
         .I2(ie_inst_o_0[0]),
         .O(\regs[26][7]_i_4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair351" *) 
+  (* SOFT_HLUTNM = "soft_lutpair350" *) 
   LUT5 #(
     .INIT(32'hFFF4FFF7)) 
     \regs[26][7]_i_47__0 
@@ -67287,7 +67270,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(data4[5]),
         .I5(\regs[26][9]_i_5__0_0 ),
         .O(\regs[26][8]_i_17__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair391" *) 
+  (* SOFT_HLUTNM = "soft_lutpair390" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][8]_i_1__0 
@@ -67295,7 +67278,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(p_3_out),
         .I2(reg_wdata_o[8]),
         .O(\dm_reg_wdata_reg[31] [8]));
-  (* SOFT_HLUTNM = "soft_lutpair415" *) 
+  (* SOFT_HLUTNM = "soft_lutpair414" *) 
   LUT3 #(
     .INIT(8'h7F)) 
     \regs[26][8]_i_22__0 
@@ -67420,7 +67403,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r_reg[31]_0 [3]),
         .I5(\qout_r_reg[31]_0 [7]),
         .O(\qout_r_reg[23]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair389" *) 
+  (* SOFT_HLUTNM = "soft_lutpair388" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][9]_i_1__0 
@@ -67468,7 +67451,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(ie_csr_rdata_o[9]),
         .I5(\regs[26][30]_i_10__0_n_0 ),
         .O(\regs[26][9]_i_5__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair386" *) 
+  (* SOFT_HLUTNM = "soft_lutpair385" *) 
   LUT4 #(
     .INIT(16'h2BEB)) 
     \regs[26][9]_i_6__0 
@@ -67506,7 +67489,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I3(\qout_r[31]_i_41_n_0 ),
         .I4(\qout_r[31]_i_20__5_1 [0]),
         .O(\rx_data[28][0]_i_13_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair335" *) 
+  (* SOFT_HLUTNM = "soft_lutpair334" *) 
   LUT4 #(
     .INIT(16'h0400)) 
     \rx_data[28][0]_i_14 
@@ -67515,7 +67498,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(s3_addr_o[2]),
         .I3(\tx_data[7]_i_3__0_n_0 ),
         .O(\rx_data[28][0]_i_14_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair361" *) 
+  (* SOFT_HLUTNM = "soft_lutpair360" *) 
   LUT4 #(
     .INIT(16'h0800)) 
     \rx_data[28][0]_i_17 
@@ -68071,7 +68054,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(DI[0]),
         .I5(\FSM_onehot_state[2]_i_6_9 ),
         .O(\spi_ctrl[23]_i_4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair365" *) 
+  (* SOFT_HLUTNM = "soft_lutpair364" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \spi_ctrl[23]_i_5 
@@ -68409,7 +68392,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(m0_addr_i_zb[24]),
         .I5(chip_sel),
         .O(chip_sel_4));
-  (* SOFT_HLUTNM = "soft_lutpair465" *) 
+  (* SOFT_HLUTNM = "soft_lutpair464" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \spi_ctrl[31]_i_12 
@@ -68453,7 +68436,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r_reg[13]_0 ),
         .I5(\qout_r_reg[12]_rep__1_1 ),
         .O(\spi_ctrl[31]_i_16_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair345" *) 
+  (* SOFT_HLUTNM = "soft_lutpair344" *) 
   LUT4 #(
     .INIT(16'h0100)) 
     \spi_ctrl[31]_i_19 
@@ -68478,7 +68461,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
        (.I0(chip_sel_4),
         .I1(chip_sel_5),
         .O(chip_sel_27));
-  (* SOFT_HLUTNM = "soft_lutpair359" *) 
+  (* SOFT_HLUTNM = "soft_lutpair358" *) 
   LUT4 #(
     .INIT(16'h08AA)) 
     \spi_ctrl[31]_i_21 
@@ -68496,7 +68479,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I3(\qout_r_reg[13]_0 ),
         .I4(\qout_r_reg[12]_rep_1 ),
         .O(\spi_ctrl[31]_i_22_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair452" *) 
+  (* SOFT_HLUTNM = "soft_lutpair451" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     \spi_ctrl[31]_i_23 
@@ -68513,7 +68496,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I3(\qout_r_reg[13]_0 ),
         .I4(\qout_r_reg[12]_rep_1 ),
         .O(\spi_ctrl[31]_i_25_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair452" *) 
+  (* SOFT_HLUTNM = "soft_lutpair451" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     \spi_ctrl[31]_i_26 
@@ -68540,7 +68523,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I3(\qout_r_reg[13]_0 ),
         .I4(\qout_r_reg[12]_rep_1 ),
         .O(ex_mem_waddr_o[31]));
-  (* SOFT_HLUTNM = "soft_lutpair358" *) 
+  (* SOFT_HLUTNM = "soft_lutpair357" *) 
   LUT4 #(
     .INIT(16'h0200)) 
     \spi_ctrl[31]_i_33 
@@ -68569,7 +68552,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r_reg[12]_rep_1 ),
         .I5(\spi_ctrl[31]_i_48_n_0 ),
         .O(\qout_r_reg[5]_4 ));
-  (* SOFT_HLUTNM = "soft_lutpair330" *) 
+  (* SOFT_HLUTNM = "soft_lutpair329" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \spi_ctrl[31]_i_43 
@@ -68587,7 +68570,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(ie_inst_o_0[4]),
         .I5(ie_inst_o_0[6]),
         .O(\spi_ctrl[31]_i_45_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair333" *) 
+  (* SOFT_HLUTNM = "soft_lutpair332" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \spi_ctrl[31]_i_48 
@@ -68740,14 +68723,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\spi_ctrl_reg[31] [6]),
         .I5(\spi_ctrl_reg[1]_0 ),
         .O(s5_data_o[6]));
-  (* SOFT_HLUTNM = "soft_lutpair344" *) 
+  (* SOFT_HLUTNM = "soft_lutpair343" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \spi_ctrl[7]_i_10 
        (.I0(\qout_r_reg[31]_0 [5]),
         .I1(\qout_r_reg[31]_0 [4]),
         .O(\spi_ctrl[7]_i_10_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair426" *) 
+  (* SOFT_HLUTNM = "soft_lutpair425" *) 
   LUT3 #(
     .INIT(8'hFE)) 
     \spi_ctrl[7]_i_11 
@@ -68755,7 +68738,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(\qout_r_reg[31]_0 [13]),
         .I2(\qout_r_reg[31]_0 [8]),
         .O(\spi_ctrl[7]_i_11_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair412" *) 
+  (* SOFT_HLUTNM = "soft_lutpair411" *) 
   LUT3 #(
     .INIT(8'h08)) 
     \spi_ctrl[7]_i_12 
@@ -68782,7 +68765,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r_reg[12]_rep_1 ),
         .I5(\spi_ctrl[7]_i_2_0 ),
         .O(\spi_ctrl[7]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair407" *) 
+  (* SOFT_HLUTNM = "soft_lutpair406" *) 
   LUT3 #(
     .INIT(8'hBF)) 
     \spi_ctrl[7]_i_4 
@@ -68810,7 +68793,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(ie_inst_o_0[5]),
         .I5(\qout_r_reg[0]_0 ),
         .O(\qout_r_reg[12]_rep_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair351" *) 
+  (* SOFT_HLUTNM = "soft_lutpair350" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \spi_ctrl[7]_i_9 
@@ -68877,7 +68860,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\spi_ctrl[15]_i_6_n_0 ),
         .I5(\spi_ctrl[1]_i_2_0 ),
         .O(\spi_ctrl[9]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair464" *) 
+  (* SOFT_HLUTNM = "soft_lutpair463" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \spi_data[1]_i_1 
@@ -68885,7 +68868,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(s5_we_o),
         .I2(\spi_data_reg[7] [0]),
         .O(\rdata_reg[7] [0]));
-  (* SOFT_HLUTNM = "soft_lutpair466" *) 
+  (* SOFT_HLUTNM = "soft_lutpair465" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \spi_data[2]_i_1 
@@ -68913,7 +68896,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(m0_addr_i_zb[1]),
         .I5(chip_sel),
         .O(m0_addr_i[1]));
-  (* SOFT_HLUTNM = "soft_lutpair333" *) 
+  (* SOFT_HLUTNM = "soft_lutpair332" *) 
   LUT5 #(
     .INIT(32'h00080808)) 
     \spi_data[31]_i_14 
@@ -68953,7 +68936,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\spi_data[31]_i_4 ),
         .I5(m1_addr_i[2]),
         .O(\dm_mem_addr_reg[2] ));
-  (* SOFT_HLUTNM = "soft_lutpair467" *) 
+  (* SOFT_HLUTNM = "soft_lutpair466" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \spi_data[3]_i_1 
@@ -68968,7 +68951,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(s5_we_o),
         .I2(\spi_data_reg[7] [3]),
         .O(\rdata_reg[7] [3]));
-  (* SOFT_HLUTNM = "soft_lutpair467" *) 
+  (* SOFT_HLUTNM = "soft_lutpair466" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \spi_data[5]_i_1 
@@ -68976,7 +68959,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(s5_we_o),
         .I2(\spi_data_reg[7] [4]),
         .O(\rdata_reg[7] [4]));
-  (* SOFT_HLUTNM = "soft_lutpair466" *) 
+  (* SOFT_HLUTNM = "soft_lutpair465" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \spi_data[6]_i_1 
@@ -68984,7 +68967,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(s5_we_o),
         .I2(\spi_data_reg[7] [5]),
         .O(\rdata_reg[7] [5]));
-  (* SOFT_HLUTNM = "soft_lutpair464" *) 
+  (* SOFT_HLUTNM = "soft_lutpair463" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \spi_data[7]_i_1 
@@ -69032,7 +69015,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(m0_addr_i[30]),
         .I5(m0_addr_i[12]),
         .O(chip_sel_16));
-  (* SOFT_HLUTNM = "soft_lutpair469" *) 
+  (* SOFT_HLUTNM = "soft_lutpair468" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \state[3]_i_2__0 
@@ -69049,7 +69032,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r_reg[30]_1 ),
         .I5(clint_int_assert_o),
         .O(busy_o_reg));
-  (* SOFT_HLUTNM = "soft_lutpair337" *) 
+  (* SOFT_HLUTNM = "soft_lutpair336" *) 
   LUT5 #(
     .INIT(32'hFF7FFF00)) 
     \timer_ctrl[2]_i_1 
@@ -69059,7 +69042,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I3(timer_ctrl),
         .I4(p_0_in),
         .O(\timer_ctrl_reg[2] ));
-  (* SOFT_HLUTNM = "soft_lutpair337" *) 
+  (* SOFT_HLUTNM = "soft_lutpair336" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \timer_ctrl[31]_i_1 
@@ -69451,7 +69434,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\spi_ctrl_reg[31] [8]),
         .I5(\timer_ctrl_reg[1] ),
         .O(\dm_mem_wdata_reg[31]_0 [8]));
-  (* SOFT_HLUTNM = "soft_lutpair450" *) 
+  (* SOFT_HLUTNM = "soft_lutpair449" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \tx_data[1]_i_1 
@@ -69459,7 +69442,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(s3_we_o),
         .I2(\tx_data_reg[5] [0]),
         .O(\dm_mem_wdata_reg[7]_0 [0]));
-  (* SOFT_HLUTNM = "soft_lutpair451" *) 
+  (* SOFT_HLUTNM = "soft_lutpair450" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \tx_data[2]_i_1 
@@ -69467,14 +69450,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(s3_we_o),
         .I2(\tx_data_reg[5] [1]),
         .O(\dm_mem_wdata_reg[7]_0 [1]));
-  (* SOFT_HLUTNM = "soft_lutpair486" *) 
+  (* SOFT_HLUTNM = "soft_lutpair485" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \tx_data[3]_i_1 
        (.I0(s3_data_o[1]),
         .I1(s3_we_o),
         .O(\dm_mem_wdata_reg[7]_0 [2]));
-  (* SOFT_HLUTNM = "soft_lutpair451" *) 
+  (* SOFT_HLUTNM = "soft_lutpair450" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \tx_data[4]_i_1 
@@ -69482,7 +69465,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(s3_we_o),
         .I2(\tx_data_reg[5] [2]),
         .O(\dm_mem_wdata_reg[7]_0 [3]));
-  (* SOFT_HLUTNM = "soft_lutpair450" *) 
+  (* SOFT_HLUTNM = "soft_lutpair449" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \tx_data[5]_i_1 
@@ -69490,14 +69473,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(s3_we_o),
         .I2(\tx_data_reg[5] [2]),
         .O(\dm_mem_wdata_reg[7]_0 [4]));
-  (* SOFT_HLUTNM = "soft_lutpair449" *) 
+  (* SOFT_HLUTNM = "soft_lutpair448" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \tx_data[6]_i_1 
        (.I0(s3_data_o[4]),
         .I1(s3_we_o),
         .O(\dm_mem_wdata_reg[7]_0 [5]));
-  (* SOFT_HLUTNM = "soft_lutpair364" *) 
+  (* SOFT_HLUTNM = "soft_lutpair363" *) 
   LUT4 #(
     .INIT(16'hB080)) 
     \tx_data[7]_i_1 
@@ -69516,14 +69499,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\qout_r[31]_i_20__5_1 [0]),
         .I5(\tx_data[7]_i_3__0_n_0 ),
         .O(\uart_status_reg[0]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair364" *) 
+  (* SOFT_HLUTNM = "soft_lutpair363" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \tx_data[7]_i_2 
        (.I0(s3_data_o[5]),
         .I1(s3_we_o),
         .O(\dm_mem_wdata_reg[7]_0 [6]));
-  (* SOFT_HLUTNM = "soft_lutpair340" *) 
+  (* SOFT_HLUTNM = "soft_lutpair339" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \tx_data[7]_i_2__0 
@@ -69600,7 +69583,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(mem_addr_o[0]),
         .I5(\uart_ctrl_reg[1] ),
         .O(s3_addr_o[0]));
-  (* SOFT_HLUTNM = "soft_lutpair339" *) 
+  (* SOFT_HLUTNM = "soft_lutpair338" *) 
   LUT5 #(
     .INIT(32'h00000001)) 
     tx_data_valid_i_2
@@ -69610,7 +69593,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I3(s3_addr_o[6]),
         .I4(s3_addr_o[7]),
         .O(\dm_mem_addr_reg[0] ));
-  (* SOFT_HLUTNM = "soft_lutpair361" *) 
+  (* SOFT_HLUTNM = "soft_lutpair360" *) 
   LUT4 #(
     .INIT(16'h0800)) 
     tx_data_valid_i_3
@@ -69629,7 +69612,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(s3_addr_o[4]),
         .I5(s3_addr_o[2]),
         .O(uart_SID2_out));
-  (* SOFT_HLUTNM = "soft_lutpair363" *) 
+  (* SOFT_HLUTNM = "soft_lutpair362" *) 
   LUT4 #(
     .INIT(16'h0800)) 
     \uart_baud[31]_i_1 
@@ -69638,7 +69621,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(s3_addr_o[2]),
         .I3(\uart_ctrl[31]_i_6_n_0 ),
         .O(\dm_mem_addr_reg[3]_6 ));
-  (* SOFT_HLUTNM = "soft_lutpair362" *) 
+  (* SOFT_HLUTNM = "soft_lutpair361" *) 
   LUT4 #(
     .INIT(16'h0400)) 
     \uart_baud[31]_i_1__0 
@@ -69877,7 +69860,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\spi_ctrl_reg[31] [29]),
         .I5(\uart_ctrl_reg[1]_0 ),
         .O(s3_data_o[28]));
-  (* SOFT_HLUTNM = "soft_lutpair363" *) 
+  (* SOFT_HLUTNM = "soft_lutpair362" *) 
   LUT4 #(
     .INIT(16'h0200)) 
     \uart_ctrl[31]_i_1 
@@ -69886,14 +69869,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I2(s3_addr_o[3]),
         .I3(\uart_ctrl[31]_i_6_n_0 ),
         .O(\dm_mem_addr_reg[2]_6 ));
-  (* SOFT_HLUTNM = "soft_lutpair339" *) 
+  (* SOFT_HLUTNM = "soft_lutpair338" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \uart_ctrl[31]_i_10 
        (.I0(s3_addr_o[1]),
         .I1(s3_addr_o[0]),
         .O(\dm_mem_addr_reg[1]_3 ));
-  (* SOFT_HLUTNM = "soft_lutpair416" *) 
+  (* SOFT_HLUTNM = "soft_lutpair415" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \uart_ctrl[31]_i_12 
@@ -69901,7 +69884,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I1(m0_addr_i_zb[2]),
         .I2(chip_sel),
         .O(m0_addr_i[2]));
-  (* SOFT_HLUTNM = "soft_lutpair460" *) 
+  (* SOFT_HLUTNM = "soft_lutpair459" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \uart_ctrl[31]_i_15 
@@ -69919,7 +69902,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(Q[2]),
         .I5(s3_addr_o[7]),
         .O(\uart_ctrl[31]_i_17_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair362" *) 
+  (* SOFT_HLUTNM = "soft_lutpair361" *) 
   LUT4 #(
     .INIT(16'h0100)) 
     \uart_ctrl[31]_i_1__0 
@@ -69968,7 +69951,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\spi_ctrl_reg[31] [30]),
         .I5(\uart_ctrl_reg[1]_0 ),
         .O(s3_data_o[29]));
-  (* SOFT_HLUTNM = "soft_lutpair359" *) 
+  (* SOFT_HLUTNM = "soft_lutpair358" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \uart_ctrl[31]_i_30 
@@ -69984,7 +69967,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I3(\qout_r_reg[13]_0 ),
         .I4(\qout_r_reg[12]_rep_1 ),
         .O(\qout_r_reg[14]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair486" *) 
+  (* SOFT_HLUTNM = "soft_lutpair485" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \uart_ctrl[31]_i_3__0 
@@ -70001,7 +69984,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(mem_addr_o[2]),
         .I5(\uart_ctrl_reg[31]_0 ),
         .O(s3_addr_o[2]));
-  (* SOFT_HLUTNM = "soft_lutpair460" *) 
+  (* SOFT_HLUTNM = "soft_lutpair459" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \uart_ctrl[31]_i_5 
@@ -70019,7 +70002,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(mem_addr_o[3]),
         .I5(\uart_ctrl_reg[31]_2 ),
         .O(s3_addr_o[3]));
-  (* SOFT_HLUTNM = "soft_lutpair487" *) 
+  (* SOFT_HLUTNM = "soft_lutpair486" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \uart_ctrl[31]_i_6 
@@ -70115,7 +70098,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(\spi_ctrl_reg[31] [8]),
         .I5(\uart_ctrl_reg[1]_0 ),
         .O(s3_data_o[7]));
-  (* SOFT_HLUTNM = "soft_lutpair449" *) 
+  (* SOFT_HLUTNM = "soft_lutpair448" *) 
   LUT3 #(
     .INIT(8'hA2)) 
     \uart_status[0]_i_1__0 
@@ -70183,14 +70166,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_17
         .I4(grant[0]),
         .I5(m0_addr_i[31]),
         .O(chip_sel_25));
-  (* SOFT_HLUTNM = "soft_lutpair487" *) 
+  (* SOFT_HLUTNM = "soft_lutpair486" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \uart_status[1]_i_7 
        (.I0(s3_addr_o[3]),
         .I1(s3_addr_o[4]),
         .O(\uart_status[1]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair489" *) 
+  (* SOFT_HLUTNM = "soft_lutpair488" *) 
   LUT2 #(
     .INIT(4'h7)) 
     \uart_status[1]_i_8 
@@ -70994,7 +70977,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_18
         .I2(\regs[26][31]_i_10__0_0 ),
         .I3(\qout_r_reg[15]_i_29_n_6 ),
         .O(\qout_r[13]_i_8__4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair496" *) 
+  (* SOFT_HLUTNM = "soft_lutpair495" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \qout_r[14]_i_18__0 
@@ -71022,7 +71005,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_18
         .I4(ie_op2_o[2]),
         .I5(\qout_r[14]_i_27__0_n_0 ),
         .O(\qout_r[14]_i_23__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair493" *) 
+  (* SOFT_HLUTNM = "soft_lutpair492" *) 
   LUT4 #(
     .INIT(16'hCDFD)) 
     \qout_r[14]_i_27__0 
@@ -71051,7 +71034,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_18
         .I4(ie_op2_o[2]),
         .I5(\qout_r[15]_i_34_n_0 ),
         .O(\qout_r_reg[9]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair490" *) 
+  (* SOFT_HLUTNM = "soft_lutpair489" *) 
   LUT4 #(
     .INIT(16'hCDFD)) 
     \qout_r[15]_i_34 
@@ -71060,7 +71043,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_18
         .I2(ie_op2_o[3]),
         .I3(ie_op1_o[5]),
         .O(\qout_r[15]_i_34_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair492" *) 
+  (* SOFT_HLUTNM = "soft_lutpair491" *) 
   LUT4 #(
     .INIT(16'hCDFD)) 
     \qout_r[15]_i_35 
@@ -71117,7 +71100,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_18
        (.I0(ie_op1_o[16]),
         .I1(ie_op2_o[16]),
         .O(\qout_r[16]_i_26_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair496" *) 
+  (* SOFT_HLUTNM = "soft_lutpair495" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \qout_r[16]_i_31 
@@ -71155,7 +71138,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_18
         .I4(ie_op2_o[2]),
         .I5(\regs[26][23]_i_37_n_0 ),
         .O(\qout_r[16]_i_41_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair491" *) 
+  (* SOFT_HLUTNM = "soft_lutpair490" *) 
   LUT4 #(
     .INIT(16'hCDFD)) 
     \qout_r[16]_i_45 
@@ -71380,7 +71363,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_18
         .I4(\qout_r[30]_i_6__0 ),
         .I5(data4[7]),
         .O(\qout_r_reg[0]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair495" *) 
+  (* SOFT_HLUTNM = "soft_lutpair494" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][11]_i_14__0 
@@ -71432,7 +71415,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_18
         .I4(ie_op2_o[3]),
         .I5(ie_op1_o[1]),
         .O(\qout_r_reg[5]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair494" *) 
+  (* SOFT_HLUTNM = "soft_lutpair493" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][11]_i_27__0 
@@ -71464,7 +71447,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_18
        (.I0(ie_op1_o[8]),
         .I1(ie_op2_o[8]),
         .O(\regs[26][11]_i_41__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair494" *) 
+  (* SOFT_HLUTNM = "soft_lutpair493" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][12]_i_15__0 
@@ -71492,7 +71475,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_18
         .I4(ie_op2_o[3]),
         .I5(ie_op1_o[2]),
         .O(\regs[26][12]_i_22__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair495" *) 
+  (* SOFT_HLUTNM = "soft_lutpair494" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][13]_i_13__0 
@@ -71560,7 +71543,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_18
         .I2(\regs[26][31]_i_10__0_0 ),
         .I3(\regs_reg[26][19]_i_24_n_5 ),
         .O(\qout_r_reg[12]_rep__0_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair497" *) 
+  (* SOFT_HLUTNM = "soft_lutpair496" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][19]_i_11__0 
@@ -71598,7 +71581,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_18
         .I4(ie_op2_o[2]),
         .I5(\regs[26][24]_i_25_n_0 ),
         .O(\regs[26][19]_i_22__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair497" *) 
+  (* SOFT_HLUTNM = "soft_lutpair496" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][19]_i_23__0 
@@ -71818,7 +71801,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_18
         .I3(ie_op2_o[3]),
         .I4(ie_op1_o[9]),
         .O(\regs[26][24]_i_23_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair490" *) 
+  (* SOFT_HLUTNM = "soft_lutpair489" *) 
   LUT5 #(
     .INIT(32'hF053FF53)) 
     \regs[26][24]_i_24 
@@ -71837,7 +71820,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_18
         .I3(ie_op2_o[3]),
         .I4(ie_op1_o[11]),
         .O(\regs[26][24]_i_25_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair492" *) 
+  (* SOFT_HLUTNM = "soft_lutpair491" *) 
   LUT5 #(
     .INIT(32'hF053FF53)) 
     \regs[26][24]_i_26 
@@ -71964,7 +71947,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_18
        (.I0(ie_op1_o[24]),
         .I1(ie_op2_o[24]),
         .O(\regs[26][27]_i_18__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair493" *) 
+  (* SOFT_HLUTNM = "soft_lutpair492" *) 
   LUT5 #(
     .INIT(32'hF053FF53)) 
     \regs[26][27]_i_27__0 
@@ -72004,7 +71987,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_18
         .I4(ie_op2_o[2]),
         .I5(\regs[26][31]_i_25__0_n_0 ),
         .O(\regs[26][28]_i_17__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair491" *) 
+  (* SOFT_HLUTNM = "soft_lutpair490" *) 
   LUT5 #(
     .INIT(32'hF053FF53)) 
     \regs[26][28]_i_18__0 
@@ -73291,7 +73274,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_2
   wire \u_csr_reg/data_o1 ;
   wire [3:0]\NLW_qout_r_reg[31]_i_7__1_O_UNCONNECTED ;
 
-  (* SOFT_HLUTNM = "soft_lutpair738" *) 
+  (* SOFT_HLUTNM = "soft_lutpair737" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \mcause[31]_i_2 
@@ -73310,7 +73293,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_2
         .I4(ie_csr_waddr_o[0]),
         .I5(\mcause[31]_i_5_n_0 ),
         .O(\qout_r_reg[10]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair736" *) 
+  (* SOFT_HLUTNM = "soft_lutpair735" *) 
   LUT5 #(
     .INIT(32'h00002000)) 
     \mcause[31]_i_5 
@@ -73340,7 +73323,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_2
         .I4(ie_csr_waddr_o[6]),
         .I5(ie_csr_waddr_o[2]),
         .O(\qout_r_reg[7]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair737" *) 
+  (* SOFT_HLUTNM = "soft_lutpair736" *) 
   LUT5 #(
     .INIT(32'h00000002)) 
     \mie[31]_i_2 
@@ -73387,7 +73370,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_2
         .I4(ie_csr_waddr_o[3]),
         .I5(\mtvec[31]_i_4_n_0 ),
         .O(\qout_r_reg[2]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair738" *) 
+  (* SOFT_HLUTNM = "soft_lutpair737" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \mtvec[31]_i_2 
@@ -73396,7 +73379,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_2
         .I2(ie_csr_waddr_o[4]),
         .I3(ie_csr_waddr_o[6]),
         .O(\mtvec[31]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair736" *) 
+  (* SOFT_HLUTNM = "soft_lutpair735" *) 
   LUT4 #(
     .INIT(16'h0800)) 
     \mtvec[31]_i_3 
@@ -73405,7 +73388,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_2
         .I2(int_assert_o),
         .I3(ie_csr_waddr_o[8]),
         .O(\mtvec[31]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair737" *) 
+  (* SOFT_HLUTNM = "soft_lutpair736" *) 
   LUT3 #(
     .INIT(8'hFE)) 
     \mtvec[31]_i_4 
@@ -74489,7 +74472,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_20
         .I2(ie_op2_o[1]),
         .I3(ie_op1_o[1]),
         .O(\qout_r_reg[6]_0 [0]));
-  (* SOFT_HLUTNM = "soft_lutpair500" *) 
+  (* SOFT_HLUTNM = "soft_lutpair499" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \qout_r[15]_i_21 
@@ -74709,7 +74692,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_20
         .I4(ie_op2_o[1]),
         .I5(\regs[26][0]_i_3__0_0 ),
         .O(\qout_r_reg[0]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair498" *) 
+  (* SOFT_HLUTNM = "soft_lutpair497" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \regs[26][0]_i_19__0 
@@ -74733,7 +74716,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_20
         .I4(ie_op2_o[1]),
         .I5(\regs[26][10]_i_7__0 ),
         .O(\qout_r_reg[2]_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair499" *) 
+  (* SOFT_HLUTNM = "soft_lutpair498" *) 
   LUT3 #(
     .INIT(8'hEF)) 
     \regs[26][10]_i_20__0 
@@ -74741,7 +74724,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_20
         .I1(ie_op2_o[3]),
         .I2(ie_op1_o[3]),
         .O(\regs[26][10]_i_20__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair500" *) 
+  (* SOFT_HLUTNM = "soft_lutpair499" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][18]_i_17__0 
@@ -74768,7 +74751,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_20
         .I3(ie_op2_o[2]),
         .I4(ie_op2_o[1]),
         .O(\regs[26][1]_i_21__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair498" *) 
+  (* SOFT_HLUTNM = "soft_lutpair497" *) 
   LUT5 #(
     .INIT(32'hFFFFFFFD)) 
     \regs[26][2]_i_20__0 
@@ -74883,7 +74866,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_20
         .I4(ie_op2_o[1]),
         .I5(\regs[26][8]_i_25_n_0 ),
         .O(\qout_r_reg[1]_3 ));
-  (* SOFT_HLUTNM = "soft_lutpair499" *) 
+  (* SOFT_HLUTNM = "soft_lutpair498" *) 
   LUT5 #(
     .INIT(32'hFFF4FFF7)) 
     \regs[26][8]_i_25 
@@ -76322,7 +76305,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I1(mul_temp),
         .I2(\u_ex/reg1_data_invert [23]),
         .O(mul_op1[21]));
-  (* SOFT_HLUTNM = "soft_lutpair525" *) 
+  (* SOFT_HLUTNM = "soft_lutpair524" *) 
   LUT3 #(
     .INIT(8'h74)) 
     \qout_r[14]_i_24__0 
@@ -76330,7 +76313,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I1(\regs[26][8]_i_10__0 [4]),
         .I2(\qout_r[14]_i_28__0_n_0 ),
         .O(\qout_r_reg[21]_21 ));
-  (* SOFT_HLUTNM = "soft_lutpair529" *) 
+  (* SOFT_HLUTNM = "soft_lutpair528" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \qout_r[14]_i_26__0 
@@ -76358,7 +76341,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I4(\regs[26][8]_i_10__0 [6]),
         .I5(\qout_r_reg[11]_0 ),
         .O(\qout_r[14]_i_29__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair523" *) 
+  (* SOFT_HLUTNM = "soft_lutpair522" *) 
   LUT3 #(
     .INIT(8'h74)) 
     \qout_r[15]_i_24 
@@ -76366,7 +76349,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I1(\regs[26][8]_i_10__0 [4]),
         .I2(\qout_r[15]_i_32_n_0 ),
         .O(\qout_r_reg[21]_24 ));
-  (* SOFT_HLUTNM = "soft_lutpair526" *) 
+  (* SOFT_HLUTNM = "soft_lutpair525" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \qout_r[15]_i_26 
@@ -76394,7 +76377,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I4(\regs[26][8]_i_10__0 [5]),
         .I5(\qout_r[15]_i_48_n_0 ),
         .O(\qout_r[15]_i_33_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair504" *) 
+  (* SOFT_HLUTNM = "soft_lutpair503" *) 
   LUT4 #(
     .INIT(16'hDCDF)) 
     \qout_r[15]_i_48 
@@ -76437,7 +76420,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
        (.I0(\qout_r_reg[18]_0 [0]),
         .I1(\qout_r_reg[18]_0 [1]),
         .O(\qout_r[16]_i_39_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair524" *) 
+  (* SOFT_HLUTNM = "soft_lutpair523" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \qout_r[16]_i_43 
@@ -76445,7 +76428,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I1(\regs[26][8]_i_10__0 [4]),
         .I2(\qout_r[16]_i_46_n_0 ),
         .O(\qout_r_reg[21]_22 ));
-  (* SOFT_HLUTNM = "soft_lutpair529" *) 
+  (* SOFT_HLUTNM = "soft_lutpair528" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \qout_r[16]_i_44 
@@ -76473,7 +76456,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I4(\regs[26][8]_i_10__0 [5]),
         .I5(\qout_r[16]_i_49_n_0 ),
         .O(\qout_r[16]_i_47_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair510" *) 
+  (* SOFT_HLUTNM = "soft_lutpair509" *) 
   LUT4 #(
     .INIT(16'h0C0A)) 
     \qout_r[16]_i_48 
@@ -76482,7 +76465,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I2(\regs[26][8]_i_10__0 [7]),
         .I3(\regs[26][8]_i_10__0 [6]),
         .O(\qout_r[16]_i_48_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair501" *) 
+  (* SOFT_HLUTNM = "soft_lutpair500" *) 
   LUT4 #(
     .INIT(16'hDCDF)) 
     \qout_r[16]_i_49 
@@ -76748,7 +76731,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I3(\regs_reg[26][7]_i_58_3 ),
         .I4(\qout_r_reg[22]_0 [3]),
         .O(\regs[26][10]_i_18__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair511" *) 
+  (* SOFT_HLUTNM = "soft_lutpair510" *) 
   LUT5 #(
     .INIT(32'hF053FF53)) 
     \regs[26][10]_i_19 
@@ -76786,7 +76769,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I3(\regs[26][8]_i_10__0 [7]),
         .I4(\qout_r_reg[14]_0 [2]),
         .O(\regs[26][10]_i_24__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair506" *) 
+  (* SOFT_HLUTNM = "soft_lutpair505" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][10]_i_25 
@@ -76824,7 +76807,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I3(\regs_reg[26][7]_i_58_3 ),
         .I4(\qout_r_reg[26]_0 [0]),
         .O(\regs[26][11]_i_24_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair507" *) 
+  (* SOFT_HLUTNM = "soft_lutpair506" *) 
   LUT5 #(
     .INIT(32'hF053FF53)) 
     \regs[26][11]_i_25__0 
@@ -76843,7 +76826,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I3(\regs[26][13]_i_23__0_n_0 ),
         .I4(\regs[26][8]_i_10__0 [4]),
         .O(\qout_r_reg[22]_9 ));
-  (* SOFT_HLUTNM = "soft_lutpair527" *) 
+  (* SOFT_HLUTNM = "soft_lutpair526" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][11]_i_33 
@@ -76878,7 +76861,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I3(\regs[26][8]_i_10__0 [7]),
         .I4(\qout_r_reg[18]_0 [0]),
         .O(\regs[26][11]_i_50__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair502" *) 
+  (* SOFT_HLUTNM = "soft_lutpair501" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][11]_i_51 
@@ -76908,7 +76891,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I4(\qout_r_reg[31]_0 ),
         .I5(\regs[26][11]_i_3__0 ),
         .O(\qout_r_reg[0]_7 ));
-  (* SOFT_HLUTNM = "soft_lutpair518" *) 
+  (* SOFT_HLUTNM = "soft_lutpair517" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][12]_i_13__0 
@@ -76916,7 +76899,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I1(\regs_reg[26][7]_i_58_1 ),
         .I2(\regs[26][12]_i_21__0_n_0 ),
         .O(\regs[26][12]_i_13__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair525" *) 
+  (* SOFT_HLUTNM = "soft_lutpair524" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][12]_i_18__0 
@@ -76924,7 +76907,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I1(\regs[26][8]_i_10__0 [4]),
         .I2(\regs[26][12]_i_23__0_n_0 ),
         .O(\qout_r_reg[21]_19 ));
-  (* SOFT_HLUTNM = "soft_lutpair528" *) 
+  (* SOFT_HLUTNM = "soft_lutpair527" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][12]_i_20__0 
@@ -76972,7 +76955,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I4(\qout_r[12]_i_5__0 ),
         .I5(\qout_r_reg[31]_0 ),
         .O(\qout_r_reg[0]_6 ));
-  (* SOFT_HLUTNM = "soft_lutpair518" *) 
+  (* SOFT_HLUTNM = "soft_lutpair517" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][13]_i_11__0 
@@ -77000,7 +76983,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I4(\regs_reg[26][7]_i_58_0 ),
         .I5(\regs[26][9]_i_20__0_n_0 ),
         .O(\regs[26][13]_i_18__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair523" *) 
+  (* SOFT_HLUTNM = "soft_lutpair522" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][13]_i_20__0 
@@ -77008,7 +76991,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I1(\regs[26][8]_i_10__0 [4]),
         .I2(\regs[26][13]_i_23__0_n_0 ),
         .O(\qout_r_reg[21]_20 ));
-  (* SOFT_HLUTNM = "soft_lutpair526" *) 
+  (* SOFT_HLUTNM = "soft_lutpair525" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][13]_i_22__0 
@@ -77046,7 +77029,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I4(\qout_r_reg[31]_0 ),
         .I5(\qout_r[13]_i_9__3 ),
         .O(\qout_r_reg[0]_5 ));
-  (* SOFT_HLUTNM = "soft_lutpair519" *) 
+  (* SOFT_HLUTNM = "soft_lutpair518" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][14]_i_10__0 
@@ -77074,7 +77057,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I4(\qout_r[14]_i_7__1 ),
         .I5(\qout_r_reg[31]_0 ),
         .O(\qout_r_reg[0]_4 ));
-  (* SOFT_HLUTNM = "soft_lutpair519" *) 
+  (* SOFT_HLUTNM = "soft_lutpair518" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][15]_i_13__0 
@@ -77082,7 +77065,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I1(\regs_reg[26][7]_i_58_1 ),
         .I2(\regs[26][15]_i_18__0_n_0 ),
         .O(\regs[26][15]_i_13__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair517" *) 
+  (* SOFT_HLUTNM = "soft_lutpair516" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][15]_i_14__0 
@@ -77128,7 +77111,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
        (.I0(\qout_r_reg[14]_0 [0]),
         .I1(\qout_r_reg[14]_0 [1]),
         .O(\regs[26][15]_i_23__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair505" *) 
+  (* SOFT_HLUTNM = "soft_lutpair504" *) 
   LUT4 #(
     .INIT(16'hCDFD)) 
     \regs[26][15]_i_25__0 
@@ -77147,7 +77130,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I4(\qout_r[15]_i_9__2 ),
         .I5(\qout_r_reg[31]_0 ),
         .O(\qout_r_reg[0]_3 ));
-  (* SOFT_HLUTNM = "soft_lutpair517" *) 
+  (* SOFT_HLUTNM = "soft_lutpair516" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][17]_i_15__0 
@@ -77155,7 +77138,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I1(\regs_reg[26][7]_i_58_1 ),
         .I2(\regs[26][17]_i_22__0_n_0 ),
         .O(\qout_r_reg[1]_6 ));
-  (* SOFT_HLUTNM = "soft_lutpair521" *) 
+  (* SOFT_HLUTNM = "soft_lutpair520" *) 
   LUT3 #(
     .INIT(8'h74)) 
     \regs[26][17]_i_17__0 
@@ -77163,7 +77146,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I1(\regs[26][8]_i_10__0 [4]),
         .I2(\regs[26][19]_i_33__0_n_0 ),
         .O(\qout_r_reg[21]_26 ));
-  (* SOFT_HLUTNM = "soft_lutpair522" *) 
+  (* SOFT_HLUTNM = "soft_lutpair521" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][17]_i_18__0 
@@ -77201,7 +77184,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I4(\regs[26][8]_i_10__0 [5]),
         .I5(\regs[26][17]_i_27_n_0 ),
         .O(\regs[26][17]_i_24__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair512" *) 
+  (* SOFT_HLUTNM = "soft_lutpair511" *) 
   LUT4 #(
     .INIT(16'hCDFD)) 
     \regs[26][17]_i_25__0 
@@ -77210,7 +77193,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I2(\regs_reg[26][7]_i_58_3 ),
         .I3(\qout_r_reg[26]_0 [2]),
         .O(\regs[26][17]_i_25__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair503" *) 
+  (* SOFT_HLUTNM = "soft_lutpair502" *) 
   LUT4 #(
     .INIT(16'hDCDF)) 
     \regs[26][17]_i_26__0 
@@ -77219,7 +77202,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I2(\regs[26][8]_i_10__0 [6]),
         .I3(\qout_r_reg[14]_0 [2]),
         .O(\regs[26][17]_i_26__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair509" *) 
+  (* SOFT_HLUTNM = "soft_lutpair508" *) 
   LUT4 #(
     .INIT(16'h0C0A)) 
     \regs[26][17]_i_27 
@@ -77228,7 +77211,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I2(\regs[26][8]_i_10__0 [7]),
         .I3(\regs[26][8]_i_10__0 [6]),
         .O(\regs[26][17]_i_27_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair516" *) 
+  (* SOFT_HLUTNM = "soft_lutpair515" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][18]_i_14__0 
@@ -77236,7 +77219,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I1(\regs_reg[26][7]_i_58_1 ),
         .I2(\regs[26][18]_i_24_n_0 ),
         .O(\qout_r_reg[1]_7 ));
-  (* SOFT_HLUTNM = "soft_lutpair520" *) 
+  (* SOFT_HLUTNM = "soft_lutpair519" *) 
   LUT3 #(
     .INIT(8'h74)) 
     \regs[26][18]_i_19__0 
@@ -77244,7 +77227,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I1(\regs[26][8]_i_10__0 [4]),
         .I2(\regs[26][20]_i_23__0_n_0 ),
         .O(\qout_r_reg[21]_27 ));
-  (* SOFT_HLUTNM = "soft_lutpair524" *) 
+  (* SOFT_HLUTNM = "soft_lutpair523" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][18]_i_20 
@@ -77282,7 +77265,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I4(\regs[26][8]_i_10__0 [5]),
         .I5(\regs[26][18]_i_30_n_0 ),
         .O(\regs[26][18]_i_26_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair511" *) 
+  (* SOFT_HLUTNM = "soft_lutpair510" *) 
   LUT4 #(
     .INIT(16'hCDFD)) 
     \regs[26][18]_i_28 
@@ -77291,7 +77274,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I2(\regs_reg[26][7]_i_58_3 ),
         .I3(\qout_r_reg[26]_0 [3]),
         .O(\regs[26][18]_i_28_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair508" *) 
+  (* SOFT_HLUTNM = "soft_lutpair507" *) 
   LUT4 #(
     .INIT(16'hDCDF)) 
     \regs[26][18]_i_29 
@@ -77300,7 +77283,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I2(\regs[26][8]_i_10__0 [6]),
         .I3(\qout_r_reg[18]_0 [0]),
         .O(\regs[26][18]_i_29_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair506" *) 
+  (* SOFT_HLUTNM = "soft_lutpair505" *) 
   LUT4 #(
     .INIT(16'hDCDF)) 
     \regs[26][18]_i_30 
@@ -77319,7 +77302,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I4(\regs[26][19]_i_6__0 ),
         .I5(\qout_r_reg[31]_0 ),
         .O(\qout_r_reg[0]_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair522" *) 
+  (* SOFT_HLUTNM = "soft_lutpair521" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][19]_i_17__0 
@@ -77327,7 +77310,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I1(\regs[26][8]_i_10__0 [4]),
         .I2(\regs[26][19]_i_32__0_n_0 ),
         .O(\qout_r_reg[21]_16 ));
-  (* SOFT_HLUTNM = "soft_lutpair521" *) 
+  (* SOFT_HLUTNM = "soft_lutpair520" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][19]_i_19__0 
@@ -77335,7 +77318,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I1(\regs[26][8]_i_10__0 [4]),
         .I2(\regs[26][21]_i_25__0_n_0 ),
         .O(\qout_r_reg[21]_28 ));
-  (* SOFT_HLUTNM = "soft_lutpair516" *) 
+  (* SOFT_HLUTNM = "soft_lutpair515" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][19]_i_28__0 
@@ -77343,7 +77326,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I1(\regs_reg[26][7]_i_58_1 ),
         .I2(\regs[26][20]_i_28_n_0 ),
         .O(\regs[26][19]_i_28__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair515" *) 
+  (* SOFT_HLUTNM = "soft_lutpair514" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][19]_i_29__0 
@@ -77381,7 +77364,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I4(\regs_reg[26][7]_i_58_0 ),
         .I5(\regs[26][19]_i_51_n_0 ),
         .O(\regs[26][19]_i_49_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair502" *) 
+  (* SOFT_HLUTNM = "soft_lutpair501" *) 
   LUT4 #(
     .INIT(16'hDCDF)) 
     \regs[26][19]_i_50 
@@ -77390,7 +77373,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I2(\regs[26][8]_i_10__0 [6]),
         .I3(\qout_r_reg[22]_0 [0]),
         .O(\regs[26][19]_i_50_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair507" *) 
+  (* SOFT_HLUTNM = "soft_lutpair506" *) 
   LUT4 #(
     .INIT(16'hCDFD)) 
     \regs[26][19]_i_51 
@@ -77449,7 +77432,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I4(\regs_reg[26][7]_i_58_2 ),
         .I5(\qout_r_reg[2]_1 ),
         .O(\qout_r_reg[31]_6 ));
-  (* SOFT_HLUTNM = "soft_lutpair520" *) 
+  (* SOFT_HLUTNM = "soft_lutpair519" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][20]_i_15__0 
@@ -77457,7 +77440,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I1(\regs[26][8]_i_10__0 [4]),
         .I2(\regs[26][22]_i_24__0_n_0 ),
         .O(\qout_r_reg[21]_29 ));
-  (* SOFT_HLUTNM = "soft_lutpair527" *) 
+  (* SOFT_HLUTNM = "soft_lutpair526" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][20]_i_16__0 
@@ -77465,7 +77448,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I1(\regs[26][8]_i_10__0 [4]),
         .I2(\regs[26][20]_i_25_n_0 ),
         .O(\qout_r_reg[21]_17 ));
-  (* SOFT_HLUTNM = "soft_lutpair528" *) 
+  (* SOFT_HLUTNM = "soft_lutpair527" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][20]_i_17__0 
@@ -77543,7 +77526,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I4(\regs_reg[26][7]_i_58_3 ),
         .I5(\qout_r_reg[29]_0 [1]),
         .O(\regs[26][20]_i_28_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair515" *) 
+  (* SOFT_HLUTNM = "soft_lutpair514" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][21]_i_14__0 
@@ -77839,7 +77822,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I4(\regs[26][8]_i_10__0 [5]),
         .I5(\regs[26][31]_i_75_n_0 ),
         .O(\qout_r_reg[21]_10 ));
-  (* SOFT_HLUTNM = "soft_lutpair504" *) 
+  (* SOFT_HLUTNM = "soft_lutpair503" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][27]_i_21__0 
@@ -77893,7 +77876,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I4(\regs[26][8]_i_10__0 [5]),
         .I5(\regs[26][31]_i_71_n_0 ),
         .O(\qout_r_reg[21]_14 ));
-  (* SOFT_HLUTNM = "soft_lutpair501" *) 
+  (* SOFT_HLUTNM = "soft_lutpair500" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][28]_i_19__0 
@@ -77903,7 +77886,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I3(\regs[26][8]_i_10__0 [7]),
         .I4(\qout_r_reg[22]_0 [2]),
         .O(\regs[26][28]_i_19__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair503" *) 
+  (* SOFT_HLUTNM = "soft_lutpair502" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][29]_i_14 
@@ -77973,7 +77956,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I4(\regs_reg[26][7]_i_58_3 ),
         .I5(DI[2]),
         .O(\regs[26][2]_i_33_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair510" *) 
+  (* SOFT_HLUTNM = "soft_lutpair509" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][2]_i_47 
@@ -78013,7 +77996,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I4(\qout_r_reg[10]_0 [2]),
         .I5(\regs[26][8]_i_10__0 [6]),
         .O(\regs[26][2]_i_50_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair509" *) 
+  (* SOFT_HLUTNM = "soft_lutpair508" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][2]_i_51 
@@ -78073,7 +78056,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I4(\regs[26][31]_i_70_n_0 ),
         .I5(\regs[26][8]_i_10__0 [4]),
         .O(\qout_r_reg[22]_6 ));
-  (* SOFT_HLUTNM = "soft_lutpair513" *) 
+  (* SOFT_HLUTNM = "soft_lutpair512" *) 
   LUT4 #(
     .INIT(16'hF66F)) 
     \regs[26][30]_i_21 
@@ -78082,7 +78065,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I2(\regs[26][8]_i_10__0 [3]),
         .I3(DI[0]),
         .O(\qout_r_reg[1]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair508" *) 
+  (* SOFT_HLUTNM = "soft_lutpair507" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][30]_i_26 
@@ -78270,7 +78253,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I4(\regs_reg[26][7]_i_58_0 ),
         .I5(\regs[26][4]_i_23__0_n_0 ),
         .O(\qout_r_reg[1]_5 ));
-  (* SOFT_HLUTNM = "soft_lutpair513" *) 
+  (* SOFT_HLUTNM = "soft_lutpair512" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \regs[26][4]_i_18__0 
@@ -78615,7 +78598,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I3(\regs_reg[26][7]_i_58_3 ),
         .I4(\qout_r_reg[22]_0 [1]),
         .O(\regs[26][8]_i_18__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair505" *) 
+  (* SOFT_HLUTNM = "soft_lutpair504" *) 
   LUT5 #(
     .INIT(32'hF053FF53)) 
     \regs[26][8]_i_19__0 
@@ -78703,7 +78686,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I3(\regs_reg[26][7]_i_58_3 ),
         .I4(\qout_r_reg[22]_0 [2]),
         .O(\regs[26][9]_i_20__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair512" *) 
+  (* SOFT_HLUTNM = "soft_lutpair511" *) 
   LUT5 #(
     .INIT(32'hF053FF53)) 
     \regs[26][9]_i_21__0 
@@ -78809,7 +78792,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .DI({\regs[26][7]_i_67_n_0 ,\regs[26][7]_i_68_n_0 ,\regs[26][7]_i_69_n_0 ,\regs[26][7]_i_70_n_0 }),
         .O(\NLW_regs_reg[26][7]_i_58_O_UNCONNECTED [3:0]),
         .S(S));
-  (* SOFT_HLUTNM = "soft_lutpair514" *) 
+  (* SOFT_HLUTNM = "soft_lutpair513" *) 
   LUT4 #(
     .INIT(16'h9006)) 
     \spi_ctrl[22]_i_8 
@@ -78818,7 +78801,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_22
         .I2(\regs[26][8]_i_10__0 [0]),
         .I3(DI[0]),
         .O(\qout_r_reg[1]_10 ));
-  (* SOFT_HLUTNM = "soft_lutpair514" *) 
+  (* SOFT_HLUTNM = "soft_lutpair513" *) 
   LUT4 #(
     .INIT(16'h6009)) 
     \spi_ctrl[31]_i_35 
@@ -79876,7 +79859,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_23
         .D(\qout_r_reg[31]_7 [9]),
         .Q(\qout_r_reg[9]_0 ),
         .R(\qout_r_reg[0]_8 ));
-  (* SOFT_HLUTNM = "soft_lutpair530" *) 
+  (* SOFT_HLUTNM = "soft_lutpair529" *) 
   LUT5 #(
     .INIT(32'h0F7FFFFF)) 
     \regs[26][10]_i_12__0 
@@ -79896,7 +79879,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_23
         .I4(\qout_r_reg[1]_0 ),
         .I5(\qout_r_reg[0]_0 ),
         .O(\qout_r_reg[30]_4 ));
-  (* SOFT_HLUTNM = "soft_lutpair535" *) 
+  (* SOFT_HLUTNM = "soft_lutpair534" *) 
   LUT4 #(
     .INIT(16'h8880)) 
     \regs[26][12]_i_14__0 
@@ -79915,7 +79898,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_23
         .I4(\qout_r_reg[3]_0 ),
         .I5(\qout_r_reg[2]_0 ),
         .O(\qout_r_reg[30]_5 ));
-  (* SOFT_HLUTNM = "soft_lutpair533" *) 
+  (* SOFT_HLUTNM = "soft_lutpair532" *) 
   LUT5 #(
     .INIT(32'h88888880)) 
     \regs[26][14]_i_11__0 
@@ -79955,7 +79938,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_23
         .I4(\qout_r_reg[0]_0 ),
         .I5(\regs[26][17]_i_3__0_0 ),
         .O(\qout_r_reg[4]_3 ));
-  (* SOFT_HLUTNM = "soft_lutpair532" *) 
+  (* SOFT_HLUTNM = "soft_lutpair531" *) 
   LUT5 #(
     .INIT(32'hA8A0A0A0)) 
     \regs[26][18]_i_15__0 
@@ -80045,7 +80028,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_23
         .I4(\regs[26][24]_i_17_n_0 ),
         .I5(\regs[26][24]_i_16_n_0 ),
         .O(\regs[26][23]_i_14__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair536" *) 
+  (* SOFT_HLUTNM = "soft_lutpair535" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \regs[26][23]_i_15__0 
@@ -80054,7 +80037,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_23
         .I2(\qout_r_reg[4]_0 ),
         .I3(\qout_r_reg[0]_0 ),
         .O(\qout_r_reg[1]_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair536" *) 
+  (* SOFT_HLUTNM = "soft_lutpair535" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \regs[26][23]_i_30 
@@ -80091,7 +80074,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_23
         .I4(\qout_r_reg[1]_0 ),
         .I5(\regs[26][24]_i_32_n_0 ),
         .O(\regs[26][24]_i_16_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair537" *) 
+  (* SOFT_HLUTNM = "soft_lutpair536" *) 
   LUT3 #(
     .INIT(8'hE0)) 
     \regs[26][24]_i_17 
@@ -80108,7 +80091,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_23
         .I3(\qout_r_reg[3]_0 ),
         .I4(ie_reg1_rdata_o[25]),
         .O(\regs[26][24]_i_31_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair534" *) 
+  (* SOFT_HLUTNM = "soft_lutpair533" *) 
   LUT5 #(
     .INIT(32'hFFF4FFF7)) 
     \regs[26][24]_i_32 
@@ -80148,7 +80131,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_23
         .I4(\qout_r_reg[2]_0 ),
         .I5(\qout_r_reg[1]_0 ),
         .O(\regs[26][25]_i_16__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair534" *) 
+  (* SOFT_HLUTNM = "soft_lutpair533" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \regs[26][25]_i_17__0 
@@ -80165,7 +80148,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_23
         .I4(\qout_r_reg[0]_0 ),
         .I5(\qout_r_reg[3]_1 ),
         .O(\qout_r_reg[0]_3 ));
-  (* SOFT_HLUTNM = "soft_lutpair532" *) 
+  (* SOFT_HLUTNM = "soft_lutpair531" *) 
   LUT5 #(
     .INIT(32'hF0E0E0E0)) 
     \regs[26][26]_i_22__0 
@@ -80195,7 +80178,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_23
         .I4(\qout_r_reg[3]_1 ),
         .I5(\regs[26][27]_i_32_n_0 ),
         .O(\qout_r_reg[30]_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair531" *) 
+  (* SOFT_HLUTNM = "soft_lutpair530" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \regs[26][27]_i_32 
@@ -80212,7 +80195,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_23
         .I4(\qout_r_reg[0]_0 ),
         .I5(\regs[26][28]_i_23_n_0 ),
         .O(\qout_r_reg[31]_5 ));
-  (* SOFT_HLUTNM = "soft_lutpair533" *) 
+  (* SOFT_HLUTNM = "soft_lutpair532" *) 
   LUT4 #(
     .INIT(16'hFE00)) 
     \regs[26][28]_i_22__0 
@@ -80271,7 +80254,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_23
         .I4(\qout_r_reg[3]_0 ),
         .I5(\regs[26][8]_i_6__0 ),
         .O(\regs[26][29]_i_22_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair530" *) 
+  (* SOFT_HLUTNM = "soft_lutpair529" *) 
   LUT5 #(
     .INIT(32'h80000000)) 
     \regs[26][2]_i_18__0 
@@ -80331,7 +80314,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_23
         .I4(\qout_r_reg[0]_0 ),
         .I5(\regs[26][3]_i_3__0_0 ),
         .O(\qout_r_reg[1]_3 ));
-  (* SOFT_HLUTNM = "soft_lutpair535" *) 
+  (* SOFT_HLUTNM = "soft_lutpair534" *) 
   LUT4 #(
     .INIT(16'h8000)) 
     \regs[26][4]_i_16__0 
@@ -80380,7 +80363,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_23
         .I4(\qout_r_reg[2]_0 ),
         .I5(\qout_r_reg[1]_0 ),
         .O(\qout_r_reg[0]_6 ));
-  (* SOFT_HLUTNM = "soft_lutpair531" *) 
+  (* SOFT_HLUTNM = "soft_lutpair530" *) 
   LUT5 #(
     .INIT(32'h00000010)) 
     \regs[26][7]_i_14__0 
@@ -80518,7 +80501,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_23
         .I2(\qout_r_reg[1]_0 ),
         .I3(ie_reg1_rdata_o[1]),
         .O(S[0]));
-  (* SOFT_HLUTNM = "soft_lutpair537" *) 
+  (* SOFT_HLUTNM = "soft_lutpair536" *) 
   LUT3 #(
     .INIT(8'h7F)) 
     \regs[26][8]_i_11__0 
@@ -82920,7 +82903,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(extend_mem_raddr_o[1]),
         .I5(\gpio_ctrl[31]_i_13 ),
         .O(m0_addr_i_zb[16]));
-  (* SOFT_HLUTNM = "soft_lutpair859" *) 
+  (* SOFT_HLUTNM = "soft_lutpair858" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \A1[31]_i_11 
@@ -83000,14 +82983,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[2]_0 ),
         .I4(\gpio_ctrl[31]_i_13 ),
         .O(m0_addr_i_zb[18]));
-  (* SOFT_HLUTNM = "soft_lutpair860" *) 
+  (* SOFT_HLUTNM = "soft_lutpair859" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \C[31]_i_32 
        (.I0(\qout_r_reg[2]_0 ),
         .I1(data3[17]),
         .O(\C[31]_i_32_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair783" *) 
+  (* SOFT_HLUTNM = "soft_lutpair782" *) 
   LUT3 #(
     .INIT(8'hFE)) 
     \FSM_sequential_state[0]_i_2 
@@ -83015,7 +82998,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(\qout_r_reg[0]_0 ),
         .I2(\qout_r_reg[12]_rep__1_0 ),
         .O(\qout_r_reg[14]_rep_6 ));
-  (* SOFT_HLUTNM = "soft_lutpair783" *) 
+  (* SOFT_HLUTNM = "soft_lutpair782" *) 
   LUT5 #(
     .INIT(32'h00010000)) 
     \FSM_sequential_state[2]_i_3 
@@ -83034,7 +83017,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[2]_0 ),
         .I4(\gpio_ctrl[31]_i_13 ),
         .O(m0_addr_i_zb[11]));
-  (* SOFT_HLUTNM = "soft_lutpair785" *) 
+  (* SOFT_HLUTNM = "soft_lutpair784" *) 
   LUT4 #(
     .INIT(16'h0444)) 
     _ram_reg_0_15_0_0_i_24
@@ -83088,7 +83071,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[2]_0 ),
         .I4(\gpio_ctrl[31]_i_13 ),
         .O(m0_addr_i_zb[6]));
-  (* SOFT_HLUTNM = "soft_lutpair797" *) 
+  (* SOFT_HLUTNM = "soft_lutpair796" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \csr_state[4]_i_5 
@@ -83104,7 +83087,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\spi_ctrl[8]_i_4 ),
         .I4(m0_data_o_wzx[0]),
         .O(\qout_r_reg[0]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair854" *) 
+  (* SOFT_HLUTNM = "soft_lutpair853" *) 
   LUT3 #(
     .INIT(8'h04)) 
     \gpio_ctrl[0]_i_4 
@@ -83121,7 +83104,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[2]_0 ),
         .I4(\gpio_ctrl[31]_i_13 ),
         .O(m0_addr_i_zb[0]));
-  (* SOFT_HLUTNM = "soft_lutpair763" *) 
+  (* SOFT_HLUTNM = "soft_lutpair762" *) 
   LUT4 #(
     .INIT(16'hAAAC)) 
     hold_flag_o_i_1
@@ -83175,7 +83158,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(ie_inst_o[3]),
         .I5(ie_inst_o[2]),
         .O(hold_flag_o_i_16_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair785" *) 
+  (* SOFT_HLUTNM = "soft_lutpair784" *) 
   LUT4 #(
     .INIT(16'h0377)) 
     hold_flag_o_i_26
@@ -83212,7 +83195,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[31]_0 [12]),
         .I4(\qout_r_reg[31]_0 [11]),
         .O(hold_flag_o_i_5_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair757" *) 
+  (* SOFT_HLUTNM = "soft_lutpair756" *) 
   LUT5 #(
     .INIT(32'hFFFF7FFF)) 
     hold_flag_o_i_6
@@ -83230,7 +83213,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I2(\qout_r_reg[0]_0 ),
         .I3(\qout_r_reg[14]_rep_1 ),
         .O(\qout_r_reg[13]_rep__0_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair836" *) 
+  (* SOFT_HLUTNM = "soft_lutpair835" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \inst_addr[0]_i_1 
@@ -84388,7 +84371,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\mstatus[4]_i_4_n_0 ),
         .I5(\mstatus[4]_i_5_n_0 ),
         .O(\qout_r_reg[4]_3 ));
-  (* SOFT_HLUTNM = "soft_lutpair807" *) 
+  (* SOFT_HLUTNM = "soft_lutpair806" *) 
   LUT3 #(
     .INIT(8'h54)) 
     \mstatus[4]_i_3 
@@ -84396,7 +84379,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(\qout_r_reg[31]_0 [2]),
         .I2(\qout_r_reg[14]_rep_1 ),
         .O(\mstatus[4]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair753" *) 
+  (* SOFT_HLUTNM = "soft_lutpair752" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \mstatus[4]_i_4 
@@ -84840,7 +84823,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[31]_0 [2]),
         .I4(\qout_r_reg[12]_rep_0 ),
         .O(\qout_r_reg[31]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair756" *) 
+  (* SOFT_HLUTNM = "soft_lutpair755" *) 
   LUT5 #(
     .INIT(32'h00000008)) 
     mul_temp_i_45
@@ -84860,28 +84843,28 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r_reg[31]_0 [9]),
         .I5(\qout_r_reg[31]_0 [10]),
         .O(mul_temp_i_46_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair798" *) 
+  (* SOFT_HLUTNM = "soft_lutpair797" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \op_r[0]_i_1 
        (.I0(\qout_r_reg[14]_rep_3 ),
         .I1(\qout_r_reg[12]_2 ),
         .O(\qout_r_reg[14]_rep_9 [0]));
-  (* SOFT_HLUTNM = "soft_lutpair787" *) 
+  (* SOFT_HLUTNM = "soft_lutpair786" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \op_r[1]_i_1 
        (.I0(\qout_r_reg[14]_rep_3 ),
         .I1(\qout_r_reg[13]_rep_0 ),
         .O(\qout_r_reg[14]_rep_9 [1]));
-  (* SOFT_HLUTNM = "soft_lutpair854" *) 
+  (* SOFT_HLUTNM = "soft_lutpair853" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \op_r[2]_i_2 
        (.I0(\qout_r_reg[14]_rep_3 ),
         .I1(\qout_r_reg[14]_rep_1 ),
         .O(\qout_r_reg[14]_rep_9 [2]));
-  (* SOFT_HLUTNM = "soft_lutpair836" *) 
+  (* SOFT_HLUTNM = "soft_lutpair835" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[0]_i_1 
@@ -84898,7 +84881,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(ex_jump_addr_o[0]));
-  (* SOFT_HLUTNM = "soft_lutpair848" *) 
+  (* SOFT_HLUTNM = "soft_lutpair847" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[10]_i_1 
@@ -84915,7 +84898,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [8]));
-  (* SOFT_HLUTNM = "soft_lutpair849" *) 
+  (* SOFT_HLUTNM = "soft_lutpair848" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[11]_i_1 
@@ -84932,7 +84915,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [9]));
-  (* SOFT_HLUTNM = "soft_lutpair850" *) 
+  (* SOFT_HLUTNM = "soft_lutpair849" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[12]_i_1 
@@ -84949,7 +84932,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [10]));
-  (* SOFT_HLUTNM = "soft_lutpair851" *) 
+  (* SOFT_HLUTNM = "soft_lutpair850" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[13]_i_1 
@@ -84966,7 +84949,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [11]));
-  (* SOFT_HLUTNM = "soft_lutpair852" *) 
+  (* SOFT_HLUTNM = "soft_lutpair851" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[14]_i_1 
@@ -84983,7 +84966,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [12]));
-  (* SOFT_HLUTNM = "soft_lutpair853" *) 
+  (* SOFT_HLUTNM = "soft_lutpair852" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[15]_i_1 
@@ -85000,7 +84983,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [13]));
-  (* SOFT_HLUTNM = "soft_lutpair852" *) 
+  (* SOFT_HLUTNM = "soft_lutpair851" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[16]_i_1 
@@ -85017,7 +85000,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [14]));
-  (* SOFT_HLUTNM = "soft_lutpair851" *) 
+  (* SOFT_HLUTNM = "soft_lutpair850" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[17]_i_1 
@@ -85034,7 +85017,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [15]));
-  (* SOFT_HLUTNM = "soft_lutpair850" *) 
+  (* SOFT_HLUTNM = "soft_lutpair849" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[18]_i_1 
@@ -85051,7 +85034,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [16]));
-  (* SOFT_HLUTNM = "soft_lutpair849" *) 
+  (* SOFT_HLUTNM = "soft_lutpair848" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[19]_i_1 
@@ -85068,7 +85051,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [17]));
-  (* SOFT_HLUTNM = "soft_lutpair839" *) 
+  (* SOFT_HLUTNM = "soft_lutpair838" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[1]_i_1 
@@ -85085,7 +85068,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(ex_jump_addr_o[1]));
-  (* SOFT_HLUTNM = "soft_lutpair848" *) 
+  (* SOFT_HLUTNM = "soft_lutpair847" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[20]_i_1 
@@ -85102,7 +85085,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [18]));
-  (* SOFT_HLUTNM = "soft_lutpair847" *) 
+  (* SOFT_HLUTNM = "soft_lutpair846" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[21]_i_1 
@@ -85119,7 +85102,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [19]));
-  (* SOFT_HLUTNM = "soft_lutpair846" *) 
+  (* SOFT_HLUTNM = "soft_lutpair845" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[22]_i_1 
@@ -85136,7 +85119,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [20]));
-  (* SOFT_HLUTNM = "soft_lutpair845" *) 
+  (* SOFT_HLUTNM = "soft_lutpair844" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[23]_i_1 
@@ -85153,7 +85136,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [21]));
-  (* SOFT_HLUTNM = "soft_lutpair844" *) 
+  (* SOFT_HLUTNM = "soft_lutpair843" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[24]_i_1 
@@ -85170,7 +85153,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [22]));
-  (* SOFT_HLUTNM = "soft_lutpair843" *) 
+  (* SOFT_HLUTNM = "soft_lutpair842" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[25]_i_1 
@@ -85187,7 +85170,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [23]));
-  (* SOFT_HLUTNM = "soft_lutpair842" *) 
+  (* SOFT_HLUTNM = "soft_lutpair841" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[26]_i_1 
@@ -85204,7 +85187,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [24]));
-  (* SOFT_HLUTNM = "soft_lutpair841" *) 
+  (* SOFT_HLUTNM = "soft_lutpair840" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[27]_i_1 
@@ -85221,7 +85204,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [25]));
-  (* SOFT_HLUTNM = "soft_lutpair840" *) 
+  (* SOFT_HLUTNM = "soft_lutpair839" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[28]_i_1 
@@ -85238,7 +85221,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [26]));
-  (* SOFT_HLUTNM = "soft_lutpair853" *) 
+  (* SOFT_HLUTNM = "soft_lutpair852" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[29]_i_1 
@@ -85255,7 +85238,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [27]));
-  (* SOFT_HLUTNM = "soft_lutpair840" *) 
+  (* SOFT_HLUTNM = "soft_lutpair839" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[2]_i_1 
@@ -85288,7 +85271,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [28]));
-  (* SOFT_HLUTNM = "soft_lutpair839" *) 
+  (* SOFT_HLUTNM = "soft_lutpair838" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[31]_i_2 
@@ -85312,7 +85295,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(\qout_r_reg[14]_rep_1 ),
         .I2(hold_flag_o_i_12_n_0),
         .O(\pc_o[31]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair841" *) 
+  (* SOFT_HLUTNM = "soft_lutpair840" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[3]_i_1 
@@ -85329,7 +85312,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [1]));
-  (* SOFT_HLUTNM = "soft_lutpair842" *) 
+  (* SOFT_HLUTNM = "soft_lutpair841" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[4]_i_1 
@@ -85346,7 +85329,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [2]));
-  (* SOFT_HLUTNM = "soft_lutpair843" *) 
+  (* SOFT_HLUTNM = "soft_lutpair842" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[5]_i_1 
@@ -85363,7 +85346,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [3]));
-  (* SOFT_HLUTNM = "soft_lutpair844" *) 
+  (* SOFT_HLUTNM = "soft_lutpair843" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[6]_i_1 
@@ -85380,7 +85363,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [4]));
-  (* SOFT_HLUTNM = "soft_lutpair845" *) 
+  (* SOFT_HLUTNM = "soft_lutpair844" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[7]_i_1 
@@ -85397,7 +85380,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [5]));
-  (* SOFT_HLUTNM = "soft_lutpair846" *) 
+  (* SOFT_HLUTNM = "soft_lutpair845" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[8]_i_1 
@@ -85414,7 +85397,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_1 ),
         .I4(\pc_o[31]_i_6_n_0 ),
         .O(\int_addr_o_reg[31] [6]));
-  (* SOFT_HLUTNM = "soft_lutpair847" *) 
+  (* SOFT_HLUTNM = "soft_lutpair846" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \pc_o[9]_i_1 
@@ -85608,7 +85591,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(data3[14]),
         .I5(\qout_r_reg[14]_rep_1 ),
         .O(\qout_r[14]_i_25_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair788" *) 
+  (* SOFT_HLUTNM = "soft_lutpair787" *) 
   LUT4 #(
     .INIT(16'hFFEF)) 
     \qout_r[14]_i_27 
@@ -85626,7 +85609,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[12]_rep__0_0 ),
         .I4(mul_temp__0),
         .O(\qout_r[14]_i_29_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair835" *) 
+  (* SOFT_HLUTNM = "soft_lutpair834" *) 
   LUT3 #(
     .INIT(8'hEB)) 
     \qout_r[14]_i_36 
@@ -85634,7 +85617,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(ie_op2_o[14]),
         .I2(ie_op1_o[14]),
         .O(\qout_r_reg[12]_rep_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair764" *) 
+  (* SOFT_HLUTNM = "soft_lutpair763" *) 
   LUT5 #(
     .INIT(32'hFE000000)) 
     \qout_r[14]_i_37 
@@ -85722,7 +85705,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][15]_i_6_0 ),
         .I5(\qout_r_reg[13]_1 ),
         .O(\qout_r[15]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair808" *) 
+  (* SOFT_HLUTNM = "soft_lutpair807" *) 
   LUT3 #(
     .INIT(8'h4F)) 
     \qout_r[15]_i_8__1 
@@ -85790,7 +85773,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r_reg[13]_rep__0_0 ),
         .I5(\qout_r_reg[14]_rep__0_n_0 ),
         .O(\qout_r[17]_i_10__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair779" *) 
+  (* SOFT_HLUTNM = "soft_lutpair778" *) 
   LUT3 #(
     .INIT(8'hEB)) 
     \qout_r[17]_i_12__1 
@@ -85798,7 +85781,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(ie_op2_o[17]),
         .I2(ie_op1_o[17]),
         .O(\qout_r[17]_i_12__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair827" *) 
+  (* SOFT_HLUTNM = "soft_lutpair826" *) 
   LUT3 #(
     .INIT(8'h1F)) 
     \qout_r[17]_i_13__1 
@@ -85846,7 +85829,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r[17]_i_2_0 ),
         .I5(\regs[26][17]_i_10_n_0 ),
         .O(\qout_r[17]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair799" *) 
+  (* SOFT_HLUTNM = "soft_lutpair798" *) 
   LUT4 #(
     .INIT(16'hF7FF)) 
     \qout_r[17]_i_6 
@@ -85865,7 +85848,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(data3[17]),
         .I5(\qout_r_reg[14]_rep__0_n_0 ),
         .O(\qout_r[17]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair779" *) 
+  (* SOFT_HLUTNM = "soft_lutpair778" *) 
   LUT5 #(
     .INIT(32'hB020FFFF)) 
     \qout_r[17]_i_8__1 
@@ -85895,7 +85878,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r[30]_i_4__0_n_0 ),
         .I5(\qout_r_reg[30]_4 ),
         .O(regs_rdata1_o[1]));
-  (* SOFT_HLUTNM = "soft_lutpair804" *) 
+  (* SOFT_HLUTNM = "soft_lutpair803" *) 
   LUT3 #(
     .INIT(8'h4F)) 
     \qout_r[18]_i_10__0 
@@ -86155,7 +86138,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(data3[20]),
         .I5(\qout_r_reg[14]_rep_1 ),
         .O(\qout_r[20]_i_21_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair837" *) 
+  (* SOFT_HLUTNM = "soft_lutpair836" *) 
   LUT3 #(
     .INIT(8'hEB)) 
     \qout_r[20]_i_22 
@@ -86202,7 +86185,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r[30]_i_28_n_0 ),
         .I5(\qout_r[23]_i_4_3 [1]),
         .O(\qout_r[21]_i_11__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair778" *) 
+  (* SOFT_HLUTNM = "soft_lutpair777" *) 
   LUT3 #(
     .INIT(8'hEB)) 
     \qout_r[21]_i_12__1 
@@ -86210,7 +86193,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(ie_op2_o[21]),
         .I2(ie_op1_o[21]),
         .O(\qout_r[21]_i_12__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair827" *) 
+  (* SOFT_HLUTNM = "soft_lutpair826" *) 
   LUT3 #(
     .INIT(8'h1F)) 
     \qout_r[21]_i_13__1 
@@ -86218,7 +86201,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(S[3]),
         .I2(\qout_r_reg[12]_rep__1_0 ),
         .O(\qout_r[21]_i_13__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair754" *) 
+  (* SOFT_HLUTNM = "soft_lutpair753" *) 
   LUT5 #(
     .INIT(32'h02800880)) 
     \qout_r[21]_i_15__1 
@@ -86268,7 +86251,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r[30]_i_14__0_n_0 ),
         .I5(\qout_r[21]_i_11__1_n_0 ),
         .O(\qout_r[21]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair795" *) 
+  (* SOFT_HLUTNM = "soft_lutpair794" *) 
   LUT4 #(
     .INIT(16'hF7FF)) 
     \qout_r[21]_i_6 
@@ -86287,7 +86270,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(data3[21]),
         .I5(\qout_r_reg[14]_rep_1 ),
         .O(\qout_r[21]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair778" *) 
+  (* SOFT_HLUTNM = "soft_lutpair777" *) 
   LUT5 #(
     .INIT(32'hB020FFFF)) 
     \qout_r[21]_i_8__1 
@@ -86327,7 +86310,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r[30]_i_28_n_0 ),
         .I5(\qout_r[23]_i_4_3 [2]),
         .O(\qout_r[22]_i_11__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair777" *) 
+  (* SOFT_HLUTNM = "soft_lutpair776" *) 
   LUT3 #(
     .INIT(8'hEB)) 
     \qout_r[22]_i_12__1 
@@ -86384,7 +86367,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r[30]_i_14__0_n_0 ),
         .I5(\qout_r[22]_i_11__1_n_0 ),
         .O(\qout_r[22]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair795" *) 
+  (* SOFT_HLUTNM = "soft_lutpair794" *) 
   LUT4 #(
     .INIT(16'hF7FF)) 
     \qout_r[22]_i_6 
@@ -86403,7 +86386,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(data3[22]),
         .I5(\qout_r_reg[14]_rep_1 ),
         .O(\qout_r[22]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair777" *) 
+  (* SOFT_HLUTNM = "soft_lutpair776" *) 
   LUT5 #(
     .INIT(32'hB020FFFF)) 
     \qout_r[22]_i_8__1 
@@ -86520,7 +86503,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[12]_rep__0_0 ),
         .I4(mul_temp__0),
         .O(\qout_r[23]_i_29_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair835" *) 
+  (* SOFT_HLUTNM = "soft_lutpair834" *) 
   LUT3 #(
     .INIT(8'hEB)) 
     \qout_r[23]_i_35 
@@ -86634,7 +86617,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r[24]_i_33_n_0 ),
         .I5(\qout_r_reg[12]_rep_5 ),
         .O(\qout_r[24]_i_15_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair775" *) 
+  (* SOFT_HLUTNM = "soft_lutpair774" *) 
   LUT5 #(
     .INIT(32'hB020FFFF)) 
     \qout_r[24]_i_16 
@@ -86680,7 +86663,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I2(\qout_r_reg[31]_0 [2]),
         .I3(S[3]),
         .O(\qout_r[24]_i_28_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair750" *) 
+  (* SOFT_HLUTNM = "soft_lutpair749" *) 
   LUT5 #(
     .INIT(32'h8A8A8AAA)) 
     \qout_r[24]_i_31 
@@ -86710,7 +86693,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r_reg[31]_0 [4]),
         .I5(\qout_r[24]_i_48_n_0 ),
         .O(\qout_r[24]_i_33_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair775" *) 
+  (* SOFT_HLUTNM = "soft_lutpair774" *) 
   LUT3 #(
     .INIT(8'hEB)) 
     \qout_r[24]_i_34 
@@ -86737,7 +86720,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r[24]_i_13__0_n_0 ),
         .I5(\qout_r[24]_i_14__0_n_0 ),
         .O(\qout_r[24]_i_4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair747" *) 
+  (* SOFT_HLUTNM = "soft_lutpair746" *) 
   LUT5 #(
     .INIT(32'hFFFFFF47)) 
     \qout_r[24]_i_46 
@@ -86756,7 +86739,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[31]_0 [6]),
         .I4(\qout_r_reg[31]_0 [7]),
         .O(\qout_r[24]_i_47_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair751" *) 
+  (* SOFT_HLUTNM = "soft_lutpair750" *) 
   LUT5 #(
     .INIT(32'hFFFFFF47)) 
     \qout_r[24]_i_48 
@@ -86873,7 +86856,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[12]_rep__0_0 ),
         .I4(mul_temp__0),
         .O(\qout_r[25]_i_27_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair793" *) 
+  (* SOFT_HLUTNM = "soft_lutpair792" *) 
   LUT3 #(
     .INIT(8'hFE)) 
     \qout_r[25]_i_29 
@@ -86891,7 +86874,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r[24]_i_47_n_0 ),
         .I5(\qout_r_reg[31]_0 [3]),
         .O(\qout_r[25]_i_30_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair751" *) 
+  (* SOFT_HLUTNM = "soft_lutpair750" *) 
   LUT4 #(
     .INIT(16'hFFEF)) 
     \qout_r[25]_i_36 
@@ -86968,7 +86951,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r[30]_i_14__0_n_0 ),
         .I5(\regs[26][26]_i_15_n_0 ),
         .O(\qout_r[26]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair800" *) 
+  (* SOFT_HLUTNM = "soft_lutpair799" *) 
   LUT4 #(
     .INIT(16'hF7FF)) 
     \qout_r[26]_i_6 
@@ -87046,7 +87029,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r[30]_i_4__0_n_0 ),
         .I5(\qout_r_reg[30]_5 ),
         .O(regs_rdata2_o[6]));
-  (* SOFT_HLUTNM = "soft_lutpair774" *) 
+  (* SOFT_HLUTNM = "soft_lutpair773" *) 
   LUT3 #(
     .INIT(8'hEB)) 
     \qout_r[27]_i_23 
@@ -87054,7 +87037,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(ie_op2_o[27]),
         .I2(ie_op1_o[27]),
         .O(\qout_r[27]_i_23_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair774" *) 
+  (* SOFT_HLUTNM = "soft_lutpair773" *) 
   LUT5 #(
     .INIT(32'hB020FFFF)) 
     \qout_r[27]_i_24 
@@ -87074,7 +87057,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(data3[27]),
         .I5(\qout_r_reg[14]_rep__0_n_0 ),
         .O(\qout_r[27]_i_25_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair787" *) 
+  (* SOFT_HLUTNM = "soft_lutpair786" *) 
   LUT4 #(
     .INIT(16'hF7FF)) 
     \qout_r[27]_i_26 
@@ -87283,7 +87266,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(S[3]),
         .I5(\qout_r[29]_i_37_n_0 ),
         .O(\qout_r[29]_i_28_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair838" *) 
+  (* SOFT_HLUTNM = "soft_lutpair837" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \qout_r[29]_i_31 
@@ -87291,7 +87274,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(\qout_r_reg[31]_0 [13]),
         .I2(data3[29]),
         .O(\qout_r[29]_i_31_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair746" *) 
+  (* SOFT_HLUTNM = "soft_lutpair745" *) 
   LUT5 #(
     .INIT(32'hFFFFFEFF)) 
     \qout_r[29]_i_35 
@@ -87368,14 +87351,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(data3[30]),
         .I5(\qout_r[30]_i_14__0_n_0 ),
         .O(\qout_r[30]_i_10__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair756" *) 
+  (* SOFT_HLUTNM = "soft_lutpair755" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[30]_i_11__0 
        (.I0(ie_inst_o[0]),
         .I1(ie_inst_o[1]),
         .O(\qout_r[30]_i_11__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair752" *) 
+  (* SOFT_HLUTNM = "soft_lutpair751" *) 
   LUT5 #(
     .INIT(32'h0000F404)) 
     \qout_r[30]_i_12__0 
@@ -87433,7 +87416,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\regs[26][30]_i_10_0 ),
         .I4(\qout_r_reg[13]_rep_0 ),
         .O(\qout_r[30]_i_25_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair753" *) 
+  (* SOFT_HLUTNM = "soft_lutpair752" *) 
   LUT5 #(
     .INIT(32'h02800880)) 
     \qout_r[30]_i_27 
@@ -87486,7 +87469,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r[30]_i_14__0_n_0 ),
         .I5(\qout_r[30]_i_15_n_0 ),
         .O(\qout_r[30]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair796" *) 
+  (* SOFT_HLUTNM = "soft_lutpair795" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \qout_r[31]_i_1__2 
@@ -87758,7 +87741,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .D(if_inst_o[7]),
         .Q(\qout_r_reg[31]_0 [1]),
         .R(dm_halt_req_reg));
-  (* SOFT_HLUTNM = "soft_lutpair869" *) 
+  (* SOFT_HLUTNM = "soft_lutpair868" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_waddr_o[0]_i_1 
@@ -87775,7 +87758,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(ie_reg_waddr_o[0]),
         .I5(\reg_waddr_o_reg[0]_2 ),
         .O(\FSM_onehot_state_reg[2] [0]));
-  (* SOFT_HLUTNM = "soft_lutpair869" *) 
+  (* SOFT_HLUTNM = "soft_lutpair868" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_waddr_o[1]_i_1 
@@ -87792,7 +87775,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(ie_reg_waddr_o[1]),
         .I5(\reg_waddr_o_reg[0]_2 ),
         .O(\FSM_onehot_state_reg[2] [1]));
-  (* SOFT_HLUTNM = "soft_lutpair868" *) 
+  (* SOFT_HLUTNM = "soft_lutpair867" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_waddr_o[2]_i_1 
@@ -87809,7 +87792,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(ie_reg_waddr_o[2]),
         .I5(\reg_waddr_o_reg[0]_2 ),
         .O(\FSM_onehot_state_reg[2] [2]));
-  (* SOFT_HLUTNM = "soft_lutpair868" *) 
+  (* SOFT_HLUTNM = "soft_lutpair867" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_waddr_o[3]_i_1 
@@ -87826,7 +87809,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(ie_reg_waddr_o[3]),
         .I5(\reg_waddr_o_reg[0]_2 ),
         .O(\FSM_onehot_state_reg[2] [3]));
-  (* SOFT_HLUTNM = "soft_lutpair861" *) 
+  (* SOFT_HLUTNM = "soft_lutpair860" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_waddr_o[4]_i_1 
@@ -87843,35 +87826,35 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(ie_reg_waddr_o[4]),
         .I5(\reg_waddr_o_reg[0]_2 ),
         .O(\FSM_onehot_state_reg[2] [4]));
-  (* SOFT_HLUTNM = "soft_lutpair855" *) 
+  (* SOFT_HLUTNM = "soft_lutpair854" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_waddr_store[0]_i_1 
        (.I0(\FSM_sequential_state_reg[2] ),
         .I1(ie_reg_waddr_o[0]),
         .O(D[0]));
-  (* SOFT_HLUTNM = "soft_lutpair856" *) 
+  (* SOFT_HLUTNM = "soft_lutpair855" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_waddr_store[1]_i_1 
        (.I0(\FSM_sequential_state_reg[2] ),
         .I1(ie_reg_waddr_o[1]),
         .O(D[1]));
-  (* SOFT_HLUTNM = "soft_lutpair855" *) 
+  (* SOFT_HLUTNM = "soft_lutpair854" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_waddr_store[2]_i_1 
        (.I0(\FSM_sequential_state_reg[2] ),
         .I1(ie_reg_waddr_o[2]),
         .O(D[2]));
-  (* SOFT_HLUTNM = "soft_lutpair856" *) 
+  (* SOFT_HLUTNM = "soft_lutpair855" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_waddr_store[3]_i_1 
        (.I0(\FSM_sequential_state_reg[2] ),
         .I1(ie_reg_waddr_o[3]),
         .O(D[3]));
-  (* SOFT_HLUTNM = "soft_lutpair861" *) 
+  (* SOFT_HLUTNM = "soft_lutpair860" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_waddr_store[4]_i_2 
@@ -88218,7 +88201,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\rs1_data[31]_i_3_n_0 ),
         .I5(\reg_waddr_o_reg[0]_0 ),
         .O(\FSM_onehot_state_reg[2]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair786" *) 
+  (* SOFT_HLUTNM = "soft_lutpair785" *) 
   LUT3 #(
     .INIT(8'h08)) 
     \regs[0][31]_i_1 
@@ -88226,7 +88209,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(\u_regs/p_3_out ),
         .I2(\u_regs/p_2_in ),
         .O(rst_31));
-  (* SOFT_HLUTNM = "soft_lutpair766" *) 
+  (* SOFT_HLUTNM = "soft_lutpair765" *) 
   LUT5 #(
     .INIT(32'hFFFFFFFE)) 
     \regs[0][31]_i_2 
@@ -88265,14 +88248,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[11][31]_i_4_n_0 ),
         .I5(\reg_waddr_o_reg[2] ),
         .O(rst_10));
-  (* SOFT_HLUTNM = "soft_lutpair865" *) 
+  (* SOFT_HLUTNM = "soft_lutpair864" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \regs[11][31]_i_3 
        (.I0(\reg_waddr_o_reg[4] ),
         .I1(\reg_waddr_o_reg[3] ),
         .O(\regs[11][31]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair862" *) 
+  (* SOFT_HLUTNM = "soft_lutpair861" *) 
   LUT2 #(
     .INIT(4'h7)) 
     \regs[11][31]_i_4 
@@ -88287,7 +88270,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I2(\u_regs/p_3_out ),
         .I3(\regs[12][31]_i_3_n_0 ),
         .O(rst_11));
-  (* SOFT_HLUTNM = "soft_lutpair773" *) 
+  (* SOFT_HLUTNM = "soft_lutpair772" *) 
   LUT5 #(
     .INIT(32'h00000020)) 
     \regs[12][31]_i_3 
@@ -88323,7 +88306,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[14][31]_i_3_n_0 ),
         .I5(\reg_waddr_o_reg[0] ),
         .O(rst_13));
-  (* SOFT_HLUTNM = "soft_lutpair863" *) 
+  (* SOFT_HLUTNM = "soft_lutpair862" *) 
   LUT2 #(
     .INIT(4'h7)) 
     \regs[14][31]_i_3 
@@ -88340,7 +88323,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[11][31]_i_4_n_0 ),
         .I5(\reg_waddr_o_reg[4] ),
         .O(rst_14));
-  (* SOFT_HLUTNM = "soft_lutpair866" *) 
+  (* SOFT_HLUTNM = "soft_lutpair865" *) 
   LUT2 #(
     .INIT(4'h7)) 
     \regs[15][31]_i_3 
@@ -88366,7 +88349,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[1][31]_i_4_n_0 ),
         .I5(\reg_waddr_o_reg[4] ),
         .O(rst_15));
-  (* SOFT_HLUTNM = "soft_lutpair858" *) 
+  (* SOFT_HLUTNM = "soft_lutpair857" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \regs[16][31]_i_3 
@@ -88383,14 +88366,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[17][31]_i_4_n_0 ),
         .I5(\reg_waddr_o_reg[0] ),
         .O(rst_16));
-  (* SOFT_HLUTNM = "soft_lutpair866" *) 
+  (* SOFT_HLUTNM = "soft_lutpair865" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \regs[17][31]_i_3 
        (.I0(\reg_waddr_o_reg[3] ),
         .I1(\reg_waddr_o_reg[1] ),
         .O(\regs[17][31]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair857" *) 
+  (* SOFT_HLUTNM = "soft_lutpair856" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \regs[17][31]_i_4 
@@ -88415,7 +88398,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I2(\u_regs/p_3_out ),
         .I3(\regs[19][31]_i_3_n_0 ),
         .O(rst_18));
-  (* SOFT_HLUTNM = "soft_lutpair767" *) 
+  (* SOFT_HLUTNM = "soft_lutpair766" *) 
   LUT5 #(
     .INIT(32'h00400000)) 
     \regs[19][31]_i_3 
@@ -88435,14 +88418,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[1][31]_i_4_n_0 ),
         .I5(\reg_waddr_o_reg[0] ),
         .O(E));
-  (* SOFT_HLUTNM = "soft_lutpair865" *) 
+  (* SOFT_HLUTNM = "soft_lutpair864" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \regs[1][31]_i_3 
        (.I0(\reg_waddr_o_reg[3] ),
         .I1(\reg_waddr_o_reg[4] ),
         .O(\regs[1][31]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair863" *) 
+  (* SOFT_HLUTNM = "soft_lutpair862" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \regs[1][31]_i_4 
@@ -88466,7 +88449,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I2(\u_regs/p_3_out ),
         .I3(\regs[20][31]_i_3_n_0 ),
         .O(rst_19));
-  (* SOFT_HLUTNM = "soft_lutpair772" *) 
+  (* SOFT_HLUTNM = "soft_lutpair771" *) 
   LUT5 #(
     .INIT(32'h00000020)) 
     \regs[20][31]_i_3 
@@ -88476,7 +88459,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\reg_waddr_o_reg[3] ),
         .I4(\reg_waddr_o_reg[1] ),
         .O(\regs[20][31]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair796" *) 
+  (* SOFT_HLUTNM = "soft_lutpair795" *) 
   LUT4 #(
     .INIT(16'hA808)) 
     \regs[21][31]_i_1 
@@ -88485,7 +88468,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I2(\u_regs/p_3_out ),
         .I3(\regs[21][31]_i_3_n_0 ),
         .O(rst_20));
-  (* SOFT_HLUTNM = "soft_lutpair770" *) 
+  (* SOFT_HLUTNM = "soft_lutpair769" *) 
   LUT5 #(
     .INIT(32'h00400000)) 
     \regs[21][31]_i_3 
@@ -88495,7 +88478,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\reg_waddr_o_reg[1] ),
         .I4(\reg_waddr_o_reg[4] ),
         .O(\regs[21][31]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair797" *) 
+  (* SOFT_HLUTNM = "soft_lutpair796" *) 
   LUT4 #(
     .INIT(16'hA808)) 
     \regs[22][31]_i_1 
@@ -88504,7 +88487,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I2(\u_regs/p_3_out ),
         .I3(\regs[22][31]_i_3_n_0 ),
         .O(rst_21));
-  (* SOFT_HLUTNM = "soft_lutpair772" *) 
+  (* SOFT_HLUTNM = "soft_lutpair771" *) 
   LUT5 #(
     .INIT(32'h00400000)) 
     \regs[22][31]_i_3 
@@ -88523,7 +88506,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\regs[23][31]_i_3_n_0 ),
         .I4(\reg_waddr_o_reg[3] ),
         .O(rst_22));
-  (* SOFT_HLUTNM = "soft_lutpair773" *) 
+  (* SOFT_HLUTNM = "soft_lutpair772" *) 
   LUT4 #(
     .INIT(16'h7FFF)) 
     \regs[23][31]_i_3 
@@ -88542,7 +88525,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[9][31]_i_4_n_0 ),
         .I5(\reg_waddr_o_reg[4] ),
         .O(rst_23));
-  (* SOFT_HLUTNM = "soft_lutpair862" *) 
+  (* SOFT_HLUTNM = "soft_lutpair861" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \regs[24][31]_i_3 
@@ -88557,7 +88540,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I2(\u_regs/p_3_out ),
         .I3(\regs[25][31]_i_3_n_0 ),
         .O(rst_24));
-  (* SOFT_HLUTNM = "soft_lutpair771" *) 
+  (* SOFT_HLUTNM = "soft_lutpair770" *) 
   LUT5 #(
     .INIT(32'h00400000)) 
     \regs[25][31]_i_3 
@@ -88567,7 +88550,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\reg_waddr_o_reg[1] ),
         .I4(\reg_waddr_o_reg[3] ),
         .O(\regs[25][31]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair810" *) 
+  (* SOFT_HLUTNM = "soft_lutpair809" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][0]_i_1 
@@ -88664,7 +88647,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[24]_2 [0]),
         .I4(\regs_reg[26][31] [0]),
         .O(\regs[26][0]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair789" *) 
+  (* SOFT_HLUTNM = "soft_lutpair788" *) 
   LUT4 #(
     .INIT(16'h02A2)) 
     \regs[26][0]_i_7 
@@ -88682,7 +88665,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep_0 ),
         .I4(\regs[26][0]_i_14_n_0 ),
         .O(\regs[26][0]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair815" *) 
+  (* SOFT_HLUTNM = "soft_lutpair814" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][10]_i_1 
@@ -88740,7 +88723,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(data3[10]),
         .I5(\qout_r[30]_i_14__0_n_0 ),
         .O(\regs[26][10]_i_16_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair782" *) 
+  (* SOFT_HLUTNM = "soft_lutpair781" *) 
   LUT3 #(
     .INIT(8'hEB)) 
     \regs[26][10]_i_17 
@@ -88768,7 +88751,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][10]_i_6_n_0 ),
         .I5(\regs[26][10]_i_7_n_0 ),
         .O(\qout_r_reg[14]_rep_0 [10]));
-  (* SOFT_HLUTNM = "soft_lutpair764" *) 
+  (* SOFT_HLUTNM = "soft_lutpair763" *) 
   LUT5 #(
     .INIT(32'hF8000000)) 
     \regs[26][10]_i_20 
@@ -88778,7 +88761,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[31]_0 [7]),
         .I4(\qout_r_reg[31]_0 [13]),
         .O(\regs[26][10]_i_20_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair743" *) 
+  (* SOFT_HLUTNM = "soft_lutpair742" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \regs[26][10]_i_21 
@@ -88786,7 +88769,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(data3[10]),
         .I2(\qout_r_reg[13]_0 ),
         .O(\regs[26][10]_i_21_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair743" *) 
+  (* SOFT_HLUTNM = "soft_lutpair742" *) 
   LUT5 #(
     .INIT(32'hEEAEEAAA)) 
     \regs[26][10]_i_26 
@@ -88826,7 +88809,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][10]_i_9_n_0 ),
         .I5(\regs[26][10]_i_14_n_0 ),
         .O(\regs[26][10]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair829" *) 
+  (* SOFT_HLUTNM = "soft_lutpair828" *) 
   LUT3 #(
     .INIT(8'h4F)) 
     \regs[26][10]_i_6 
@@ -88853,7 +88836,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][11]_i_3_0 ),
         .I5(\qout_r_reg[31]_0 [3]),
         .O(\regs[26][10]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair782" *) 
+  (* SOFT_HLUTNM = "soft_lutpair781" *) 
   LUT5 #(
     .INIT(32'hB020FFFF)) 
     \regs[26][10]_i_9 
@@ -88863,7 +88846,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(ie_op1_o[10]),
         .I4(\qout_r_reg[14]_rep_1 ),
         .O(\regs[26][10]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair815" *) 
+  (* SOFT_HLUTNM = "soft_lutpair814" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][11]_i_1 
@@ -88921,7 +88904,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(data3[11]),
         .I5(\qout_r[30]_i_14__0_n_0 ),
         .O(\regs[26][11]_i_16_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair781" *) 
+  (* SOFT_HLUTNM = "soft_lutpair780" *) 
   LUT3 #(
     .INIT(8'hEB)) 
     \regs[26][11]_i_17 
@@ -88929,7 +88912,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(ie_op2_o[11]),
         .I2(ie_op1_o[11]),
         .O(\regs[26][11]_i_17_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair837" *) 
+  (* SOFT_HLUTNM = "soft_lutpair836" *) 
   LUT3 #(
     .INIT(8'h1F)) 
     \regs[26][11]_i_18 
@@ -88957,7 +88940,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][11]_i_6_n_0 ),
         .I5(\regs[26][11]_i_7_n_0 ),
         .O(\qout_r_reg[14]_rep_0 [11]));
-  (* SOFT_HLUTNM = "soft_lutpair744" *) 
+  (* SOFT_HLUTNM = "soft_lutpair743" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \regs[26][11]_i_22 
@@ -88965,7 +88948,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(data3[11]),
         .I2(\qout_r_reg[13]_0 ),
         .O(\regs[26][11]_i_22_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair801" *) 
+  (* SOFT_HLUTNM = "soft_lutpair800" *) 
   LUT3 #(
     .INIT(8'h40)) 
     \regs[26][11]_i_27 
@@ -88973,7 +88956,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(\qout_r_reg[12]_rep__0_0 ),
         .I2(ie_op2_o[0]),
         .O(\qout_r_reg[13]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair744" *) 
+  (* SOFT_HLUTNM = "soft_lutpair743" *) 
   LUT5 #(
     .INIT(32'hEEAEEAAA)) 
     \regs[26][11]_i_28 
@@ -88993,7 +88976,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][30]_i_4_n_0 ),
         .I5(\qout_r[30]_i_4__0_n_0 ),
         .O(\regs[26][11]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair788" *) 
+  (* SOFT_HLUTNM = "soft_lutpair787" *) 
   LUT3 #(
     .INIT(8'h04)) 
     \regs[26][11]_i_30 
@@ -89021,7 +89004,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][11]_i_9_n_0 ),
         .I5(\regs[26][11]_i_14_n_0 ),
         .O(\regs[26][11]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair829" *) 
+  (* SOFT_HLUTNM = "soft_lutpair828" *) 
   LUT3 #(
     .INIT(8'h4F)) 
     \regs[26][11]_i_6 
@@ -89048,7 +89031,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r_reg[31]_0 [3]),
         .I5(\regs[26][11]_i_3_0 ),
         .O(\regs[26][11]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair781" *) 
+  (* SOFT_HLUTNM = "soft_lutpair780" *) 
   LUT5 #(
     .INIT(32'hB020FFFF)) 
     \regs[26][11]_i_9 
@@ -89058,7 +89041,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(ie_op1_o[11]),
         .I4(\qout_r_reg[14]_rep_1 ),
         .O(\regs[26][11]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair816" *) 
+  (* SOFT_HLUTNM = "soft_lutpair815" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][12]_i_1 
@@ -89076,7 +89059,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r_reg[13]_0 ),
         .I5(\regs[26][12]_i_22_n_0 ),
         .O(\regs[26][12]_i_10_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair798" *) 
+  (* SOFT_HLUTNM = "soft_lutpair797" *) 
   LUT4 #(
     .INIT(16'hA808)) 
     \regs[26][12]_i_11 
@@ -89085,7 +89068,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I2(\regs[26][7]_i_2_1 ),
         .I3(m0_data_o_wzx[28]),
         .O(\regs[26][12]_i_11_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair790" *) 
+  (* SOFT_HLUTNM = "soft_lutpair789" *) 
   LUT4 #(
     .INIT(16'hFFEF)) 
     \regs[26][12]_i_13 
@@ -89124,7 +89107,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(data3[12]),
         .I5(\qout_r[30]_i_14__0_n_0 ),
         .O(\regs[26][12]_i_16_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair780" *) 
+  (* SOFT_HLUTNM = "soft_lutpair779" *) 
   LUT3 #(
     .INIT(8'hEB)) 
     \regs[26][12]_i_17 
@@ -89132,7 +89115,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(ie_op2_o[12]),
         .I2(ie_op1_o[12]),
         .O(\qout_r_reg[12]_rep_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair792" *) 
+  (* SOFT_HLUTNM = "soft_lutpair791" *) 
   LUT4 #(
     .INIT(16'hE000)) 
     \regs[26][12]_i_18 
@@ -89201,7 +89184,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][12]_i_14_n_0 ),
         .I5(\qout_r[29]_i_14__0_n_0 ),
         .O(\regs[26][12]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair826" *) 
+  (* SOFT_HLUTNM = "soft_lutpair825" *) 
   LUT3 #(
     .INIT(8'h4F)) 
     \regs[26][12]_i_6 
@@ -89228,7 +89211,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r_reg[31]_0 [3]),
         .I5(\regs[26][12]_i_20_n_0 ),
         .O(\regs[26][12]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair780" *) 
+  (* SOFT_HLUTNM = "soft_lutpair779" *) 
   LUT5 #(
     .INIT(32'hB020FFFF)) 
     \regs[26][12]_i_9 
@@ -89238,7 +89221,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(ie_op1_o[12]),
         .I4(\qout_r_reg[14]_rep_1 ),
         .O(\regs[26][12]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair816" *) 
+  (* SOFT_HLUTNM = "soft_lutpair815" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][13]_i_1 
@@ -89256,7 +89239,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r_reg[13]_0 ),
         .I5(\regs[26][13]_i_22_n_0 ),
         .O(\regs[26][13]_i_10_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair790" *) 
+  (* SOFT_HLUTNM = "soft_lutpair789" *) 
   LUT4 #(
     .INIT(16'hFFEF)) 
     \regs[26][13]_i_12 
@@ -89275,7 +89258,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r_reg[13]_0 ),
         .I5(P[13]),
         .O(\regs[26][13]_i_14_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair742" *) 
+  (* SOFT_HLUTNM = "soft_lutpair741" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \regs[26][13]_i_16 
@@ -89292,7 +89275,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(data3[13]),
         .I5(\qout_r[30]_i_14__0_n_0 ),
         .O(\regs[26][13]_i_17_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair759" *) 
+  (* SOFT_HLUTNM = "soft_lutpair758" *) 
   LUT3 #(
     .INIT(8'hEB)) 
     \regs[26][13]_i_18 
@@ -89350,7 +89333,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][30]_i_4_n_0 ),
         .I5(\qout_r[30]_i_4__0_n_0 ),
         .O(\regs[26][13]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair750" *) 
+  (* SOFT_HLUTNM = "soft_lutpair749" *) 
   LUT4 #(
     .INIT(16'h8AAA)) 
     \regs[26][13]_i_30 
@@ -89369,7 +89352,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][13]_i_2_2 ),
         .I5(\qout_r[29]_i_14__0_n_0 ),
         .O(\regs[26][13]_i_4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair826" *) 
+  (* SOFT_HLUTNM = "soft_lutpair825" *) 
   LUT3 #(
     .INIT(8'h4F)) 
     \regs[26][13]_i_5 
@@ -89406,7 +89389,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r_reg[31]_0 [3]),
         .I5(\regs[26][13]_i_3_1 ),
         .O(\regs[26][13]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair759" *) 
+  (* SOFT_HLUTNM = "soft_lutpair758" *) 
   LUT5 #(
     .INIT(32'h20AAA2AA)) 
     \regs[26][13]_i_9 
@@ -89416,7 +89399,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep_0 ),
         .I4(ie_op1_o[13]),
         .O(\regs[26][13]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair817" *) 
+  (* SOFT_HLUTNM = "soft_lutpair816" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][14]_i_1 
@@ -89522,7 +89505,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][15]_i_4_0 ),
         .I5(\regs[26][14]_i_12_n_0 ),
         .O(\regs[26][14]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair805" *) 
+  (* SOFT_HLUTNM = "soft_lutpair804" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \regs[26][14]_i_8 
@@ -89530,7 +89513,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(data3[14]),
         .I2(\qout_r_reg[13]_0 ),
         .O(\regs[26][14]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair817" *) 
+  (* SOFT_HLUTNM = "soft_lutpair816" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][15]_i_1 
@@ -89548,7 +89531,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][15]_i_4_0 ),
         .I5(\regs[26][15]_i_23_n_0 ),
         .O(\regs[26][15]_i_10_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair742" *) 
+  (* SOFT_HLUTNM = "soft_lutpair741" *) 
   LUT5 #(
     .INIT(32'hAAAEAAAA)) 
     \regs[26][15]_i_11 
@@ -89558,7 +89541,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[14]_rep__0_n_0 ),
         .I4(m0_data_o_wzx[15]),
         .O(\regs[26][15]_i_11_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair809" *) 
+  (* SOFT_HLUTNM = "soft_lutpair808" *) 
   LUT3 #(
     .INIT(8'hFE)) 
     \regs[26][15]_i_12 
@@ -89606,7 +89589,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(data3[15]),
         .I5(\qout_r[30]_i_14__0_n_0 ),
         .O(\regs[26][15]_i_17_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair746" *) 
+  (* SOFT_HLUTNM = "soft_lutpair745" *) 
   LUT3 #(
     .INIT(8'hFE)) 
     \regs[26][15]_i_19 
@@ -89624,7 +89607,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r[30]_i_4__0_n_0 ),
         .I5(\regs[26][15]_i_7_n_0 ),
         .O(\qout_r_reg[14]_rep_0 [14]));
-  (* SOFT_HLUTNM = "soft_lutpair745" *) 
+  (* SOFT_HLUTNM = "soft_lutpair744" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \regs[26][15]_i_21 
@@ -89708,7 +89691,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(data3[15]),
         .I5(\qout_r_reg[14]_rep__0_n_0 ),
         .O(\regs[26][15]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair818" *) 
+  (* SOFT_HLUTNM = "soft_lutpair817" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][16]_i_1 
@@ -89765,7 +89748,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][16]_i_5_n_0 ),
         .I5(\regs[26][16]_i_6_n_0 ),
         .O(\qout_r_reg[14]_rep_0 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair794" *) 
+  (* SOFT_HLUTNM = "soft_lutpair793" *) 
   LUT2 #(
     .INIT(4'h7)) 
     \regs[26][16]_i_21 
@@ -89841,7 +89824,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r_reg[13]_rep__0_0 ),
         .I5(\regs[26][16]_i_5_0 ),
         .O(\regs[26][16]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair818" *) 
+  (* SOFT_HLUTNM = "soft_lutpair817" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][17]_i_1 
@@ -89849,7 +89832,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(\u_regs/p_3_out ),
         .I2(reg_wdata_o[17]),
         .O(\dm_reg_wdata_reg[31] [17]));
-  (* SOFT_HLUTNM = "soft_lutpair808" *) 
+  (* SOFT_HLUTNM = "soft_lutpair807" *) 
   LUT3 #(
     .INIT(8'h4F)) 
     \regs[26][17]_i_10 
@@ -89966,7 +89949,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(S[3]),
         .I5(\regs[26][17]_i_16_n_0 ),
         .O(\regs[26][17]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair807" *) 
+  (* SOFT_HLUTNM = "soft_lutpair806" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \regs[26][17]_i_9 
@@ -89974,7 +89957,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(data3[17]),
         .I2(\qout_r_reg[13]_0 ),
         .O(\regs[26][17]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair819" *) 
+  (* SOFT_HLUTNM = "soft_lutpair818" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][18]_i_1 
@@ -89982,7 +89965,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(\u_regs/p_3_out ),
         .I2(reg_wdata_o[18]),
         .O(\dm_reg_wdata_reg[31] [18]));
-  (* SOFT_HLUTNM = "soft_lutpair755" *) 
+  (* SOFT_HLUTNM = "soft_lutpair754" *) 
   LUT5 #(
     .INIT(32'h1555FFFF)) 
     \regs[26][18]_i_12 
@@ -90042,7 +90025,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(S[3]),
         .I5(\regs[26][18]_i_12_n_0 ),
         .O(\regs[26][18]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair809" *) 
+  (* SOFT_HLUTNM = "soft_lutpair808" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \regs[26][18]_i_8 
@@ -90060,7 +90043,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][18]_i_5_0 ),
         .I5(\qout_r_reg[13]_rep__0_0 ),
         .O(\regs[26][18]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair819" *) 
+  (* SOFT_HLUTNM = "soft_lutpair818" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][19]_i_1 
@@ -90075,7 +90058,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(\qout_r_reg[12]_2 ),
         .I2(\qout_r_reg[14]_rep__0_n_0 ),
         .O(\regs[26][19]_i_11_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair758" *) 
+  (* SOFT_HLUTNM = "soft_lutpair757" *) 
   LUT5 #(
     .INIT(32'h20AAA2AA)) 
     \regs[26][19]_i_13 
@@ -90085,7 +90068,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[13]_rep__0_0 ),
         .I4(ie_op1_o[19]),
         .O(\regs[26][19]_i_13_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair806" *) 
+  (* SOFT_HLUTNM = "soft_lutpair805" *) 
   LUT3 #(
     .INIT(8'h4F)) 
     \regs[26][19]_i_15 
@@ -90123,7 +90106,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r[30]_i_4__0_n_0 ),
         .I5(\regs[26][19]_i_7_n_0 ),
         .O(\qout_r_reg[14]_rep_0 [17]));
-  (* SOFT_HLUTNM = "soft_lutpair758" *) 
+  (* SOFT_HLUTNM = "soft_lutpair757" *) 
   LUT3 #(
     .INIT(8'hEB)) 
     \regs[26][19]_i_26 
@@ -90199,7 +90182,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(data3[19]),
         .I5(\qout_r_reg[14]_rep_1 ),
         .O(\regs[26][19]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair810" *) 
+  (* SOFT_HLUTNM = "soft_lutpair809" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][1]_i_1 
@@ -90335,7 +90318,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[24]_2 [1]),
         .I4(\regs_reg[26][31] [1]),
         .O(\regs[26][1]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair762" *) 
+  (* SOFT_HLUTNM = "soft_lutpair761" *) 
   LUT5 #(
     .INIT(32'hFFFEFFFF)) 
     \regs[26][1]_i_7 
@@ -90355,7 +90338,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r_reg[31]_0 [4]),
         .I5(\qout_r_reg[31]_0 [5]),
         .O(\regs[26][1]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair820" *) 
+  (* SOFT_HLUTNM = "soft_lutpair819" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][20]_i_1 
@@ -90383,7 +90366,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r[30]_i_14__0_n_0 ),
         .I5(\regs[26][26]_i_12_n_0 ),
         .O(\regs[26][20]_i_12_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair784" *) 
+  (* SOFT_HLUTNM = "soft_lutpair783" *) 
   LUT4 #(
     .INIT(16'hCC80)) 
     \regs[26][20]_i_13 
@@ -90461,7 +90444,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\regs[26][20]_i_3_0 ),
         .I4(\regs[26][20]_i_15_n_0 ),
         .O(\regs[26][20]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair805" *) 
+  (* SOFT_HLUTNM = "soft_lutpair804" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \regs[26][20]_i_8 
@@ -90469,7 +90452,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(data3[20]),
         .I2(\qout_r_reg[13]_0 ),
         .O(\regs[26][20]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair806" *) 
+  (* SOFT_HLUTNM = "soft_lutpair805" *) 
   LUT3 #(
     .INIT(8'h4F)) 
     \regs[26][20]_i_9 
@@ -90477,7 +90460,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(\qout_r[24]_i_12__0_n_0 ),
         .I2(\qout_r[30]_i_14__0_n_0 ),
         .O(\regs[26][20]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair820" *) 
+  (* SOFT_HLUTNM = "soft_lutpair819" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][21]_i_1 
@@ -90485,7 +90468,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(\u_regs/p_3_out ),
         .I2(reg_wdata_o[21]),
         .O(\dm_reg_wdata_reg[31] [21]));
-  (* SOFT_HLUTNM = "soft_lutpair804" *) 
+  (* SOFT_HLUTNM = "soft_lutpair803" *) 
   LUT3 #(
     .INIT(8'h4F)) 
     \regs[26][21]_i_10 
@@ -90592,7 +90575,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[24]_2 [21]),
         .I4(\regs_reg[26][31] [21]),
         .O(\regs[26][21]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair828" *) 
+  (* SOFT_HLUTNM = "soft_lutpair827" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \regs[26][21]_i_9 
@@ -90600,7 +90583,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(data3[21]),
         .I2(\qout_r_reg[13]_0 ),
         .O(\regs[26][21]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair821" *) 
+  (* SOFT_HLUTNM = "soft_lutpair820" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][22]_i_1 
@@ -90608,7 +90591,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(\u_regs/p_3_out ),
         .I2(reg_wdata_o[22]),
         .O(\dm_reg_wdata_reg[31] [22]));
-  (* SOFT_HLUTNM = "soft_lutpair802" *) 
+  (* SOFT_HLUTNM = "soft_lutpair801" *) 
   LUT3 #(
     .INIT(8'h4F)) 
     \regs[26][22]_i_10 
@@ -90646,7 +90629,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(data3[22]),
         .I5(\qout_r[30]_i_14__0_n_0 ),
         .O(\regs[26][22]_i_14_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair749" *) 
+  (* SOFT_HLUTNM = "soft_lutpair748" *) 
   LUT5 #(
     .INIT(32'h010FFFFF)) 
     \regs[26][22]_i_15 
@@ -90734,7 +90717,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\regs[26][22]_i_3_0 ),
         .I4(\regs[26][22]_i_17_n_0 ),
         .O(\regs[26][22]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair828" *) 
+  (* SOFT_HLUTNM = "soft_lutpair827" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \regs[26][22]_i_9 
@@ -90742,7 +90725,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(data3[22]),
         .I2(\qout_r_reg[13]_0 ),
         .O(\regs[26][22]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair821" *) 
+  (* SOFT_HLUTNM = "soft_lutpair820" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][23]_i_1 
@@ -90760,7 +90743,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r_reg[31]_0 [5]),
         .I5(\qout_r_reg[31]_0 [7]),
         .O(\regs[26][23]_i_10_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair791" *) 
+  (* SOFT_HLUTNM = "soft_lutpair790" *) 
   LUT4 #(
     .INIT(16'h0001)) 
     \regs[26][23]_i_11 
@@ -90829,7 +90812,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][24]_i_10_n_0 ),
         .I5(\regs[26][23]_i_3_0 ),
         .O(\regs[26][23]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair832" *) 
+  (* SOFT_HLUTNM = "soft_lutpair831" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \regs[26][23]_i_8 
@@ -90847,7 +90830,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][23]_i_16_n_0 ),
         .I5(\qout_r[24]_i_12__0_n_0 ),
         .O(\regs[26][23]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair822" *) 
+  (* SOFT_HLUTNM = "soft_lutpair821" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][24]_i_1 
@@ -90855,7 +90838,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(\u_regs/p_3_out ),
         .I2(reg_wdata_o[24]),
         .O(\dm_reg_wdata_reg[31] [24]));
-  (* SOFT_HLUTNM = "soft_lutpair803" *) 
+  (* SOFT_HLUTNM = "soft_lutpair802" *) 
   LUT3 #(
     .INIT(8'hA8)) 
     \regs[26][24]_i_10 
@@ -90913,7 +90896,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r_reg[31]_0 [3]),
         .I5(\qout_r[24]_i_33_n_0 ),
         .O(\regs[26][24]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair834" *) 
+  (* SOFT_HLUTNM = "soft_lutpair833" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \regs[26][24]_i_7 
@@ -90931,7 +90914,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r[24]_i_13__0_n_0 ),
         .I5(\qout_r[24]_i_12__0_n_0 ),
         .O(\regs[26][24]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair822" *) 
+  (* SOFT_HLUTNM = "soft_lutpair821" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][25]_i_1 
@@ -90949,7 +90932,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r_reg[31]_0 [4]),
         .I5(\qout_r[24]_i_47_n_0 ),
         .O(\regs[26][25]_i_10_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair747" *) 
+  (* SOFT_HLUTNM = "soft_lutpair746" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \regs[26][25]_i_11 
@@ -91026,7 +91009,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][26]_i_20_n_0 ),
         .I5(\regs[26][25]_i_12_n_0 ),
         .O(\regs[26][25]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair834" *) 
+  (* SOFT_HLUTNM = "soft_lutpair833" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \regs[26][25]_i_7 
@@ -91044,7 +91027,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][25]_i_16_n_0 ),
         .I5(\qout_r[24]_i_12__0_n_0 ),
         .O(\regs[26][25]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair823" *) 
+  (* SOFT_HLUTNM = "soft_lutpair822" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][26]_i_1 
@@ -91052,7 +91035,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(\u_regs/p_3_out ),
         .I2(reg_wdata_o[26]),
         .O(\dm_reg_wdata_reg[31] [26]));
-  (* SOFT_HLUTNM = "soft_lutpair799" *) 
+  (* SOFT_HLUTNM = "soft_lutpair798" *) 
   LUT3 #(
     .INIT(8'h40)) 
     \regs[26][26]_i_10 
@@ -91100,7 +91083,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(data3[26]),
         .I5(\qout_r[30]_i_14__0_n_0 ),
         .O(\regs[26][26]_i_16_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair765" *) 
+  (* SOFT_HLUTNM = "soft_lutpair764" *) 
   LUT3 #(
     .INIT(8'hEB)) 
     \regs[26][26]_i_17 
@@ -91138,7 +91121,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][26]_i_5_n_0 ),
         .I5(\regs[26][26]_i_6_n_0 ),
         .O(\qout_r_reg[14]_rep_0 [20]));
-  (* SOFT_HLUTNM = "soft_lutpair749" *) 
+  (* SOFT_HLUTNM = "soft_lutpair748" *) 
   LUT5 #(
     .INIT(32'h0F1F1F1F)) 
     \regs[26][26]_i_20 
@@ -91148,7 +91131,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[31]_0 [5]),
         .I4(\qout_r_reg[31]_0 [4]),
         .O(\regs[26][26]_i_20_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair752" *) 
+  (* SOFT_HLUTNM = "soft_lutpair751" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \regs[26][26]_i_22 
@@ -91221,7 +91204,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r_reg[31]_0 [3]),
         .I5(\regs[26][27]_i_12_n_0 ),
         .O(\regs[26][26]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair765" *) 
+  (* SOFT_HLUTNM = "soft_lutpair764" *) 
   LUT5 #(
     .INIT(32'hB020FFFF)) 
     \regs[26][26]_i_8 
@@ -91241,7 +91224,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(data3[26]),
         .I5(\qout_r_reg[14]_rep__0_n_0 ),
         .O(\regs[26][26]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair823" *) 
+  (* SOFT_HLUTNM = "soft_lutpair822" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][27]_i_1 
@@ -91349,7 +91332,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(S[3]),
         .I5(\regs[26][27]_i_13_n_0 ),
         .O(\regs[26][27]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair832" *) 
+  (* SOFT_HLUTNM = "soft_lutpair831" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \regs[26][27]_i_8 
@@ -91357,7 +91340,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(data3[27]),
         .I2(\qout_r_reg[13]_0 ),
         .O(\regs[26][27]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair824" *) 
+  (* SOFT_HLUTNM = "soft_lutpair823" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][28]_i_1 
@@ -91414,7 +91397,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][28]_i_5_n_0 ),
         .I5(\regs_reg[26][28] ),
         .O(\qout_r_reg[14]_rep_0 [21]));
-  (* SOFT_HLUTNM = "soft_lutpair830" *) 
+  (* SOFT_HLUTNM = "soft_lutpair829" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][28]_i_20 
@@ -91470,7 +91453,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r_reg[13]_0 ),
         .I5(\regs[26][31]_i_17_0 [0]),
         .O(\regs[26][28]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair824" *) 
+  (* SOFT_HLUTNM = "soft_lutpair823" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][29]_i_1 
@@ -91517,7 +91500,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r_reg[13]_0 ),
         .I5(\regs[26][31]_i_17_0 [1]),
         .O(\regs[26][29]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair811" *) 
+  (* SOFT_HLUTNM = "soft_lutpair810" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][2]_i_1 
@@ -91525,7 +91508,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(\u_regs/p_3_out ),
         .I2(reg_wdata_o[2]),
         .O(\dm_reg_wdata_reg[31] [2]));
-  (* SOFT_HLUTNM = "soft_lutpair761" *) 
+  (* SOFT_HLUTNM = "soft_lutpair760" *) 
   LUT5 #(
     .INIT(32'h20AAA2AA)) 
     \regs[26][2]_i_10 
@@ -91555,7 +91538,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(m0_data_o_wzx[2]),
         .I5(\regs[26][2]_i_23_n_0 ),
         .O(\regs[26][2]_i_12_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair741" *) 
+  (* SOFT_HLUTNM = "soft_lutpair740" *) 
   LUT5 #(
     .INIT(32'h17D4D417)) 
     \regs[26][2]_i_13 
@@ -91605,7 +91588,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r[30]_i_4__0_n_0 ),
         .I5(\regs[26][2]_i_7_n_0 ),
         .O(\qout_r_reg[14]_rep_0 [2]));
-  (* SOFT_HLUTNM = "soft_lutpair755" *) 
+  (* SOFT_HLUTNM = "soft_lutpair754" *) 
   LUT5 #(
     .INIT(32'h80000000)) 
     \regs[26][2]_i_20 
@@ -91690,7 +91673,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\regs_reg[26][31] [2]),
         .I4(\regs[26][2]_i_18_n_0 ),
         .O(\regs[26][2]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair761" *) 
+  (* SOFT_HLUTNM = "soft_lutpair760" *) 
   LUT3 #(
     .INIT(8'hEB)) 
     \regs[26][2]_i_9 
@@ -91698,7 +91681,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(ie_op2_o[2]),
         .I2(ie_op1_o[2]),
         .O(\qout_r_reg[12]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair825" *) 
+  (* SOFT_HLUTNM = "soft_lutpair824" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][30]_i_1 
@@ -91756,7 +91739,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r_reg[31]_0 [3]),
         .I5(\qout_r[29]_i_35_n_0 ),
         .O(\regs[26][30]_i_16_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair792" *) 
+  (* SOFT_HLUTNM = "soft_lutpair791" *) 
   LUT4 #(
     .INIT(16'hAAA8)) 
     \regs[26][30]_i_17 
@@ -91765,7 +91748,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I2(\qout_r_reg[31]_0 [7]),
         .I3(\qout_r_reg[31]_0 [6]),
         .O(\regs[26][30]_i_17_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair740" *) 
+  (* SOFT_HLUTNM = "soft_lutpair739" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \regs[26][30]_i_18 
@@ -91858,7 +91841,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r[29]_i_14__0_n_0 ),
         .I5(\regs[26][31]_i_19_n_0 ),
         .O(\regs[26][31]_i_12_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair757" *) 
+  (* SOFT_HLUTNM = "soft_lutpair756" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \regs[26][31]_i_13 
@@ -91873,7 +91856,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
        (.I0(\qout_r_reg[31]_0 [2]),
         .I1(\qout_r_reg[12]_rep__0_0 ),
         .O(\qout_r_reg[13]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair802" *) 
+  (* SOFT_HLUTNM = "soft_lutpair801" *) 
   LUT3 #(
     .INIT(8'h4F)) 
     \regs[26][31]_i_17 
@@ -91901,7 +91884,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r[30]_i_14__0_n_0 ),
         .I5(\regs[26][26]_i_12_n_0 ),
         .O(\regs[26][31]_i_19_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair825" *) 
+  (* SOFT_HLUTNM = "soft_lutpair824" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][31]_i_2 
@@ -91949,7 +91932,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r_reg[12]_rep__0_0 ),
         .I5(\regs[26][31]_i_18_0 ),
         .O(\regs[26][31]_i_27_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair830" *) 
+  (* SOFT_HLUTNM = "soft_lutpair829" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][31]_i_28 
@@ -91957,7 +91940,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(\qout_r_reg[31]_0 [13]),
         .I2(data3[31]),
         .O(\regs[26][31]_i_28_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair745" *) 
+  (* SOFT_HLUTNM = "soft_lutpair744" *) 
   LUT5 #(
     .INIT(32'h88888880)) 
     \regs[26][31]_i_31 
@@ -91987,14 +91970,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\reg_waddr_o_reg[1] ),
         .I5(\reg_waddr_o_reg[3] ),
         .O(\u_regs/p_3_out ));
-  (* SOFT_HLUTNM = "soft_lutpair858" *) 
+  (* SOFT_HLUTNM = "soft_lutpair857" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \regs[26][31]_i_5 
        (.I0(\reg_waddr_o_reg[0] ),
         .I1(\reg_waddr_o_reg[3] ),
         .O(\regs[26][31]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair867" *) 
+  (* SOFT_HLUTNM = "soft_lutpair866" *) 
   LUT2 #(
     .INIT(4'h7)) 
     \regs[26][31]_i_6 
@@ -92020,7 +92003,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r[30]_i_4__0_n_0 ),
         .I5(\regs[26][31]_i_12_n_0 ),
         .O(ex_reg_wdata_o[31]));
-  (* SOFT_HLUTNM = "soft_lutpair811" *) 
+  (* SOFT_HLUTNM = "soft_lutpair810" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][3]_i_1 
@@ -92028,7 +92011,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(\u_regs/p_3_out ),
         .I2(reg_wdata_o[3]),
         .O(\dm_reg_wdata_reg[31] [3]));
-  (* SOFT_HLUTNM = "soft_lutpair760" *) 
+  (* SOFT_HLUTNM = "soft_lutpair759" *) 
   LUT5 #(
     .INIT(32'h20AAA2AA)) 
     \regs[26][3]_i_10 
@@ -92108,7 +92091,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r_reg[31]_0 [3]),
         .I5(\qout_r_reg[31]_0 [4]),
         .O(\qout_r_reg[22]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair800" *) 
+  (* SOFT_HLUTNM = "soft_lutpair799" *) 
   LUT4 #(
     .INIT(16'hFFBF)) 
     \regs[26][3]_i_21 
@@ -92167,7 +92150,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][3]_i_16_n_0 ),
         .I5(\qout_r[29]_i_14__0_n_0 ),
         .O(\regs[26][3]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair833" *) 
+  (* SOFT_HLUTNM = "soft_lutpair832" *) 
   LUT3 #(
     .INIT(8'h4F)) 
     \regs[26][3]_i_6 
@@ -92184,7 +92167,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[24]_2 [3]),
         .I4(\regs_reg[26][31] [3]),
         .O(\regs[26][3]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair760" *) 
+  (* SOFT_HLUTNM = "soft_lutpair759" *) 
   LUT3 #(
     .INIT(8'hEB)) 
     \regs[26][3]_i_9 
@@ -92192,7 +92175,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(ie_op2_o[3]),
         .I2(ie_op1_o[3]),
         .O(\qout_r_reg[12]_3 ));
-  (* SOFT_HLUTNM = "soft_lutpair812" *) 
+  (* SOFT_HLUTNM = "soft_lutpair811" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][4]_i_1 
@@ -92200,7 +92183,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(\u_regs/p_3_out ),
         .I2(reg_wdata_o[4]),
         .O(\dm_reg_wdata_reg[31] [4]));
-  (* SOFT_HLUTNM = "soft_lutpair748" *) 
+  (* SOFT_HLUTNM = "soft_lutpair747" *) 
   LUT5 #(
     .INIT(32'h088CCCCC)) 
     \regs[26][4]_i_10 
@@ -92280,7 +92263,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r[30]_i_4__0_n_0 ),
         .I5(\regs[26][4]_i_7_n_0 ),
         .O(\qout_r_reg[14]_rep_0 [4]));
-  (* SOFT_HLUTNM = "soft_lutpair803" *) 
+  (* SOFT_HLUTNM = "soft_lutpair802" *) 
   LUT3 #(
     .INIT(8'h80)) 
     \regs[26][4]_i_21 
@@ -92288,7 +92271,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(\qout_r_reg[31]_0 [13]),
         .I2(\qout_r_reg[31]_0 [6]),
         .O(\regs[26][4]_i_21_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair801" *) 
+  (* SOFT_HLUTNM = "soft_lutpair800" *) 
   LUT4 #(
     .INIT(16'h0008)) 
     \regs[26][4]_i_23 
@@ -92337,7 +92320,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][4]_i_16_n_0 ),
         .I5(\qout_r[29]_i_14__0_n_0 ),
         .O(\regs[26][4]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair833" *) 
+  (* SOFT_HLUTNM = "soft_lutpair832" *) 
   LUT3 #(
     .INIT(8'h4F)) 
     \regs[26][4]_i_6 
@@ -92364,7 +92347,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][4]_i_21_n_0 ),
         .I5(\regs[26][4]_i_3_2 ),
         .O(\regs[26][4]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair748" *) 
+  (* SOFT_HLUTNM = "soft_lutpair747" *) 
   LUT3 #(
     .INIT(8'hEB)) 
     \regs[26][4]_i_9 
@@ -92372,7 +92355,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(ie_op2_o[4]),
         .I2(ie_op1_o[4]),
         .O(\qout_r_reg[12]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair812" *) 
+  (* SOFT_HLUTNM = "soft_lutpair811" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][5]_i_1 
@@ -92497,7 +92480,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\regs[26][5]_i_2_1 ),
         .I4(\qout_r[29]_i_14__0_n_0 ),
         .O(\regs[26][5]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair831" *) 
+  (* SOFT_HLUTNM = "soft_lutpair830" *) 
   LUT3 #(
     .INIT(8'h4F)) 
     \regs[26][5]_i_6 
@@ -92524,7 +92507,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(ie_op2_o[5]),
         .I5(\qout_r_reg[31]_0 [2]),
         .O(\regs[26][5]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair813" *) 
+  (* SOFT_HLUTNM = "soft_lutpair812" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][6]_i_1 
@@ -92582,7 +92565,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(data3[6]),
         .I5(\qout_r[30]_i_14__0_n_0 ),
         .O(\regs[26][6]_i_16_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair762" *) 
+  (* SOFT_HLUTNM = "soft_lutpair761" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \regs[26][6]_i_17 
@@ -92686,7 +92669,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[31]_0 [2]),
         .I4(ie_op1_o[6]),
         .O(\regs[26][6]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair813" *) 
+  (* SOFT_HLUTNM = "soft_lutpair812" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][7]_i_1 
@@ -92784,7 +92767,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r[30]_i_4__0_n_0 ),
         .I5(\regs[26][7]_i_6_n_0 ),
         .O(\qout_r_reg[14]_rep_0 [7]));
-  (* SOFT_HLUTNM = "soft_lutpair784" *) 
+  (* SOFT_HLUTNM = "soft_lutpair783" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \regs[26][7]_i_20 
@@ -92793,7 +92776,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I2(\qout_r_reg[31]_0 [7]),
         .I3(\qout_r_reg[31]_0 [6]),
         .O(\regs[26][7]_i_20_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair791" *) 
+  (* SOFT_HLUTNM = "soft_lutpair790" *) 
   LUT3 #(
     .INIT(8'h01)) 
     \regs[26][7]_i_21 
@@ -92801,7 +92784,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(\qout_r_reg[31]_0 [4]),
         .I2(\qout_r_reg[31]_0 [5]),
         .O(\regs[26][7]_i_21_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair740" *) 
+  (* SOFT_HLUTNM = "soft_lutpair739" *) 
   LUT5 #(
     .INIT(32'hFFFFFF47)) 
     \regs[26][7]_i_23 
@@ -92831,7 +92814,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\reg_wdata_o_reg[3] [1]),
         .I5(m0_data_o_wzx[31]),
         .O(\regs[26][7]_i_26_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair741" *) 
+  (* SOFT_HLUTNM = "soft_lutpair740" *) 
   LUT4 #(
     .INIT(16'h7887)) 
     \regs[26][7]_i_27 
@@ -92916,7 +92899,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[31]_0 [2]),
         .I4(ie_op1_o[7]),
         .O(\regs[26][7]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair789" *) 
+  (* SOFT_HLUTNM = "soft_lutpair788" *) 
   LUT3 #(
     .INIT(8'h04)) 
     \regs[26][7]_i_9 
@@ -92924,7 +92907,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I1(\qout_r_reg[12]_rep__0_0 ),
         .I2(\qout_r_reg[31]_0 [3]),
         .O(\regs[26][7]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair814" *) 
+  (* SOFT_HLUTNM = "soft_lutpair813" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][8]_i_1 
@@ -93060,7 +93043,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(data3[8]),
         .I5(\qout_r_reg[14]_rep_1 ),
         .O(\regs[26][8]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair814" *) 
+  (* SOFT_HLUTNM = "soft_lutpair813" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][9]_i_1 
@@ -93195,7 +93178,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[26][9]_i_10_n_0 ),
         .I5(\regs[26][9]_i_14_n_0 ),
         .O(\regs[26][9]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair831" *) 
+  (* SOFT_HLUTNM = "soft_lutpair830" *) 
   LUT3 #(
     .INIT(8'h4F)) 
     \regs[26][9]_i_6 
@@ -93220,7 +93203,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I2(\u_regs/p_3_out ),
         .I3(\regs[27][31]_i_3_n_0 ),
         .O(rst_26));
-  (* SOFT_HLUTNM = "soft_lutpair768" *) 
+  (* SOFT_HLUTNM = "soft_lutpair767" *) 
   LUT5 #(
     .INIT(32'h40000000)) 
     \regs[27][31]_i_3 
@@ -93238,7 +93221,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I2(\u_regs/p_3_out ),
         .I3(\regs[28][31]_i_3_n_0 ),
         .O(rst_27));
-  (* SOFT_HLUTNM = "soft_lutpair766" *) 
+  (* SOFT_HLUTNM = "soft_lutpair765" *) 
   LUT5 #(
     .INIT(32'h00400000)) 
     \regs[28][31]_i_3 
@@ -93258,7 +93241,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[29][31]_i_3_n_0 ),
         .I5(\reg_waddr_o_reg[1] ),
         .O(rst_28));
-  (* SOFT_HLUTNM = "soft_lutpair864" *) 
+  (* SOFT_HLUTNM = "soft_lutpair863" *) 
   LUT2 #(
     .INIT(4'h7)) 
     \regs[29][31]_i_3 
@@ -93273,7 +93256,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I2(\u_regs/p_3_out ),
         .I3(\regs[2][31]_i_3_n_0 ),
         .O(rst_1));
-  (* SOFT_HLUTNM = "soft_lutpair768" *) 
+  (* SOFT_HLUTNM = "soft_lutpair767" *) 
   LUT5 #(
     .INIT(32'h00000002)) 
     \regs[2][31]_i_3 
@@ -93310,7 +93293,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I2(\u_regs/p_3_out ),
         .I3(\regs[3][31]_i_3_n_0 ),
         .O(rst_2));
-  (* SOFT_HLUTNM = "soft_lutpair769" *) 
+  (* SOFT_HLUTNM = "soft_lutpair768" *) 
   LUT5 #(
     .INIT(32'h00000020)) 
     \regs[3][31]_i_3 
@@ -93328,7 +93311,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I2(\u_regs/p_3_out ),
         .I3(\regs[4][31]_i_3_n_0 ),
         .O(rst_3));
-  (* SOFT_HLUTNM = "soft_lutpair771" *) 
+  (* SOFT_HLUTNM = "soft_lutpair770" *) 
   LUT5 #(
     .INIT(32'h00000002)) 
     \regs[4][31]_i_3 
@@ -93346,7 +93329,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I2(\u_regs/p_3_out ),
         .I3(\regs[5][31]_i_3_n_0 ),
         .O(rst_4));
-  (* SOFT_HLUTNM = "soft_lutpair770" *) 
+  (* SOFT_HLUTNM = "soft_lutpair769" *) 
   LUT5 #(
     .INIT(32'h00000020)) 
     \regs[5][31]_i_3 
@@ -93364,7 +93347,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I2(\u_regs/p_3_out ),
         .I3(\regs[6][31]_i_3_n_0 ),
         .O(rst_5));
-  (* SOFT_HLUTNM = "soft_lutpair767" *) 
+  (* SOFT_HLUTNM = "soft_lutpair766" *) 
   LUT5 #(
     .INIT(32'h00000020)) 
     \regs[6][31]_i_3 
@@ -93374,7 +93357,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\reg_waddr_o_reg[3] ),
         .I4(\reg_waddr_o_reg[4] ),
         .O(\regs[6][31]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair786" *) 
+  (* SOFT_HLUTNM = "soft_lutpair785" *) 
   LUT4 #(
     .INIT(16'hA808)) 
     \regs[7][31]_i_1 
@@ -93383,7 +93366,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I2(\u_regs/p_3_out ),
         .I3(\regs[7][31]_i_3_n_0 ),
         .O(rst_6));
-  (* SOFT_HLUTNM = "soft_lutpair769" *) 
+  (* SOFT_HLUTNM = "soft_lutpair768" *) 
   LUT5 #(
     .INIT(32'h00400000)) 
     \regs[7][31]_i_3 
@@ -93403,7 +93386,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[1][31]_i_4_n_0 ),
         .I5(\reg_waddr_o_reg[3] ),
         .O(rst_7));
-  (* SOFT_HLUTNM = "soft_lutpair864" *) 
+  (* SOFT_HLUTNM = "soft_lutpair863" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \regs[8][31]_i_3 
@@ -93429,14 +93412,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\regs[9][31]_i_4_n_0 ),
         .I5(\reg_waddr_o_reg[0] ),
         .O(rst_8));
-  (* SOFT_HLUTNM = "soft_lutpair867" *) 
+  (* SOFT_HLUTNM = "soft_lutpair866" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \regs[9][31]_i_3 
        (.I0(\reg_waddr_o_reg[1] ),
         .I1(\reg_waddr_o_reg[4] ),
         .O(\regs[9][31]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair857" *) 
+  (* SOFT_HLUTNM = "soft_lutpair856" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \regs[9][31]_i_4 
@@ -93534,7 +93517,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[0]_0 ),
         .I4(\qout_r_reg[12]_2 ),
         .O(\rs1_data[31]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair794" *) 
+  (* SOFT_HLUTNM = "soft_lutpair793" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \rs1_data[31]_i_4 
@@ -93543,7 +93526,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I2(\qout_r_reg[31]_0 [14]),
         .I3(\qout_r_reg[31]_0 [13]),
         .O(\rs1_data[31]_i_4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair793" *) 
+  (* SOFT_HLUTNM = "soft_lutpair792" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \rs1_data[31]_i_5 
@@ -93660,7 +93643,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I2(m0_data_o_wzx[15]),
         .I3(\spi_ctrl[15]_i_9_n_0 ),
         .O(\spi_ctrl[15]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair776" *) 
+  (* SOFT_HLUTNM = "soft_lutpair775" *) 
   LUT4 #(
     .INIT(16'h6006)) 
     \spi_ctrl[15]_i_9 
@@ -94030,14 +94013,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r_reg[13]_0 ),
         .I5(mul_temp_1),
         .O(\qout_r_reg[31]_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair838" *) 
+  (* SOFT_HLUTNM = "soft_lutpair837" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \spi_ctrl[31]_i_40 
        (.I0(\qout_r_reg[2]_0 ),
         .I1(data3[29]),
         .O(\spi_ctrl[31]_i_40_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair860" *) 
+  (* SOFT_HLUTNM = "soft_lutpair859" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \spi_ctrl[31]_i_42 
@@ -94050,7 +94033,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
        (.I0(\qout_r_reg[2]_0 ),
         .I1(data3[30]),
         .O(\spi_ctrl[31]_i_44_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair754" *) 
+  (* SOFT_HLUTNM = "soft_lutpair753" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \spi_ctrl[31]_i_46 
@@ -94102,7 +94085,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r_reg[31]_0 [0]),
         .I5(\qout_r_reg[13]_rep__0_0 ),
         .O(\qout_r_reg[12]_rep__1_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair776" *) 
+  (* SOFT_HLUTNM = "soft_lutpair775" *) 
   LUT5 #(
     .INIT(32'h54151554)) 
     \spi_ctrl[6]_i_6 
@@ -94166,7 +94149,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I3(\qout_r_reg[2]_0 ),
         .I4(\gpio_ctrl[31]_i_13 ),
         .O(m0_addr_i_zb[1]));
-  (* SOFT_HLUTNM = "soft_lutpair763" *) 
+  (* SOFT_HLUTNM = "soft_lutpair762" *) 
   LUT5 #(
     .INIT(32'h0000FE10)) 
     \state[3]_i_4 
@@ -94196,7 +94179,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_3
         .I4(\qout_r_reg[2]_0 ),
         .I5(\gpio_ctrl[31]_i_13 ),
         .O(m0_addr_i_zb[3]));
-  (* SOFT_HLUTNM = "soft_lutpair859" *) 
+  (* SOFT_HLUTNM = "soft_lutpair858" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \uart_ctrl[31]_i_27 
@@ -94926,7 +94909,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I4(ie_op2_o[1]),
         .I5(\qout_r_reg[7]_0 ),
         .O(\qout_r[14]_i_41_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair878" *) 
+  (* SOFT_HLUTNM = "soft_lutpair877" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \qout_r[17]_i_14__1 
@@ -94990,7 +94973,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
        (.I0(ie_op1_o[1]),
         .I1(ie_op2_o[1]),
         .O(\qout_r_reg[1]_9 ));
-  (* SOFT_HLUTNM = "soft_lutpair879" *) 
+  (* SOFT_HLUTNM = "soft_lutpair878" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \qout_r[21]_i_14__1 
@@ -94998,7 +94981,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I1(ie_op2_o[0]),
         .I2(\regs[26][22]_i_23_n_0 ),
         .O(\qout_r_reg[0]_4 ));
-  (* SOFT_HLUTNM = "soft_lutpair879" *) 
+  (* SOFT_HLUTNM = "soft_lutpair878" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \qout_r[22]_i_13__1 
@@ -95078,7 +95061,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I1(ie_op2_o[0]),
         .I2(\regs[26][26]_i_25_n_0 ),
         .O(\qout_r[25]_i_35_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair878" *) 
+  (* SOFT_HLUTNM = "soft_lutpair877" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \qout_r[26]_i_8__1 
@@ -95444,7 +95427,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
        (.I0(ie_op1_o[11]),
         .I1(ie_op2_o[11]),
         .O(\qout_r_reg[11]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair880" *) 
+  (* SOFT_HLUTNM = "soft_lutpair879" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][11]_i_26 
@@ -95452,7 +95435,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I1(ie_op2_o[1]),
         .I2(\regs[26][13]_i_42_n_0 ),
         .O(\qout_r_reg[1]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair880" *) 
+  (* SOFT_HLUTNM = "soft_lutpair879" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][11]_i_29 
@@ -95620,7 +95603,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I4(\regs[26][19]_i_31_n_0 ),
         .I5(ie_op2_o[1]),
         .O(\qout_r_reg[2]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair877" *) 
+  (* SOFT_HLUTNM = "soft_lutpair876" *) 
   LUT4 #(
     .INIT(16'hCFDD)) 
     \regs[26][15]_i_31 
@@ -95639,7 +95622,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I4(\regs[26][20]_i_24_n_0 ),
         .I5(ie_op2_o[1]),
         .O(\qout_r_reg[2]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair871" *) 
+  (* SOFT_HLUTNM = "soft_lutpair870" *) 
   LUT4 #(
     .INIT(16'hCFDD)) 
     \regs[26][16]_i_20 
@@ -95658,7 +95641,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I4(\qout_r_reg[1]_2 ),
         .I5(\regs[26][17]_i_5 ),
         .O(\qout_r_reg[12]_rep__0 ));
-  (* SOFT_HLUTNM = "soft_lutpair884" *) 
+  (* SOFT_HLUTNM = "soft_lutpair883" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][17]_i_20 
@@ -95676,7 +95659,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I4(\regs[26][19]_i_31_n_0 ),
         .I5(ie_op2_o[2]),
         .O(\qout_r_reg[1]_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair874" *) 
+  (* SOFT_HLUTNM = "soft_lutpair873" *) 
   LUT4 #(
     .INIT(16'hF4F7)) 
     \regs[26][17]_i_26 
@@ -95712,7 +95695,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I4(\regs[26][20]_i_24_n_0 ),
         .I5(ie_op2_o[2]),
         .O(\regs[26][18]_i_16_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair872" *) 
+  (* SOFT_HLUTNM = "soft_lutpair871" *) 
   LUT4 #(
     .INIT(16'hF4F7)) 
     \regs[26][18]_i_19 
@@ -95731,7 +95714,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I4(\regs[26][19]_i_21_n_0 ),
         .I5(\regs[26][17]_i_5 ),
         .O(\qout_r_reg[12]_rep__0_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair884" *) 
+  (* SOFT_HLUTNM = "soft_lutpair883" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][19]_i_20 
@@ -95749,7 +95732,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I4(ie_op2_o[2]),
         .I5(\regs[26][22]_i_29_n_0 ),
         .O(\regs[26][19]_i_21_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair875" *) 
+  (* SOFT_HLUTNM = "soft_lutpair874" *) 
   LUT4 #(
     .INIT(16'hF4F7)) 
     \regs[26][19]_i_31 
@@ -95816,7 +95799,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I4(\regs[26][20]_i_20_n_0 ),
         .I5(\regs[26][17]_i_5 ),
         .O(\qout_r_reg[12]_rep ));
-  (* SOFT_HLUTNM = "soft_lutpair883" *) 
+  (* SOFT_HLUTNM = "soft_lutpair882" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][20]_i_19 
@@ -95834,7 +95817,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I4(ie_op2_o[2]),
         .I5(\regs[26][26]_i_34_n_0 ),
         .O(\regs[26][20]_i_20_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair870" *) 
+  (* SOFT_HLUTNM = "soft_lutpair869" *) 
   LUT4 #(
     .INIT(16'hF4F7)) 
     \regs[26][20]_i_24 
@@ -95853,7 +95836,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I4(\regs[26][21]_i_21_n_0 ),
         .I5(\regs[26][17]_i_5 ),
         .O(\qout_r_reg[12]_rep__1_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair883" *) 
+  (* SOFT_HLUTNM = "soft_lutpair882" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][21]_i_20 
@@ -95871,7 +95854,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I4(ie_op2_o[2]),
         .I5(\regs[26][26]_i_30_n_0 ),
         .O(\regs[26][21]_i_21_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair876" *) 
+  (* SOFT_HLUTNM = "soft_lutpair875" *) 
   LUT4 #(
     .INIT(16'h3022)) 
     \regs[26][21]_i_25 
@@ -95890,7 +95873,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I4(\regs[26][22]_i_23_n_0 ),
         .I5(\regs[26][17]_i_5 ),
         .O(\qout_r_reg[12]_rep__1_3 ));
-  (* SOFT_HLUTNM = "soft_lutpair882" *) 
+  (* SOFT_HLUTNM = "soft_lutpair881" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][22]_i_21 
@@ -95918,7 +95901,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I4(ie_op2_o[2]),
         .I5(\regs[26][26]_i_36_n_0 ),
         .O(\regs[26][22]_i_23_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair877" *) 
+  (* SOFT_HLUTNM = "soft_lutpair876" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][22]_i_28 
@@ -95928,7 +95911,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I3(ie_op2_o[4]),
         .I4(ie_op1_o[16]),
         .O(\regs[26][22]_i_28_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair874" *) 
+  (* SOFT_HLUTNM = "soft_lutpair873" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][22]_i_29 
@@ -95938,7 +95921,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I3(ie_op2_o[4]),
         .I4(ie_op1_o[18]),
         .O(\regs[26][22]_i_29_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair873" *) 
+  (* SOFT_HLUTNM = "soft_lutpair872" *) 
   LUT4 #(
     .INIT(16'h3022)) 
     \regs[26][22]_i_30 
@@ -95947,7 +95930,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I2(ie_op1_o[7]),
         .I3(ie_op2_o[3]),
         .O(\regs[26][22]_i_30_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair871" *) 
+  (* SOFT_HLUTNM = "soft_lutpair870" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][22]_i_31 
@@ -96041,7 +96024,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I4(\regs[26][26]_i_25_n_0 ),
         .I5(\regs[26][17]_i_5 ),
         .O(\qout_r_reg[12]_rep__1_4 ));
-  (* SOFT_HLUTNM = "soft_lutpair882" *) 
+  (* SOFT_HLUTNM = "soft_lutpair881" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][26]_i_23 
@@ -96069,7 +96052,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I4(ie_op2_o[2]),
         .I5(\regs[26][26]_i_37_n_0 ),
         .O(\regs[26][26]_i_25_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair875" *) 
+  (* SOFT_HLUTNM = "soft_lutpair874" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][26]_i_30 
@@ -96089,7 +96072,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I4(ie_op2_o[4]),
         .I5(ie_op1_o[24]),
         .O(\regs[26][26]_i_31_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair876" *) 
+  (* SOFT_HLUTNM = "soft_lutpair875" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][26]_i_32 
@@ -96109,7 +96092,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I4(ie_op2_o[4]),
         .I5(ie_op1_o[26]),
         .O(\regs[26][26]_i_33_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair872" *) 
+  (* SOFT_HLUTNM = "soft_lutpair871" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][26]_i_34 
@@ -96119,7 +96102,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I3(ie_op2_o[4]),
         .I4(ie_op1_o[19]),
         .O(\regs[26][26]_i_34_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair873" *) 
+  (* SOFT_HLUTNM = "soft_lutpair872" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][26]_i_35 
@@ -96129,7 +96112,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I3(ie_op2_o[4]),
         .I4(ie_op1_o[23]),
         .O(\regs[26][26]_i_35_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair870" *) 
+  (* SOFT_HLUTNM = "soft_lutpair869" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][26]_i_36 
@@ -96230,7 +96213,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I4(ie_op2_o[2]),
         .I5(\regs[26][31]_i_43_n_0 ),
         .O(\qout_r_reg[1]_5 ));
-  (* SOFT_HLUTNM = "soft_lutpair881" *) 
+  (* SOFT_HLUTNM = "soft_lutpair880" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][31]_i_36 
@@ -96238,7 +96221,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_4
         .I1(ie_op2_o[2]),
         .I2(\qout_r[29]_i_41_n_0 ),
         .O(\regs[26][31]_i_36_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair881" *) 
+  (* SOFT_HLUTNM = "soft_lutpair880" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][31]_i_37 
@@ -97936,7 +97919,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_6
         .D(id_op2_o[9]),
         .Q(ie_op2_o[9]),
         .R(\qout_r_reg[0]_6 ));
-  (* SOFT_HLUTNM = "soft_lutpair887" *) 
+  (* SOFT_HLUTNM = "soft_lutpair886" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][10]_i_27 
@@ -98015,7 +97998,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_6
        (.I0(ie_op2_o[31]),
         .I1(ie_op1_o[31]),
         .O(S));
-  (* SOFT_HLUTNM = "soft_lutpair885" *) 
+  (* SOFT_HLUTNM = "soft_lutpair884" *) 
   LUT4 #(
     .INIT(16'hFFEF)) 
     \regs[26][3]_i_15 
@@ -98034,7 +98017,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_6
         .I4(ie_op1_o[3]),
         .I5(ie_op2_o[4]),
         .O(\regs[26][3]_i_29_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair886" *) 
+  (* SOFT_HLUTNM = "soft_lutpair885" *) 
   LUT4 #(
     .INIT(16'h0008)) 
     \regs[26][3]_i_30 
@@ -98043,7 +98026,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_6
         .I2(\regs[26][3]_i_16_0 ),
         .I3(\regs[26][2]_i_27_n_0 ),
         .O(\qout_r_reg[0]_5 ));
-  (* SOFT_HLUTNM = "soft_lutpair885" *) 
+  (* SOFT_HLUTNM = "soft_lutpair884" *) 
   LUT4 #(
     .INIT(16'hFFEF)) 
     \regs[26][4]_i_15 
@@ -98052,7 +98035,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_6
         .I2(\regs[26][2]_i_5 ),
         .I3(ie_op2_o[0]),
         .O(\qout_r_reg[13]_rep ));
-  (* SOFT_HLUTNM = "soft_lutpair886" *) 
+  (* SOFT_HLUTNM = "soft_lutpair885" *) 
   LUT4 #(
     .INIT(16'h0008)) 
     \regs[26][4]_i_31 
@@ -98111,7 +98094,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_6
         .I4(\regs[26][8]_i_5 ),
         .I5(\regs[26][7]_i_29_n_0 ),
         .O(\qout_r_reg[0]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair888" *) 
+  (* SOFT_HLUTNM = "soft_lutpair887" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][7]_i_29 
@@ -98138,7 +98121,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_6
         .I4(\regs[26][8]_i_5 ),
         .I5(\regs[26][8]_i_18_n_0 ),
         .O(\qout_r_reg[0]_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair887" *) 
+  (* SOFT_HLUTNM = "soft_lutpair886" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][8]_i_18 
@@ -98155,7 +98138,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_6
         .I3(ie_op1_o[5]),
         .I4(ie_op2_o[4]),
         .O(\regs[26][8]_i_21_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair888" *) 
+  (* SOFT_HLUTNM = "soft_lutpair887" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][9]_i_23 
@@ -99038,7 +99021,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
   wire [3:3]NLW_mul_temp_i_32_O_UNCONNECTED;
   wire [3:3]\NLW_reg_wdata_o_reg[31]_i_3_CO_UNCONNECTED ;
 
-  (* SOFT_HLUTNM = "soft_lutpair916" *) 
+  (* SOFT_HLUTNM = "soft_lutpair915" *) 
   LUT4 #(
     .INIT(16'h6009)) 
     \gpio_ctrl[0]_i_6 
@@ -99539,7 +99522,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I1(mul_temp__1),
         .I2(\u_ex/reg1_data_invert [23]),
         .O(mul_op1[22]));
-  (* SOFT_HLUTNM = "soft_lutpair912" *) 
+  (* SOFT_HLUTNM = "soft_lutpair911" *) 
   LUT5 #(
     .INIT(32'hB8BBB888)) 
     \qout_r[0]_i_13__1 
@@ -99571,7 +99554,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I1(\regs[26][15]_i_26_0 ),
         .I2(\regs[26][2]_i_31_n_0 ),
         .O(\qout_r[0]_i_18_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair908" *) 
+  (* SOFT_HLUTNM = "soft_lutpair907" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \qout_r[0]_i_19 
@@ -99609,7 +99592,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\regs[26][15]_i_26_0 ),
         .I5(\regs[26][13]_i_38_n_0 ),
         .O(\qout_r_reg[1]_9 ));
-  (* SOFT_HLUTNM = "soft_lutpair899" *) 
+  (* SOFT_HLUTNM = "soft_lutpair898" *) 
   LUT4 #(
     .INIT(16'hF4F7)) 
     \qout_r[14]_i_46 
@@ -99637,7 +99620,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\regs[26][22]_i_25_0 ),
         .I5(\qout_r_reg[23]_0 [0]),
         .O(\qout_r[18]_i_34_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair895" *) 
+  (* SOFT_HLUTNM = "soft_lutpair894" *) 
   LUT4 #(
     .INIT(16'hF4F7)) 
     \qout_r[18]_i_35 
@@ -99957,7 +99940,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I1(\reg_wdata_o_reg[11]_i_2_0 [4]),
         .I2(\regs[26][2]_i_29_n_0 ),
         .O(\regs[26][0]_i_12_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair912" *) 
+  (* SOFT_HLUTNM = "soft_lutpair911" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][0]_i_13 
@@ -99985,7 +99968,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\reg_wdata_o_reg[11]_i_2_0 [6]),
         .I5(\qout_r_reg[3]_0 [0]),
         .O(\regs[26][0]_i_17_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair908" *) 
+  (* SOFT_HLUTNM = "soft_lutpair907" *) 
   LUT5 #(
     .INIT(32'hB8BBB888)) 
     \regs[26][0]_i_19 
@@ -100042,7 +100025,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I3(\regs[26][10]_i_31_n_0 ),
         .I4(\regs[26][15]_i_26 ),
         .O(\qout_r_reg[2]_4 ));
-  (* SOFT_HLUTNM = "soft_lutpair907" *) 
+  (* SOFT_HLUTNM = "soft_lutpair906" *) 
   LUT5 #(
     .INIT(32'h0F00ACAC)) 
     \regs[26][10]_i_28 
@@ -100062,7 +100045,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\qout_r_reg[19]_0 [0]),
         .I5(\reg_wdata_o_reg[11]_i_2_0 [4]),
         .O(\regs[26][10]_i_29_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair909" *) 
+  (* SOFT_HLUTNM = "soft_lutpair908" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][10]_i_30 
@@ -100101,7 +100084,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I3(\regs[26][11]_i_35_n_0 ),
         .I4(\reg_wdata_o_reg[11]_i_2_0 [3]),
         .O(\qout_r_reg[22]_8 ));
-  (* SOFT_HLUTNM = "soft_lutpair919" *) 
+  (* SOFT_HLUTNM = "soft_lutpair918" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][11]_i_21 
@@ -100109,7 +100092,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I1(\reg_wdata_o_reg[11]_i_2_0 [3]),
         .I2(\qout_r_reg[7]_1 ),
         .O(\qout_r_reg[21]_15 ));
-  (* SOFT_HLUTNM = "soft_lutpair918" *) 
+  (* SOFT_HLUTNM = "soft_lutpair917" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][11]_i_23 
@@ -100126,7 +100109,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I3(\regs[26][11]_i_37_n_0 ),
         .I4(\regs[26][15]_i_26 ),
         .O(\qout_r_reg[2]_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair906" *) 
+  (* SOFT_HLUTNM = "soft_lutpair905" *) 
   LUT5 #(
     .INIT(32'h0F00ACAC)) 
     \regs[26][11]_i_34 
@@ -100146,7 +100129,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\qout_r_reg[19]_0 [1]),
         .I5(\reg_wdata_o_reg[11]_i_2_0 [4]),
         .O(\regs[26][11]_i_35_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair904" *) 
+  (* SOFT_HLUTNM = "soft_lutpair903" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][11]_i_36 
@@ -100195,7 +100178,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\regs[26][15]_i_26_0 ),
         .I5(\regs[26][12]_i_30_n_0 ),
         .O(\qout_r_reg[1]_7 ));
-  (* SOFT_HLUTNM = "soft_lutpair901" *) 
+  (* SOFT_HLUTNM = "soft_lutpair900" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][12]_i_28 
@@ -100215,7 +100198,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\qout_r_reg[3]_0 [1]),
         .I5(\reg_wdata_o_reg[11]_i_2_0 [6]),
         .O(\qout_r_reg[5]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair902" *) 
+  (* SOFT_HLUTNM = "soft_lutpair901" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][12]_i_30 
@@ -100255,7 +100238,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\regs[26][15]_i_26_0 ),
         .I5(\regs[26][13]_i_40_n_0 ),
         .O(\qout_r_reg[1]_8 ));
-  (* SOFT_HLUTNM = "soft_lutpair897" *) 
+  (* SOFT_HLUTNM = "soft_lutpair896" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][13]_i_31 
@@ -100282,7 +100265,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I1(\regs[26][22]_i_25_0 ),
         .I2(\reg_wdata_o_reg[11]_i_2_0 [12]),
         .O(\qout_r_reg[31]_6 ));
-  (* SOFT_HLUTNM = "soft_lutpair902" *) 
+  (* SOFT_HLUTNM = "soft_lutpair901" *) 
   LUT4 #(
     .INIT(16'hF4F7)) 
     \regs[26][13]_i_34 
@@ -100291,7 +100274,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I2(\regs[26][22]_i_25_0 ),
         .I3(\qout_r_reg[23]_0 [0]),
         .O(\regs[26][13]_i_34_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair910" *) 
+  (* SOFT_HLUTNM = "soft_lutpair909" *) 
   LUT4 #(
     .INIT(16'h00B8)) 
     \regs[26][13]_i_35 
@@ -100300,7 +100283,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I2(\qout_r_reg[19]_0 [0]),
         .I3(\regs[26][22]_i_25_0 ),
         .O(\regs[26][13]_i_35_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair909" *) 
+  (* SOFT_HLUTNM = "soft_lutpair908" *) 
   LUT4 #(
     .INIT(16'h00B8)) 
     \regs[26][13]_i_36 
@@ -100309,7 +100292,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I2(\qout_r_reg[19]_0 [2]),
         .I3(\regs[26][22]_i_25_0 ),
         .O(\regs[26][13]_i_36_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair895" *) 
+  (* SOFT_HLUTNM = "soft_lutpair894" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][13]_i_37 
@@ -100319,7 +100302,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I3(\regs[26][22]_i_25_0 ),
         .I4(\qout_r_reg[15]_0 [2]),
         .O(\regs[26][13]_i_37_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair893" *) 
+  (* SOFT_HLUTNM = "soft_lutpair892" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][13]_i_38 
@@ -100329,7 +100312,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I3(\regs[26][22]_i_25_0 ),
         .I4(\qout_r_reg[15]_0 [3]),
         .O(\regs[26][13]_i_38_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair913" *) 
+  (* SOFT_HLUTNM = "soft_lutpair912" *) 
   LUT4 #(
     .INIT(16'h00B8)) 
     \regs[26][13]_i_39 
@@ -100338,7 +100321,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I2(\qout_r_reg[19]_0 [1]),
         .I3(\regs[26][22]_i_25_0 ),
         .O(\regs[26][13]_i_39_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair899" *) 
+  (* SOFT_HLUTNM = "soft_lutpair898" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][13]_i_40 
@@ -100358,7 +100341,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\regs[26][18]_i_17_n_0 ),
         .I5(\reg_wdata_o_reg[11]_i_2_0 [4]),
         .O(\qout_r_reg[21]_24 ));
-  (* SOFT_HLUTNM = "soft_lutpair890" *) 
+  (* SOFT_HLUTNM = "soft_lutpair889" *) 
   LUT4 #(
     .INIT(16'hFF1D)) 
     \regs[26][14]_i_13 
@@ -100377,7 +100360,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(DI[3]),
         .I5(\reg_wdata_o_reg[11]_i_2_0 [6]),
         .O(\qout_r_reg[7]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair894" *) 
+  (* SOFT_HLUTNM = "soft_lutpair893" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][14]_i_18 
@@ -100406,7 +100389,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I3(\regs[26][15]_i_18_n_0 ),
         .I4(\reg_wdata_o_reg[11]_i_2_0 [4]),
         .O(\qout_r_reg[21]_17 ));
-  (* SOFT_HLUTNM = "soft_lutpair900" *) 
+  (* SOFT_HLUTNM = "soft_lutpair899" *) 
   LUT4 #(
     .INIT(16'hFF1D)) 
     \regs[26][15]_i_18 
@@ -100435,7 +100418,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\reg_wdata_o_reg[11]_i_2_0 [4]),
         .I5(\reg_wdata_o_reg[11]_i_2_0 [3]),
         .O(\qout_r_reg[22]_4 ));
-  (* SOFT_HLUTNM = "soft_lutpair914" *) 
+  (* SOFT_HLUTNM = "soft_lutpair913" *) 
   LUT4 #(
     .INIT(16'hF4F7)) 
     \regs[26][15]_i_28 
@@ -100444,7 +100427,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I2(\reg_wdata_o_reg[11]_i_2_0 [6]),
         .I3(\qout_r_reg[19]_0 [0]),
         .O(\regs[26][15]_i_28_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair901" *) 
+  (* SOFT_HLUTNM = "soft_lutpair900" *) 
   LUT4 #(
     .INIT(16'hF4F7)) 
     \regs[26][15]_i_29 
@@ -100453,7 +100436,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I2(\reg_wdata_o_reg[11]_i_2_0 [6]),
         .I3(\qout_r_reg[23]_0 [0]),
         .O(\regs[26][15]_i_29_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair892" *) 
+  (* SOFT_HLUTNM = "soft_lutpair891" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][15]_i_30 
@@ -100513,7 +100496,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\regs[26][17]_i_23_n_0 ),
         .I5(\reg_wdata_o_reg[11]_i_2_0 [4]),
         .O(\qout_r_reg[21]_21 ));
-  (* SOFT_HLUTNM = "soft_lutpair896" *) 
+  (* SOFT_HLUTNM = "soft_lutpair895" *) 
   LUT4 #(
     .INIT(16'h00B8)) 
     \regs[26][17]_i_17 
@@ -100522,7 +100505,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I2(DI[2]),
         .I3(\reg_wdata_o_reg[11]_i_2_0 [6]),
         .O(\regs[26][17]_i_17_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair911" *) 
+  (* SOFT_HLUTNM = "soft_lutpair910" *) 
   LUT4 #(
     .INIT(16'hF4F7)) 
     \regs[26][17]_i_22 
@@ -100531,7 +100514,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I2(\reg_wdata_o_reg[11]_i_2_0 [6]),
         .I3(\qout_r_reg[19]_0 [1]),
         .O(\regs[26][17]_i_22_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair897" *) 
+  (* SOFT_HLUTNM = "soft_lutpair896" *) 
   LUT4 #(
     .INIT(16'hF4F7)) 
     \regs[26][17]_i_23 
@@ -100569,7 +100552,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I3(\regs[26][18]_i_18_n_0 ),
         .I4(\reg_wdata_o_reg[11]_i_2_0 [4]),
         .O(\qout_r_reg[21]_20 ));
-  (* SOFT_HLUTNM = "soft_lutpair889" *) 
+  (* SOFT_HLUTNM = "soft_lutpair888" *) 
   LUT4 #(
     .INIT(16'h00B8)) 
     \regs[26][18]_i_13 
@@ -100578,7 +100561,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I2(DI[3]),
         .I3(\reg_wdata_o_reg[11]_i_2_0 [6]),
         .O(\regs[26][18]_i_13_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair907" *) 
+  (* SOFT_HLUTNM = "soft_lutpair906" *) 
   LUT4 #(
     .INIT(16'hF4F7)) 
     \regs[26][18]_i_17 
@@ -100587,7 +100570,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I2(\reg_wdata_o_reg[11]_i_2_0 [6]),
         .I3(\qout_r_reg[19]_0 [2]),
         .O(\regs[26][18]_i_17_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair894" *) 
+  (* SOFT_HLUTNM = "soft_lutpair893" *) 
   LUT4 #(
     .INIT(16'hF4F7)) 
     \regs[26][18]_i_18 
@@ -100616,7 +100599,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\regs[26][19]_i_4 ),
         .I5(S[3]),
         .O(\qout_r_reg[20]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair903" *) 
+  (* SOFT_HLUTNM = "soft_lutpair902" *) 
   LUT4 #(
     .INIT(16'h00B8)) 
     \regs[26][19]_i_17 
@@ -100643,7 +100626,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I3(\regs[26][19]_i_34_n_0 ),
         .I4(\regs[26][15]_i_26 ),
         .O(\qout_r_reg[2]_3 ));
-  (* SOFT_HLUTNM = "soft_lutpair892" *) 
+  (* SOFT_HLUTNM = "soft_lutpair891" *) 
   LUT4 #(
     .INIT(16'hF4F7)) 
     \regs[26][19]_i_28 
@@ -100652,7 +100635,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I2(\reg_wdata_o_reg[11]_i_2_0 [6]),
         .I3(\qout_r_reg[23]_0 [3]),
         .O(\regs[26][19]_i_28_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair906" *) 
+  (* SOFT_HLUTNM = "soft_lutpair905" *) 
   LUT4 #(
     .INIT(16'hF4F7)) 
     \regs[26][19]_i_29 
@@ -100661,7 +100644,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I2(\reg_wdata_o_reg[11]_i_2_0 [6]),
         .I3(\qout_r_reg[19]_0 [3]),
         .O(\regs[26][19]_i_29_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair904" *) 
+  (* SOFT_HLUTNM = "soft_lutpair903" *) 
   LUT4 #(
     .INIT(16'h00B8)) 
     \regs[26][19]_i_32 
@@ -100670,7 +100653,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I2(\qout_r_reg[19]_0 [3]),
         .I3(\regs[26][22]_i_25_0 ),
         .O(\regs[26][19]_i_32_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair893" *) 
+  (* SOFT_HLUTNM = "soft_lutpair892" *) 
   LUT4 #(
     .INIT(16'hF4F7)) 
     \regs[26][19]_i_33 
@@ -100758,7 +100741,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\regs[26][22]_i_25_0 ),
         .I5(\qout_r_reg[3]_0 [1]),
         .O(\regs[26][1]_i_29_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair918" *) 
+  (* SOFT_HLUTNM = "soft_lutpair917" *) 
   LUT3 #(
     .INIT(8'h35)) 
     \regs[26][20]_i_14 
@@ -100766,7 +100749,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I1(\regs[26][22]_i_24_n_0 ),
         .I2(\reg_wdata_o_reg[11]_i_2_0 [3]),
         .O(\qout_r_reg[21]_19 ));
-  (* SOFT_HLUTNM = "soft_lutpair898" *) 
+  (* SOFT_HLUTNM = "soft_lutpair897" *) 
   LUT4 #(
     .INIT(16'h00B8)) 
     \regs[26][20]_i_16 
@@ -100795,7 +100778,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\reg_wdata_o_reg[11]_i_2_0 [6]),
         .I5(\qout_r_reg[23]_0 [0]),
         .O(\regs[26][20]_i_21_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair917" *) 
+  (* SOFT_HLUTNM = "soft_lutpair916" *) 
   LUT3 #(
     .INIT(8'h35)) 
     \regs[26][20]_i_23 
@@ -100813,7 +100796,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\reg_wdata_o_reg[11]_i_2_0 [4]),
         .I5(\regs[26][26]_i_21_n_0 ),
         .O(\qout_r_reg[21]_12 ));
-  (* SOFT_HLUTNM = "soft_lutpair919" *) 
+  (* SOFT_HLUTNM = "soft_lutpair918" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][21]_i_15 
@@ -100821,7 +100804,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I1(\reg_wdata_o_reg[11]_i_2_0 [3]),
         .I2(\regs[26][21]_i_22_n_0 ),
         .O(\qout_r_reg[21]_18 ));
-  (* SOFT_HLUTNM = "soft_lutpair891" *) 
+  (* SOFT_HLUTNM = "soft_lutpair890" *) 
   LUT4 #(
     .INIT(16'h00B8)) 
     \regs[26][21]_i_17 
@@ -100840,7 +100823,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\reg_wdata_o_reg[11]_i_2_0 [6]),
         .I5(\qout_r_reg[23]_0 [1]),
         .O(\regs[26][21]_i_22_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair917" *) 
+  (* SOFT_HLUTNM = "soft_lutpair916" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][21]_i_23 
@@ -100878,7 +100861,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\reg_wdata_o_reg[11]_i_2_0 [3]),
         .I5(\regs[26][22]_i_24_n_0 ),
         .O(\qout_r_reg[28]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair905" *) 
+  (* SOFT_HLUTNM = "soft_lutpair904" *) 
   LUT4 #(
     .INIT(16'h00B8)) 
     \regs[26][22]_i_18 
@@ -100927,7 +100910,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\reg_wdata_o_reg[11]_i_2_0 [3]),
         .I5(\regs[26][23]_i_17_n_0 ),
         .O(\qout_r_reg[29]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair890" *) 
+  (* SOFT_HLUTNM = "soft_lutpair889" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][23]_i_13 
@@ -100957,7 +100940,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\reg_wdata_o_reg[11]_i_2_0 [4]),
         .I5(\regs[26][27]_i_16_n_0 ),
         .O(\qout_r_reg[21]_3 ));
-  (* SOFT_HLUTNM = "soft_lutpair900" *) 
+  (* SOFT_HLUTNM = "soft_lutpair899" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][24]_i_11 
@@ -100977,7 +100960,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\reg_wdata_o_reg[11]_i_2_0 [4]),
         .I5(\regs[26][27]_i_20_n_0 ),
         .O(\qout_r_reg[21]_10 ));
-  (* SOFT_HLUTNM = "soft_lutpair896" *) 
+  (* SOFT_HLUTNM = "soft_lutpair895" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][25]_i_13 
@@ -101007,7 +100990,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\reg_wdata_o_reg[11]_i_2_0 [4]),
         .I5(\regs[26][27]_i_19_n_0 ),
         .O(\qout_r_reg[21]_9 ));
-  (* SOFT_HLUTNM = "soft_lutpair889" *) 
+  (* SOFT_HLUTNM = "soft_lutpair888" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][26]_i_21 
@@ -101017,7 +101000,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I3(\reg_wdata_o_reg[11]_i_2_0 [6]),
         .I4(\qout_r_reg[19]_0 [3]),
         .O(\regs[26][26]_i_21_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair903" *) 
+  (* SOFT_HLUTNM = "soft_lutpair902" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][27]_i_14 
@@ -101037,7 +101020,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\reg_wdata_o_reg[11]_i_2_0 [6]),
         .I5(\qout_r_reg[27]_0 [0]),
         .O(\regs[26][27]_i_15_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair891" *) 
+  (* SOFT_HLUTNM = "soft_lutpair890" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][27]_i_16 
@@ -101057,7 +101040,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\reg_wdata_o_reg[11]_i_2_0 [6]),
         .I5(\qout_r_reg[27]_0 [2]),
         .O(\regs[26][27]_i_17_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair898" *) 
+  (* SOFT_HLUTNM = "soft_lutpair897" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][27]_i_18 
@@ -101077,7 +101060,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\reg_wdata_o_reg[11]_i_2_0 [6]),
         .I5(\qout_r_reg[27]_0 [1]),
         .O(\regs[26][27]_i_19_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair905" *) 
+  (* SOFT_HLUTNM = "soft_lutpair904" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][27]_i_20 
@@ -101147,7 +101130,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\reg_wdata_o_reg[11]_i_2_0 [6]),
         .I5(\qout_r_reg[3]_0 [2]),
         .O(\regs[26][2]_i_29_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair915" *) 
+  (* SOFT_HLUTNM = "soft_lutpair914" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \regs[26][2]_i_30 
@@ -101334,7 +101317,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\reg_wdata_o_reg[11]_i_2_0 [6]),
         .I5(\qout_r_reg[7]_0 [2]),
         .O(\regs[26][4]_i_35_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair914" *) 
+  (* SOFT_HLUTNM = "soft_lutpair913" *) 
   LUT5 #(
     .INIT(32'h0F00ACAC)) 
     \regs[26][4]_i_36 
@@ -101384,7 +101367,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\regs[26][22]_i_25_0 ),
         .I5(\qout_r_reg[7]_0 [2]),
         .O(\regs[26][4]_i_40_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair910" *) 
+  (* SOFT_HLUTNM = "soft_lutpair909" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][4]_i_41 
@@ -101453,7 +101436,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\qout_r_reg[7]_0 [1]),
         .I5(\regs[26][23]_i_6 ),
         .O(\qout_r_reg[3]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair915" *) 
+  (* SOFT_HLUTNM = "soft_lutpair914" *) 
   LUT4 #(
     .INIT(16'h9FF6)) 
     \regs[26][7]_i_13 
@@ -101542,7 +101525,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I4(\regs[26][15]_i_26_0 ),
         .I5(\regs[26][9]_i_26_n_0 ),
         .O(\qout_r_reg[1]_11 ));
-  (* SOFT_HLUTNM = "soft_lutpair911" *) 
+  (* SOFT_HLUTNM = "soft_lutpair910" *) 
   LUT5 #(
     .INIT(32'h0F00ACAC)) 
     \regs[26][9]_i_25 
@@ -101552,7 +101535,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I3(\qout_r_reg[19]_0 [1]),
         .I4(\reg_wdata_o_reg[11]_i_2_0 [5]),
         .O(\regs[26][9]_i_25_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair913" *) 
+  (* SOFT_HLUTNM = "soft_lutpair912" *) 
   LUT5 #(
     .INIT(32'h30BB3088)) 
     \regs[26][9]_i_26 
@@ -101571,7 +101554,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_8
         .I3(\reg_wdata_o_reg[11]_i_2_0 [2]),
         .I4(\qout_r_reg[22]_5 ),
         .O(\qout_r_reg[31]_4 ));
-  (* SOFT_HLUTNM = "soft_lutpair916" *) 
+  (* SOFT_HLUTNM = "soft_lutpair915" *) 
   LUT4 #(
     .INIT(16'h6FF9)) 
     \spi_ctrl[23]_i_9 
@@ -102467,7 +102450,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I4(\qout_r_reg[2]_0 ),
         .I5(\qout_r[14]_i_26_0 ),
         .O(\qout_r[14]_i_38_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair924" *) 
+  (* SOFT_HLUTNM = "soft_lutpair923" *) 
   LUT5 #(
     .INIT(32'hFE000000)) 
     \qout_r[14]_i_40 
@@ -102507,7 +102490,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I4(\qout_r_reg[3]_0 ),
         .I5(\qout_r_reg[4]_0 ),
         .O(\qout_r[17]_i_16_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair937" *) 
+  (* SOFT_HLUTNM = "soft_lutpair936" *) 
   LUT3 #(
     .INIT(8'h15)) 
     \qout_r[17]_i_17 
@@ -102525,7 +102508,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I4(\qout_r[18]_i_32_n_0 ),
         .I5(\qout_r[19]_i_8__1 ),
         .O(\qout_r_reg[0]_20 ));
-  (* SOFT_HLUTNM = "soft_lutpair927" *) 
+  (* SOFT_HLUTNM = "soft_lutpair926" *) 
   LUT5 #(
     .INIT(32'hECCC0000)) 
     \qout_r[18]_i_32 
@@ -102545,7 +102528,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I4(S[3]),
         .I5(\qout_r_reg[30]_1 ),
         .O(\qout_r_reg[0]_24 ));
-  (* SOFT_HLUTNM = "soft_lutpair923" *) 
+  (* SOFT_HLUTNM = "soft_lutpair922" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \qout_r[19]_i_12__1 
@@ -102572,7 +102555,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I4(\qout_r_reg[4]_0 ),
         .I5(\qout_r[14]_i_26_0 ),
         .O(\qout_r[23]_i_37_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair934" *) 
+  (* SOFT_HLUTNM = "soft_lutpair933" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \qout_r[23]_i_38 
@@ -102600,7 +102583,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I4(\qout_r[24]_i_43_n_0 ),
         .I5(\qout_r_reg[0]_1 ),
         .O(\qout_r_reg[0]_6 ));
-  (* SOFT_HLUTNM = "soft_lutpair921" *) 
+  (* SOFT_HLUTNM = "soft_lutpair920" *) 
   LUT5 #(
     .INIT(32'h5400FFFF)) 
     \qout_r[24]_i_40 
@@ -102610,7 +102593,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I3(\regs[26][5]_i_13_1 ),
         .I4(\qout_r[14]_i_26_0 ),
         .O(\qout_r[24]_i_40_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair934" *) 
+  (* SOFT_HLUTNM = "soft_lutpair933" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \qout_r[24]_i_41 
@@ -102618,7 +102601,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I1(\qout_r_reg[1]_1 ),
         .I2(\qout_r[25]_i_39_n_0 ),
         .O(\qout_r[24]_i_41_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair936" *) 
+  (* SOFT_HLUTNM = "soft_lutpair935" *) 
   LUT3 #(
     .INIT(8'hE0)) 
     \qout_r[24]_i_42 
@@ -102626,7 +102609,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I1(\qout_r_reg[3]_0 ),
         .I2(\regs[26][5]_i_13_1 ),
         .O(\qout_r[24]_i_42_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair935" *) 
+  (* SOFT_HLUTNM = "soft_lutpair934" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \qout_r[24]_i_43 
@@ -102634,7 +102617,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I1(\qout_r_reg[1]_1 ),
         .I2(\qout_r[24]_i_53_n_0 ),
         .O(\qout_r[24]_i_43_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair926" *) 
+  (* SOFT_HLUTNM = "soft_lutpair925" *) 
   LUT5 #(
     .INIT(32'hFFFFF4F7)) 
     \qout_r[24]_i_53 
@@ -102654,7 +102637,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I4(\qout_r[19]_i_8__1_0 ),
         .I5(\qout_r[25]_i_33_n_0 ),
         .O(\qout_r_reg[31]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair928" *) 
+  (* SOFT_HLUTNM = "soft_lutpair927" *) 
   LUT5 #(
     .INIT(32'h0007FFFF)) 
     \qout_r[25]_i_31 
@@ -102664,7 +102647,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I3(\qout_r_reg[4]_0 ),
         .I4(\regs[26][5]_i_13_1 ),
         .O(\qout_r[25]_i_31_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair932" *) 
+  (* SOFT_HLUTNM = "soft_lutpair931" *) 
   LUT3 #(
     .INIT(8'hFE)) 
     \qout_r[25]_i_32 
@@ -102682,7 +102665,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I4(\qout_r[25]_i_39_n_0 ),
         .I5(\qout_r_reg[0]_1 ),
         .O(\qout_r[25]_i_33_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair926" *) 
+  (* SOFT_HLUTNM = "soft_lutpair925" *) 
   LUT4 #(
     .INIT(16'hFEFF)) 
     \qout_r[25]_i_37 
@@ -102700,7 +102683,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I3(\qout_r[25]_i_33_0 [2]),
         .I4(\qout_r_reg[4]_0 ),
         .O(\qout_r[25]_i_38_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair925" *) 
+  (* SOFT_HLUTNM = "soft_lutpair924" *) 
   LUT5 #(
     .INIT(32'hFFFFF4F7)) 
     \qout_r[25]_i_39 
@@ -102750,7 +102733,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I4(\qout_r_reg[2]_0 ),
         .I5(\regs[26][5]_i_13_1 ),
         .O(\qout_r[27]_i_39_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair931" *) 
+  (* SOFT_HLUTNM = "soft_lutpair930" *) 
   LUT4 #(
     .INIT(16'hFE00)) 
     \qout_r[27]_i_50 
@@ -102759,14 +102742,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I2(\qout_r_reg[2]_0 ),
         .I3(\regs[26][5]_i_13_1 ),
         .O(\qout_r[27]_i_50_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair925" *) 
+  (* SOFT_HLUTNM = "soft_lutpair924" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \qout_r[27]_i_51 
        (.I0(\qout_r_reg[3]_0 ),
         .I1(\qout_r_reg[4]_0 ),
         .O(\qout_r[27]_i_51_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair922" *) 
+  (* SOFT_HLUTNM = "soft_lutpair921" *) 
   LUT5 #(
     .INIT(32'hFFFFF4F7)) 
     \qout_r[27]_i_52 
@@ -102846,14 +102829,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I4(S[2]),
         .I5(\qout_r_reg[3]_0 ),
         .O(\qout_r[30]_i_41_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair929" *) 
+  (* SOFT_HLUTNM = "soft_lutpair928" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \qout_r[30]_i_42 
        (.I0(\qout_r_reg[0]_1 ),
         .I1(\qout_r_reg[1]_1 ),
         .O(\qout_r[30]_i_42_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair922" *) 
+  (* SOFT_HLUTNM = "soft_lutpair921" *) 
   LUT3 #(
     .INIT(8'hFE)) 
     \qout_r[30]_i_43 
@@ -102861,7 +102844,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I1(\qout_r_reg[4]_0 ),
         .I2(\qout_r_reg[3]_0 ),
         .O(\qout_r[30]_i_43_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair920" *) 
+  (* SOFT_HLUTNM = "soft_lutpair919" *) 
   LUT5 #(
     .INIT(32'h0001FFFF)) 
     \qout_r[30]_i_44 
@@ -103083,7 +103066,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I4(\qout_r_reg[2]_0 ),
         .I5(\qout_r_reg[3]_0 ),
         .O(\regs[26][10]_i_23_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair924" *) 
+  (* SOFT_HLUTNM = "soft_lutpair923" *) 
   LUT5 #(
     .INIT(32'h77777FFF)) 
     \regs[26][10]_i_24 
@@ -103113,7 +103096,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I4(\regs[26][12]_i_24_n_0 ),
         .I5(\regs[26][12]_i_25_n_0 ),
         .O(\qout_r_reg[0]_3 ));
-  (* SOFT_HLUTNM = "soft_lutpair930" *) 
+  (* SOFT_HLUTNM = "soft_lutpair929" *) 
   LUT4 #(
     .INIT(16'hE000)) 
     \regs[26][12]_i_24 
@@ -103260,7 +103243,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I3(S[3]),
         .I4(\qout_r_reg[0]_1 ),
         .O(\qout_r_reg[12]_rep__0 ));
-  (* SOFT_HLUTNM = "soft_lutpair923" *) 
+  (* SOFT_HLUTNM = "soft_lutpair922" *) 
   LUT5 #(
     .INIT(32'h2220FFFF)) 
     \regs[26][19]_i_23 
@@ -103280,7 +103263,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I4(\qout_r_reg[4]_0 ),
         .I5(\qout_r_reg[1]_1 ),
         .O(\regs[26][19]_i_24_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair930" *) 
+  (* SOFT_HLUTNM = "soft_lutpair929" *) 
   LUT4 #(
     .INIT(16'hAA80)) 
     \regs[26][20]_i_22 
@@ -103319,7 +103302,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I4(S[3]),
         .I5(\regs[26][5]_i_13_1 ),
         .O(\qout_r_reg[0]_7 ));
-  (* SOFT_HLUTNM = "soft_lutpair935" *) 
+  (* SOFT_HLUTNM = "soft_lutpair934" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \regs[26][22]_i_25 
@@ -103327,7 +103310,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I1(\qout_r_reg[1]_1 ),
         .I2(\regs[26][22]_i_20_0 ),
         .O(\regs[26][22]_i_25_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair928" *) 
+  (* SOFT_HLUTNM = "soft_lutpair927" *) 
   LUT4 #(
     .INIT(16'hFFA8)) 
     \regs[26][22]_i_26 
@@ -103346,7 +103329,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I4(\qout_r[23]_i_38_n_0 ),
         .I5(\qout_r[23]_i_37_n_0 ),
         .O(\qout_r_reg[0]_11 ));
-  (* SOFT_HLUTNM = "soft_lutpair933" *) 
+  (* SOFT_HLUTNM = "soft_lutpair932" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \regs[26][23]_i_19 
@@ -103405,7 +103388,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I4(\regs[26][27]_i_26_n_0 ),
         .I5(\regs[26][27]_i_27_n_0 ),
         .O(\qout_r_reg[0]_15 ));
-  (* SOFT_HLUTNM = "soft_lutpair932" *) 
+  (* SOFT_HLUTNM = "soft_lutpair931" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \regs[26][27]_i_26 
@@ -103454,7 +103437,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I4(\regs[26][2]_i_14_0 ),
         .I5(\regs[26][4]_i_14_0 ),
         .O(\regs[26][2]_i_24_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair927" *) 
+  (* SOFT_HLUTNM = "soft_lutpair926" *) 
   LUT5 #(
     .INIT(32'h80000000)) 
     \regs[26][2]_i_25 
@@ -103484,7 +103467,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I4(\regs[26][3]_i_5 ),
         .I5(\qout_r_reg[0]_1 ),
         .O(\qout_r_reg[0]_8 ));
-  (* SOFT_HLUTNM = "soft_lutpair929" *) 
+  (* SOFT_HLUTNM = "soft_lutpair928" *) 
   LUT5 #(
     .INIT(32'h1110FFFF)) 
     \regs[26][3]_i_26 
@@ -103524,7 +103507,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I4(\qout_r_reg[2]_0 ),
         .I5(S[3]),
         .O(\regs[26][4]_i_27_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair931" *) 
+  (* SOFT_HLUTNM = "soft_lutpair930" *) 
   LUT4 #(
     .INIT(16'h7FFF)) 
     \regs[26][4]_i_30 
@@ -103543,7 +103526,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I4(\regs[26][4]_i_14_0 ),
         .I5(\regs[26][5]_i_24_n_0 ),
         .O(\qout_r_reg[5]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair921" *) 
+  (* SOFT_HLUTNM = "soft_lutpair920" *) 
   LUT4 #(
     .INIT(16'hF7FF)) 
     \regs[26][5]_i_22 
@@ -103552,7 +103535,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I2(S[3]),
         .I3(\qout_r_reg[3]_0 ),
         .O(\regs[26][5]_i_22_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair933" *) 
+  (* SOFT_HLUTNM = "soft_lutpair932" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \regs[26][5]_i_23 
@@ -103580,7 +103563,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I4(\regs[26][6]_i_29_n_0 ),
         .I5(\regs[26][4]_i_14_0 ),
         .O(\qout_r_reg[0]_17 ));
-  (* SOFT_HLUTNM = "soft_lutpair920" *) 
+  (* SOFT_HLUTNM = "soft_lutpair919" *) 
   LUT5 #(
     .INIT(32'hE0000000)) 
     \regs[26][6]_i_28 
@@ -103610,7 +103593,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I4(\regs[26][7]_i_16 ),
         .I5(\regs[26][7]_i_42_n_0 ),
         .O(\qout_r_reg[0]_18 ));
-  (* SOFT_HLUTNM = "soft_lutpair937" *) 
+  (* SOFT_HLUTNM = "soft_lutpair936" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \regs[26][7]_i_40 
@@ -103637,7 +103620,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff_9
         .I4(\qout_r_reg[0]_1 ),
         .I5(\regs[26][8]_i_12 ),
         .O(\qout_r_reg[12]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair936" *) 
+  (* SOFT_HLUTNM = "soft_lutpair935" *) 
   LUT3 #(
     .INIT(8'h7F)) 
     \regs[26][8]_i_22 
@@ -103924,14 +103907,14 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized1
   wire \qout_r_reg[0]_2 ;
   wire \qout_r_reg[0]_3 ;
 
-  (* SOFT_HLUTNM = "soft_lutpair739" *) 
+  (* SOFT_HLUTNM = "soft_lutpair738" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \mstatus[31]_i_4 
        (.I0(\qout_r_reg[0]_0 ),
         .I1(int_assert_o),
         .O(ex_csr_we_o));
-  (* SOFT_HLUTNM = "soft_lutpair739" *) 
+  (* SOFT_HLUTNM = "soft_lutpair738" *) 
   LUT4 #(
     .INIT(16'h20FF)) 
     \qout_r[31]_i_6__0 
@@ -104378,7 +104361,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .D(id_reg_waddr_o[4]),
         .Q(ie_reg_waddr_o[4]),
         .R(\qout_r_reg[0]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair556" *) 
+  (* SOFT_HLUTNM = "soft_lutpair555" *) 
   LUT3 #(
     .INIT(8'h08)) 
     \regs[0][31]_i_1__0 
@@ -104386,7 +104369,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I1(p_3_out),
         .I2(\u_regs/p_2_in ),
         .O(rst_31));
-  (* SOFT_HLUTNM = "soft_lutpair542" *) 
+  (* SOFT_HLUTNM = "soft_lutpair541" *) 
   LUT5 #(
     .INIT(32'hFFFFFFFE)) 
     \regs[0][31]_i_2__0 
@@ -104406,7 +104389,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I4(\regs[9][31]_i_3__0_n_0 ),
         .I5(\qout_r_reg[1]_0 ),
         .O(rst_9));
-  (* SOFT_HLUTNM = "soft_lutpair557" *) 
+  (* SOFT_HLUTNM = "soft_lutpair556" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     \regs[10][31]_i_2 
@@ -104424,7 +104407,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I4(\regs[11][31]_i_3__0_n_0 ),
         .I5(\qout_r_reg[2]_0 ),
         .O(rst_10));
-  (* SOFT_HLUTNM = "soft_lutpair540" *) 
+  (* SOFT_HLUTNM = "soft_lutpair539" *) 
   LUT5 #(
     .INIT(32'hCCEEFFEF)) 
     \regs[11][31]_i_2 
@@ -104434,7 +104417,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I3(\regs_reg[24][31]_0 ),
         .I4(ie_reg_waddr_o[3]),
         .O(\regs[11][31]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair545" *) 
+  (* SOFT_HLUTNM = "soft_lutpair544" *) 
   LUT5 #(
     .INIT(32'h3311FF1F)) 
     \regs[11][31]_i_3__0 
@@ -104452,7 +104435,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I2(p_3_out),
         .I3(\regs[12][31]_i_2_n_0 ),
         .O(rst_11));
-  (* SOFT_HLUTNM = "soft_lutpair547" *) 
+  (* SOFT_HLUTNM = "soft_lutpair546" *) 
   LUT5 #(
     .INIT(32'h00000020)) 
     \regs[12][31]_i_2 
@@ -104472,7 +104455,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I4(\regs[13][31]_i_2_n_0 ),
         .I5(\qout_r_reg[1]_0 ),
         .O(rst_12));
-  (* SOFT_HLUTNM = "soft_lutpair548" *) 
+  (* SOFT_HLUTNM = "soft_lutpair547" *) 
   LUT5 #(
     .INIT(32'h3311FF1F)) 
     \regs[13][31]_i_2 
@@ -104492,7 +104475,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I4(\regs[14][31]_i_2_n_0 ),
         .I5(\qout_r_reg[0]_0 ),
         .O(rst_13));
-  (* SOFT_HLUTNM = "soft_lutpair552" *) 
+  (* SOFT_HLUTNM = "soft_lutpair551" *) 
   LUT5 #(
     .INIT(32'h3311FF1F)) 
     \regs[14][31]_i_2 
@@ -104512,7 +104495,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I4(\regs[11][31]_i_3__0_n_0 ),
         .I5(\qout_r_reg[4]_0 ),
         .O(rst_14));
-  (* SOFT_HLUTNM = "soft_lutpair541" *) 
+  (* SOFT_HLUTNM = "soft_lutpair540" *) 
   LUT5 #(
     .INIT(32'h3311FF1F)) 
     \regs[15][31]_i_2 
@@ -104522,7 +104505,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I3(\regs_reg[24][31]_0 ),
         .I4(ie_reg_waddr_o[2]),
         .O(\regs[15][31]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair557" *) 
+  (* SOFT_HLUTNM = "soft_lutpair556" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     \regs[15][31]_i_3__0 
@@ -104540,7 +104523,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I4(\regs[1][31]_i_3__0_n_0 ),
         .I5(\qout_r_reg[4]_0 ),
         .O(rst_15));
-  (* SOFT_HLUTNM = "soft_lutpair539" *) 
+  (* SOFT_HLUTNM = "soft_lutpair538" *) 
   LUT5 #(
     .INIT(32'hFFFFCCFE)) 
     \regs[16][31]_i_2 
@@ -104560,7 +104543,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I4(\regs[17][31]_i_3__0_n_0 ),
         .I5(\qout_r_reg[0]_0 ),
         .O(rst_16));
-  (* SOFT_HLUTNM = "soft_lutpair554" *) 
+  (* SOFT_HLUTNM = "soft_lutpair553" *) 
   LUT5 #(
     .INIT(32'hFFFFCCFE)) 
     \regs[17][31]_i_2 
@@ -104570,7 +104553,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I3(\regs_reg[24][31]_0 ),
         .I4(ie_reg_waddr_o[1]),
         .O(\regs[17][31]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair538" *) 
+  (* SOFT_HLUTNM = "soft_lutpair537" *) 
   LUT5 #(
     .INIT(32'hCCEEFFEF)) 
     \regs[17][31]_i_3__0 
@@ -104590,7 +104573,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I4(\regs[17][31]_i_3__0_n_0 ),
         .I5(\qout_r_reg[1]_0 ),
         .O(rst_17));
-  (* SOFT_HLUTNM = "soft_lutpair556" *) 
+  (* SOFT_HLUTNM = "soft_lutpair555" *) 
   LUT4 #(
     .INIT(16'hA808)) 
     \regs[19][31]_i_1__0 
@@ -104599,7 +104582,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I2(p_3_out),
         .I3(\regs[19][31]_i_2_n_0 ),
         .O(rst_18));
-  (* SOFT_HLUTNM = "soft_lutpair546" *) 
+  (* SOFT_HLUTNM = "soft_lutpair545" *) 
   LUT5 #(
     .INIT(32'h00400000)) 
     \regs[19][31]_i_2 
@@ -104619,7 +104602,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I4(\regs[1][31]_i_3__0_n_0 ),
         .I5(\qout_r_reg[0]_0 ),
         .O(rst_0));
-  (* SOFT_HLUTNM = "soft_lutpair540" *) 
+  (* SOFT_HLUTNM = "soft_lutpair539" *) 
   LUT5 #(
     .INIT(32'hFFFFCCFE)) 
     \regs[1][31]_i_2 
@@ -104629,7 +104612,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I3(\regs_reg[24][31]_0 ),
         .I4(ie_reg_waddr_o[4]),
         .O(\regs[1][31]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair552" *) 
+  (* SOFT_HLUTNM = "soft_lutpair551" *) 
   LUT5 #(
     .INIT(32'hFFFFCCFE)) 
     \regs[1][31]_i_3__0 
@@ -104639,7 +104622,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I3(\regs_reg[24][31]_0 ),
         .I4(ie_reg_waddr_o[1]),
         .O(\regs[1][31]_i_3__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair548" *) 
+  (* SOFT_HLUTNM = "soft_lutpair547" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     \regs[1][31]_i_4__0 
@@ -104655,7 +104638,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I2(p_3_out),
         .I3(\regs[20][31]_i_2_n_0 ),
         .O(rst_19));
-  (* SOFT_HLUTNM = "soft_lutpair546" *) 
+  (* SOFT_HLUTNM = "soft_lutpair545" *) 
   LUT5 #(
     .INIT(32'h00000020)) 
     \regs[20][31]_i_2 
@@ -104673,7 +104656,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I2(p_3_out),
         .I3(\regs[21][31]_i_2_n_0 ),
         .O(rst_20));
-  (* SOFT_HLUTNM = "soft_lutpair549" *) 
+  (* SOFT_HLUTNM = "soft_lutpair548" *) 
   LUT5 #(
     .INIT(32'h00400000)) 
     \regs[21][31]_i_2 
@@ -104691,7 +104674,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I2(p_3_out),
         .I3(\regs[22][31]_i_2_n_0 ),
         .O(rst_21));
-  (* SOFT_HLUTNM = "soft_lutpair549" *) 
+  (* SOFT_HLUTNM = "soft_lutpair548" *) 
   LUT5 #(
     .INIT(32'h00400000)) 
     \regs[22][31]_i_2 
@@ -104710,7 +104693,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I3(\regs[23][31]_i_2_n_0 ),
         .I4(\qout_r_reg[3]_0 ),
         .O(rst_22));
-  (* SOFT_HLUTNM = "soft_lutpair553" *) 
+  (* SOFT_HLUTNM = "soft_lutpair552" *) 
   LUT4 #(
     .INIT(16'h7FFF)) 
     \regs[23][31]_i_2 
@@ -104729,7 +104712,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I4(\regs[9][31]_i_3__0_n_0 ),
         .I5(\qout_r_reg[4]_0 ),
         .O(rst_23));
-  (* SOFT_HLUTNM = "soft_lutpair545" *) 
+  (* SOFT_HLUTNM = "soft_lutpair544" *) 
   LUT5 #(
     .INIT(32'hFFFFCCFE)) 
     \regs[24][31]_i_2 
@@ -104747,7 +104730,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I2(p_3_out),
         .I3(\regs[25][31]_i_2_n_0 ),
         .O(rst_24));
-  (* SOFT_HLUTNM = "soft_lutpair551" *) 
+  (* SOFT_HLUTNM = "soft_lutpair550" *) 
   LUT5 #(
     .INIT(32'h00400000)) 
     \regs[25][31]_i_2 
@@ -104777,7 +104760,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I4(\qout_r_reg[1]_0 ),
         .I5(\qout_r_reg[3]_0 ),
         .O(p_3_out));
-  (* SOFT_HLUTNM = "soft_lutpair539" *) 
+  (* SOFT_HLUTNM = "soft_lutpair538" *) 
   LUT5 #(
     .INIT(32'hCCEEFFEF)) 
     \regs[26][31]_i_4__0 
@@ -104787,7 +104770,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I3(\regs_reg[24][31]_0 ),
         .I4(ie_reg_waddr_o[3]),
         .O(\regs[26][31]_i_4__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair555" *) 
+  (* SOFT_HLUTNM = "soft_lutpair554" *) 
   LUT5 #(
     .INIT(32'h3311FF1F)) 
     \regs[26][31]_i_5__0 
@@ -104797,7 +104780,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I3(\regs_reg[24][31]_0 ),
         .I4(ie_reg_waddr_o[4]),
         .O(\regs[26][31]_i_5__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair538" *) 
+  (* SOFT_HLUTNM = "soft_lutpair537" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     \regs[26][31]_i_6__0 
@@ -104813,7 +104796,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I2(p_3_out),
         .I3(\regs[27][31]_i_2_n_0 ),
         .O(rst_26));
-  (* SOFT_HLUTNM = "soft_lutpair547" *) 
+  (* SOFT_HLUTNM = "soft_lutpair546" *) 
   LUT5 #(
     .INIT(32'h40000000)) 
     \regs[27][31]_i_2 
@@ -104831,7 +104814,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I2(p_3_out),
         .I3(\regs[28][31]_i_2_n_0 ),
         .O(rst_27));
-  (* SOFT_HLUTNM = "soft_lutpair553" *) 
+  (* SOFT_HLUTNM = "soft_lutpair552" *) 
   LUT5 #(
     .INIT(32'h00400000)) 
     \regs[28][31]_i_2 
@@ -104851,7 +104834,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I4(\regs[29][31]_i_2_n_0 ),
         .I5(\qout_r_reg[1]_0 ),
         .O(rst_28));
-  (* SOFT_HLUTNM = "soft_lutpair550" *) 
+  (* SOFT_HLUTNM = "soft_lutpair549" *) 
   LUT5 #(
     .INIT(32'h3311FF1F)) 
     \regs[29][31]_i_2 
@@ -104869,7 +104852,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I2(p_3_out),
         .I3(\regs[2][31]_i_2_n_0 ),
         .O(rst_1));
-  (* SOFT_HLUTNM = "soft_lutpair543" *) 
+  (* SOFT_HLUTNM = "soft_lutpair542" *) 
   LUT5 #(
     .INIT(32'h00000002)) 
     \regs[2][31]_i_2 
@@ -104906,7 +104889,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I2(p_3_out),
         .I3(\regs[3][31]_i_2_n_0 ),
         .O(rst_2));
-  (* SOFT_HLUTNM = "soft_lutpair543" *) 
+  (* SOFT_HLUTNM = "soft_lutpair542" *) 
   LUT5 #(
     .INIT(32'h00000020)) 
     \regs[3][31]_i_2 
@@ -104924,7 +104907,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I2(p_3_out),
         .I3(\regs[4][31]_i_2_n_0 ),
         .O(rst_3));
-  (* SOFT_HLUTNM = "soft_lutpair544" *) 
+  (* SOFT_HLUTNM = "soft_lutpair543" *) 
   LUT5 #(
     .INIT(32'h00000002)) 
     \regs[4][31]_i_2 
@@ -104942,7 +104925,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I2(p_3_out),
         .I3(\regs[5][31]_i_2_n_0 ),
         .O(rst_4));
-  (* SOFT_HLUTNM = "soft_lutpair544" *) 
+  (* SOFT_HLUTNM = "soft_lutpair543" *) 
   LUT5 #(
     .INIT(32'h00000020)) 
     \regs[5][31]_i_2 
@@ -104960,7 +104943,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I2(p_3_out),
         .I3(\regs[6][31]_i_2_n_0 ),
         .O(rst_5));
-  (* SOFT_HLUTNM = "soft_lutpair542" *) 
+  (* SOFT_HLUTNM = "soft_lutpair541" *) 
   LUT5 #(
     .INIT(32'h00000020)) 
     \regs[6][31]_i_2 
@@ -104978,7 +104961,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I2(p_3_out),
         .I3(\regs[7][31]_i_2_n_0 ),
         .O(rst_6));
-  (* SOFT_HLUTNM = "soft_lutpair551" *) 
+  (* SOFT_HLUTNM = "soft_lutpair550" *) 
   LUT5 #(
     .INIT(32'h00400000)) 
     \regs[7][31]_i_2 
@@ -104998,7 +104981,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I4(\regs[1][31]_i_3__0_n_0 ),
         .I5(\qout_r_reg[3]_0 ),
         .O(rst_7));
-  (* SOFT_HLUTNM = "soft_lutpair550" *) 
+  (* SOFT_HLUTNM = "soft_lutpair549" *) 
   LUT5 #(
     .INIT(32'hFFFFCCFE)) 
     \regs[8][31]_i_2 
@@ -105008,7 +104991,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I3(\regs_reg[24][31]_0 ),
         .I4(ie_reg_waddr_o[4]),
         .O(\regs[8][31]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair554" *) 
+  (* SOFT_HLUTNM = "soft_lutpair553" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     \regs[8][31]_i_3__0 
@@ -105026,7 +105009,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I4(\regs[9][31]_i_3__0_n_0 ),
         .I5(\qout_r_reg[0]_0 ),
         .O(rst_8));
-  (* SOFT_HLUTNM = "soft_lutpair555" *) 
+  (* SOFT_HLUTNM = "soft_lutpair554" *) 
   LUT5 #(
     .INIT(32'hFFFFCCFE)) 
     \regs[9][31]_i_2 
@@ -105036,7 +105019,7 @@ module design_1_tinyriscv_top_IO_0_0_gen_pipe_dff__parameterized2_24
         .I3(\regs_reg[24][31]_0 ),
         .I4(ie_reg_waddr_o[4]),
         .O(\regs[9][31]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair541" *) 
+  (* SOFT_HLUTNM = "soft_lutpair540" *) 
   LUT5 #(
     .INIT(32'hCCEEFFEF)) 
     \regs[9][31]_i_3__0 
@@ -106491,7 +106474,7 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .I4(\cnt_delay_reg_n_0_[6] ),
         .I5(\cnt_delay_reg_n_0_[5] ),
         .O(\cnt[1]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair17" *) 
+  (* SOFT_HLUTNM = "soft_lutpair16" *) 
   LUT3 #(
     .INIT(8'hFD)) 
     \cnt[1]_i_3 
@@ -106499,14 +106482,14 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .I1(\cnt_delay_reg_n_0_[4] ),
         .I2(\cnt_delay_reg_n_0_[3] ),
         .O(\cnt[1]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair20" *) 
+  (* SOFT_HLUTNM = "soft_lutpair19" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \cnt[1]_i_4 
        (.I0(\cnt_delay_reg_n_0_[6] ),
         .I1(\cnt_delay_reg_n_0_[7] ),
         .O(\cnt[1]_i_4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair21" *) 
+  (* SOFT_HLUTNM = "soft_lutpair20" *) 
   LUT2 #(
     .INIT(4'h7)) 
     \cnt[1]_i_5 
@@ -106523,7 +106506,7 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .I4(\cnt_delay_reg_n_0_[4] ),
         .I5(\cnt_delay_reg_n_0_[6] ),
         .O(cnt[2]));
-  (* SOFT_HLUTNM = "soft_lutpair20" *) 
+  (* SOFT_HLUTNM = "soft_lutpair19" *) 
   LUT3 #(
     .INIT(8'hDB)) 
     \cnt[2]_i_2 
@@ -106531,13 +106514,13 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .I1(\cnt_delay_reg_n_0_[5] ),
         .I2(\cnt_delay_reg_n_0_[2] ),
         .O(\cnt[2]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair21" *) 
+  (* SOFT_HLUTNM = "soft_lutpair20" *) 
   LUT1 #(
     .INIT(2'h1)) 
     \cnt_delay[0]_i_1 
        (.I0(\cnt_delay_reg_n_0_[0] ),
         .O(cnt_delay[0]));
-  (* SOFT_HLUTNM = "soft_lutpair19" *) 
+  (* SOFT_HLUTNM = "soft_lutpair18" *) 
   LUT3 #(
     .INIT(8'h28)) 
     \cnt_delay[1]_i_1 
@@ -106545,7 +106528,7 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .I1(\cnt_delay_reg_n_0_[1] ),
         .I2(\cnt_delay_reg_n_0_[0] ),
         .O(cnt_delay[1]));
-  (* SOFT_HLUTNM = "soft_lutpair13" *) 
+  (* SOFT_HLUTNM = "soft_lutpair12" *) 
   LUT4 #(
     .INIT(16'h2888)) 
     \cnt_delay[2]_i_1 
@@ -106554,7 +106537,7 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .I2(\cnt_delay_reg_n_0_[0] ),
         .I3(\cnt_delay_reg_n_0_[1] ),
         .O(cnt_delay[2]));
-  (* SOFT_HLUTNM = "soft_lutpair13" *) 
+  (* SOFT_HLUTNM = "soft_lutpair12" *) 
   LUT5 #(
     .INIT(32'h28888888)) 
     \cnt_delay[3]_i_1 
@@ -106584,7 +106567,7 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .I4(\cnt_delay_reg_n_0_[7] ),
         .I5(\cnt_delay_reg_n_0_[5] ),
         .O(\cnt_delay[4]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair17" *) 
+  (* SOFT_HLUTNM = "soft_lutpair16" *) 
   LUT4 #(
     .INIT(16'h9AAA)) 
     \cnt_delay[5]_i_1 
@@ -106613,7 +106596,7 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .I4(\cnt_delay[7]_i_2_n_0 ),
         .I5(\cnt_delay_reg_n_0_[3] ),
         .O(cnt_delay[7]));
-  (* SOFT_HLUTNM = "soft_lutpair19" *) 
+  (* SOFT_HLUTNM = "soft_lutpair18" *) 
   LUT3 #(
     .INIT(8'h7F)) 
     \cnt_delay[7]_i_2 
@@ -106687,7 +106670,7 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .D(cnt[2]),
         .PRE(p_0_in0),
         .Q(\cnt_reg_n_0_[2] ));
-  (* SOFT_HLUTNM = "soft_lutpair15" *) 
+  (* SOFT_HLUTNM = "soft_lutpair14" *) 
   LUT4 #(
     .INIT(16'h0035)) 
     \cstate[0]_i_1 
@@ -106716,7 +106699,7 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .I4(\cnt_reg_n_0_[0] ),
         .I5(\num[3]_i_6_n_0 ),
         .O(\cstate[0]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair10" *) 
+  (* SOFT_HLUTNM = "soft_lutpair9" *) 
   LUT4 #(
     .INIT(16'h0130)) 
     \cstate[0]_i_4 
@@ -106725,7 +106708,7 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .I2(\cnt_reg_n_0_[1] ),
         .I3(\cnt_reg_n_0_[0] ),
         .O(\cstate[0]_i_4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair8" *) 
+  (* SOFT_HLUTNM = "soft_lutpair7" *) 
   LUT5 #(
     .INIT(32'hFFFFFFEF)) 
     \cstate[0]_i_5 
@@ -106755,7 +106738,7 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .I4(\cstate_reg_n_0_[0] ),
         .I5(\cstate_reg_n_0_[1] ),
         .O(\cstate[1]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair11" *) 
+  (* SOFT_HLUTNM = "soft_lutpair10" *) 
   LUT5 #(
     .INIT(32'h55D55555)) 
     \cstate[1]_i_3 
@@ -106765,7 +106748,7 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .I3(\cnt_reg_n_0_[2] ),
         .I4(\cnt_reg_n_0_[0] ),
         .O(\cstate[1]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair16" *) 
+  (* SOFT_HLUTNM = "soft_lutpair15" *) 
   LUT3 #(
     .INIT(8'hFB)) 
     \cstate[1]_i_4 
@@ -106789,7 +106772,7 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .I4(\cstate[3]_i_4_n_0 ),
         .I5(\cstate_reg_n_0_[0] ),
         .O(\cstate[2]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair10" *) 
+  (* SOFT_HLUTNM = "soft_lutpair9" *) 
   LUT5 #(
     .INIT(32'h04060000)) 
     \cstate[2]_i_2 
@@ -106819,14 +106802,14 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .I4(\cstate_reg_n_0_[3] ),
         .I5(\cstate_reg_n_0_[0] ),
         .O(cstate[3]));
-  (* SOFT_HLUTNM = "soft_lutpair9" *) 
+  (* SOFT_HLUTNM = "soft_lutpair8" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \cstate[3]_i_3 
        (.I0(\cstate_reg_n_0_[2] ),
         .I1(\cstate_reg_n_0_[3] ),
         .O(\cstate[3]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair12" *) 
+  (* SOFT_HLUTNM = "soft_lutpair11" *) 
   LUT3 #(
     .INIT(8'hDF)) 
     \cstate[3]_i_4 
@@ -107464,7 +107447,7 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
        (.I0(sda_r_reg_n_0),
         .I1(sda_link_reg_n_0),
         .O(io_sda_wzx));
-  (* SOFT_HLUTNM = "soft_lutpair18" *) 
+  (* SOFT_HLUTNM = "soft_lutpair17" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \num[0]_i_1 
@@ -107487,7 +107470,7 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .I1(\cnt_reg_n_0_[1] ),
         .I2(\cnt_reg_n_0_[2] ),
         .O(\num[1]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair14" *) 
+  (* SOFT_HLUTNM = "soft_lutpair13" *) 
   LUT4 #(
     .INIT(16'h0078)) 
     \num[2]_i_1 
@@ -107504,7 +107487,7 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .I2(\cstate_reg_n_0_[2] ),
         .I3(\cstate_reg_n_0_[3] ),
         .O(num));
-  (* SOFT_HLUTNM = "soft_lutpair14" *) 
+  (* SOFT_HLUTNM = "soft_lutpair13" *) 
   LUT5 #(
     .INIT(32'h00007F80)) 
     \num[3]_i_2 
@@ -107514,7 +107497,7 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .I3(\num_reg_n_0_[3] ),
         .I4(\num[3]_i_5_n_0 ),
         .O(p_0_in[3]));
-  (* SOFT_HLUTNM = "soft_lutpair11" *) 
+  (* SOFT_HLUTNM = "soft_lutpair10" *) 
   LUT5 #(
     .INIT(32'hFFBDFFFF)) 
     \num[3]_i_3 
@@ -107544,7 +107527,7 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .I4(\cnt_reg_n_0_[1] ),
         .I5(\cnt_reg_n_0_[0] ),
         .O(\num[3]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair8" *) 
+  (* SOFT_HLUTNM = "soft_lutpair7" *) 
   LUT4 #(
     .INIT(16'h0010)) 
     \num[3]_i_6 
@@ -107642,7 +107625,7 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .I4(\num_reg_n_0_[0] ),
         .I5(\read_data[14]_i_3__0_n_0 ),
         .O(\read_data[14]_i_2__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair15" *) 
+  (* SOFT_HLUTNM = "soft_lutpair14" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \read_data[14]_i_3__0 
@@ -107666,7 +107649,7 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .I4(\num_reg_n_0_[3] ),
         .I5(sda_r_i_7_n_0),
         .O(\read_data[7]_i_2__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair16" *) 
+  (* SOFT_HLUTNM = "soft_lutpair15" *) 
   LUT4 #(
     .INIT(16'h0010)) 
     \read_data[7]_i_3__0 
@@ -107760,7 +107743,7 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .I4(\cnt_reg_n_0_[2] ),
         .I5(\num[3]_i_6_n_0 ),
         .O(sda_link_i_2_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair9" *) 
+  (* SOFT_HLUTNM = "soft_lutpair8" *) 
   LUT5 #(
     .INIT(32'h00015555)) 
     sda_link_i_3
@@ -107796,7 +107779,7 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .I4(\cstate_reg_n_0_[1] ),
         .I5(sda_r_i_5_n_0),
         .O(sda_r_i_2_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair12" *) 
+  (* SOFT_HLUTNM = "soft_lutpair11" *) 
   LUT5 #(
     .INIT(32'h00000010)) 
     sda_r_i_3
@@ -107836,7 +107819,7 @@ module design_1_tinyriscv_top_IO_0_0_i2c_read_lm75
         .I4(\cstate_reg_n_0_[1] ),
         .I5(\num[1]_i_2_n_0 ),
         .O(sda_r_i_6_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair18" *) 
+  (* SOFT_HLUTNM = "soft_lutpair17" *) 
   LUT3 #(
     .INIT(8'hFE)) 
     sda_r_i_7
@@ -116432,7 +116415,7 @@ module design_1_tinyriscv_top_IO_0_0_integrated_file
         .I3(rs1_data),
         .I4(\FSM_onehot_state_reg[0]_0 ),
         .O(\FSM_onehot_state[0]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair636" *) 
+  (* SOFT_HLUTNM = "soft_lutpair635" *) 
   LUT5 #(
     .INIT(32'hAAAAAA08)) 
     \FSM_onehot_state[1]_i_1 
@@ -116442,7 +116425,7 @@ module design_1_tinyriscv_top_IO_0_0_integrated_file
         .I3(\FSM_onehot_state_reg[1]_0 ),
         .I4(rs1_data),
         .O(\FSM_onehot_state[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair636" *) 
+  (* SOFT_HLUTNM = "soft_lutpair635" *) 
   LUT4 #(
     .INIT(16'hF0F8)) 
     \FSM_onehot_state[2]_i_1 
@@ -116541,161 +116524,161 @@ module design_1_tinyriscv_top_IO_0_0_integrated_file
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[0]),
         .O(\mem_wdata_o[0]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair649" *) 
+  (* SOFT_HLUTNM = "soft_lutpair648" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[10]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[10]),
         .O(\mem_wdata_o[10]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair648" *) 
+  (* SOFT_HLUTNM = "soft_lutpair647" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[11]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[11]),
         .O(\mem_wdata_o[11]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair650" *) 
+  (* SOFT_HLUTNM = "soft_lutpair649" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[12]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[12]),
         .O(\mem_wdata_o[12]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair649" *) 
+  (* SOFT_HLUTNM = "soft_lutpair648" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[13]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[13]),
         .O(\mem_wdata_o[13]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair648" *) 
+  (* SOFT_HLUTNM = "soft_lutpair647" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[14]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[14]),
         .O(\mem_wdata_o[14]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair647" *) 
+  (* SOFT_HLUTNM = "soft_lutpair646" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[15]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[15]),
         .O(\mem_wdata_o[15]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair647" *) 
+  (* SOFT_HLUTNM = "soft_lutpair646" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[16]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[16]),
         .O(\mem_wdata_o[16]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair646" *) 
+  (* SOFT_HLUTNM = "soft_lutpair645" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[17]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[17]),
         .O(\mem_wdata_o[17]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair646" *) 
+  (* SOFT_HLUTNM = "soft_lutpair645" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[18]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[18]),
         .O(\mem_wdata_o[18]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair645" *) 
+  (* SOFT_HLUTNM = "soft_lutpair644" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[19]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[19]),
         .O(\mem_wdata_o[19]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair654" *) 
+  (* SOFT_HLUTNM = "soft_lutpair653" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[1]_i_1__0 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[1]),
         .O(\mem_wdata_o[1]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair645" *) 
+  (* SOFT_HLUTNM = "soft_lutpair644" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[20]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[20]),
         .O(\mem_wdata_o[20]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair644" *) 
+  (* SOFT_HLUTNM = "soft_lutpair643" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[21]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[21]),
         .O(\mem_wdata_o[21]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair643" *) 
+  (* SOFT_HLUTNM = "soft_lutpair642" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[22]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[22]),
         .O(\mem_wdata_o[22]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair642" *) 
+  (* SOFT_HLUTNM = "soft_lutpair641" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[23]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[23]),
         .O(\mem_wdata_o[23]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair641" *) 
+  (* SOFT_HLUTNM = "soft_lutpair640" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[24]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[24]),
         .O(\mem_wdata_o[24]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair640" *) 
+  (* SOFT_HLUTNM = "soft_lutpair639" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[25]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[25]),
         .O(\mem_wdata_o[25]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair639" *) 
+  (* SOFT_HLUTNM = "soft_lutpair638" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[26]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[26]),
         .O(\mem_wdata_o[26]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair644" *) 
+  (* SOFT_HLUTNM = "soft_lutpair643" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[27]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[27]),
         .O(\mem_wdata_o[27]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair643" *) 
+  (* SOFT_HLUTNM = "soft_lutpair642" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[28]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[28]),
         .O(\mem_wdata_o[28]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair642" *) 
+  (* SOFT_HLUTNM = "soft_lutpair641" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[29]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[29]),
         .O(\mem_wdata_o[29]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair654" *) 
+  (* SOFT_HLUTNM = "soft_lutpair653" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[2]_i_1__0 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[2]),
         .O(\mem_wdata_o[2]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair641" *) 
+  (* SOFT_HLUTNM = "soft_lutpair640" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[30]_i_1 
@@ -116711,56 +116694,56 @@ module design_1_tinyriscv_top_IO_0_0_integrated_file
         .I3(m0_data_o_wzx),
         .I4(\FSM_onehot_state_reg[2]_0 ),
         .O(\mem_wdata_o[31]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair640" *) 
+  (* SOFT_HLUTNM = "soft_lutpair639" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[31]_i_2 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[31]),
         .O(\mem_wdata_o[31]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair653" *) 
+  (* SOFT_HLUTNM = "soft_lutpair652" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[3]_i_1__0 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[3]),
         .O(\mem_wdata_o[3]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair653" *) 
+  (* SOFT_HLUTNM = "soft_lutpair652" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[4]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[4]),
         .O(\mem_wdata_o[4]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair652" *) 
+  (* SOFT_HLUTNM = "soft_lutpair651" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[5]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[5]),
         .O(\mem_wdata_o[5]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair652" *) 
+  (* SOFT_HLUTNM = "soft_lutpair651" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[6]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[6]),
         .O(\mem_wdata_o[6]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair651" *) 
+  (* SOFT_HLUTNM = "soft_lutpair650" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[7]_i_1__0 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[7]),
         .O(\mem_wdata_o[7]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair651" *) 
+  (* SOFT_HLUTNM = "soft_lutpair650" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[8]_i_1 
        (.I0(\FSM_onehot_state_reg[2]_0 ),
         .I1(rs1_data_0[8]),
         .O(\mem_wdata_o[8]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair650" *) 
+  (* SOFT_HLUTNM = "soft_lutpair649" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[9]_i_1 
@@ -116959,7 +116942,7 @@ module design_1_tinyriscv_top_IO_0_0_integrated_file
         .D(\mem_wdata_o[9]_i_1_n_0 ),
         .Q(\mem_wdata_o_reg[31]_0 [9]),
         .R(SR));
-  (* SOFT_HLUTNM = "soft_lutpair639" *) 
+  (* SOFT_HLUTNM = "soft_lutpair638" *) 
   LUT2 #(
     .INIT(4'h2)) 
     mem_we_o_i_1
@@ -116988,7 +116971,7 @@ module design_1_tinyriscv_top_IO_0_0_integrated_file
         .I2(\qout_r_reg[31] ),
         .I3(result_o[1]),
         .O(\reg_wdata_o_reg[19]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair638" *) 
+  (* SOFT_HLUTNM = "soft_lutpair637" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     \qout_r[31]_i_5__3 
@@ -117231,7 +117214,7 @@ module design_1_tinyriscv_top_IO_0_0_integrated_file
         .D(reg_we_o_reg_0),
         .Q(IF_reg_we_o),
         .R(SR));
-  (* SOFT_HLUTNM = "soft_lutpair637" *) 
+  (* SOFT_HLUTNM = "soft_lutpair636" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     \regs[26][28]_i_6 
@@ -117239,7 +117222,7 @@ module design_1_tinyriscv_top_IO_0_0_integrated_file
         .I1(\qout_r_reg[31] ),
         .I2(result_o[2]),
         .O(\reg_wdata_o_reg[28]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair638" *) 
+  (* SOFT_HLUTNM = "soft_lutpair637" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     \regs[26][29]_i_5 
@@ -117247,7 +117230,7 @@ module design_1_tinyriscv_top_IO_0_0_integrated_file
         .I1(\qout_r_reg[31] ),
         .I2(result_o[3]),
         .O(\reg_wdata_o_reg[29]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair637" *) 
+  (* SOFT_HLUTNM = "soft_lutpair636" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     \regs[26][30]_i_6 
@@ -117699,7 +117682,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
     \uart_baud_reg[31] ,
     \tx_data_reg[0]_1 ,
     s7_we_o,
-    iic_sda_in_core,
+    io_sda_zb,
     \recv_data_reg[39] ,
     jtag_reg_data_i,
     \read_data_reg[1]_0 );
@@ -117914,7 +117897,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
   input \uart_baud_reg[31] ;
   input [0:0]\tx_data_reg[0]_1 ;
   input s7_we_o;
-  input iic_sda_in_core;
+  input io_sda_zb;
   input [39:0]\recv_data_reg[39] ;
   input [31:0]jtag_reg_data_i;
   input \read_data_reg[1]_0 ;
@@ -118043,7 +118026,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
   wire \gpio_ctrl_reg[0]_0 ;
   wire halted_ind;
   wire [0:0]hartinfo;
-  wire iic_sda_in_core;
+  wire io_sda_zb;
   wire is_read_reg;
   wire is_read_reg_i_1_n_0;
   wire [31:0]jtag_reg_data_i;
@@ -118465,7 +118448,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
   wire [3:2]NLW_sbaddress0_next_carry__6_CO_UNCONNECTED;
   wire [3:3]NLW_sbaddress0_next_carry__6_O_UNCONNECTED;
 
-  (* SOFT_HLUTNM = "soft_lutpair185" *) 
+  (* SOFT_HLUTNM = "soft_lutpair184" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \C[31]_i_22 
@@ -119612,7 +119595,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I4(\dm_mem_addr_reg[29]_0 [25]),
         .I5(s2_data_i[0]),
         .O(\read_data[0]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair173" *) 
+  (* SOFT_HLUTNM = "soft_lutpair172" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[10]_i_9 
@@ -119621,7 +119604,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[8]),
         .I3(rst),
         .O(\read_data[10]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair174" *) 
+  (* SOFT_HLUTNM = "soft_lutpair173" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[11]_i_10 
@@ -119630,7 +119613,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[9]),
         .I3(rst),
         .O(\read_data[11]_i_10_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair175" *) 
+  (* SOFT_HLUTNM = "soft_lutpair174" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[12]_i_9 
@@ -119639,7 +119622,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[10]),
         .I3(rst),
         .O(\read_data[12]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair175" *) 
+  (* SOFT_HLUTNM = "soft_lutpair174" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[13]_i_9 
@@ -119648,7 +119631,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[11]),
         .I3(rst),
         .O(\read_data[13]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair176" *) 
+  (* SOFT_HLUTNM = "soft_lutpair175" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[14]_i_9 
@@ -119657,7 +119640,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[12]),
         .I3(rst),
         .O(\read_data[14]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair176" *) 
+  (* SOFT_HLUTNM = "soft_lutpair175" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[15]_i_9 
@@ -119666,7 +119649,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[13]),
         .I3(rst),
         .O(\read_data[15]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair177" *) 
+  (* SOFT_HLUTNM = "soft_lutpair176" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[16]_i_10 
@@ -119675,7 +119658,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[14]),
         .I3(rst),
         .O(\read_data[16]_i_10_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair177" *) 
+  (* SOFT_HLUTNM = "soft_lutpair176" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[17]_i_10 
@@ -119684,7 +119667,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[15]),
         .I3(rst),
         .O(\read_data[17]_i_10_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair178" *) 
+  (* SOFT_HLUTNM = "soft_lutpair177" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[18]_i_9 
@@ -119693,7 +119676,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[16]),
         .I3(rst),
         .O(\read_data[18]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair178" *) 
+  (* SOFT_HLUTNM = "soft_lutpair177" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[19]_i_9 
@@ -119712,7 +119695,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I4(\dm_mem_addr_reg[29]_0 [25]),
         .I5(s2_data_i[1]),
         .O(\read_data[1]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair179" *) 
+  (* SOFT_HLUTNM = "soft_lutpair178" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[20]_i_9 
@@ -119721,7 +119704,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[18]),
         .I3(rst),
         .O(\read_data[20]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair179" *) 
+  (* SOFT_HLUTNM = "soft_lutpair178" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[21]_i_9 
@@ -119730,7 +119713,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[19]),
         .I3(rst),
         .O(\read_data[21]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair180" *) 
+  (* SOFT_HLUTNM = "soft_lutpair179" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[22]_i_12 
@@ -119739,7 +119722,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[20]),
         .I3(rst),
         .O(\read_data[22]_i_12_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair180" *) 
+  (* SOFT_HLUTNM = "soft_lutpair179" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[23]_i_9 
@@ -119768,7 +119751,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I4(\dm_mem_addr_reg[29]_0 [25]),
         .I5(s2_data_i[2]),
         .O(\read_data[24]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair181" *) 
+  (* SOFT_HLUTNM = "soft_lutpair180" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[25]_i_9 
@@ -119777,7 +119760,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[22]),
         .I3(rst),
         .O(\read_data[25]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair181" *) 
+  (* SOFT_HLUTNM = "soft_lutpair180" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[26]_i_9 
@@ -119786,7 +119769,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[23]),
         .I3(rst),
         .O(\read_data[26]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair182" *) 
+  (* SOFT_HLUTNM = "soft_lutpair181" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[27]_i_9 
@@ -119795,7 +119778,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[24]),
         .I3(rst),
         .O(\read_data[27]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair182" *) 
+  (* SOFT_HLUTNM = "soft_lutpair181" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[28]_i_9 
@@ -119804,7 +119787,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[25]),
         .I3(rst),
         .O(\read_data[28]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair183" *) 
+  (* SOFT_HLUTNM = "soft_lutpair182" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[29]_i_9 
@@ -119813,7 +119796,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[26]),
         .I3(rst),
         .O(\read_data[29]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair170" *) 
+  (* SOFT_HLUTNM = "soft_lutpair169" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[2]_i_9 
@@ -119822,7 +119805,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[0]),
         .I3(rst),
         .O(\read_data[2]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair183" *) 
+  (* SOFT_HLUTNM = "soft_lutpair182" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[30]_i_9 
@@ -119831,14 +119814,14 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[27]),
         .I3(rst),
         .O(\read_data[30]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair184" *) 
+  (* SOFT_HLUTNM = "soft_lutpair183" *) 
   LUT2 #(
     .INIT(4'h7)) 
     \read_data[31]_i_13 
        (.I0(\dm_mem_addr_reg[29]_0 [25]),
         .I1(\dm_mem_addr_reg[29]_0 [24]),
         .O(\read_data[31]_i_13_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair184" *) 
+  (* SOFT_HLUTNM = "soft_lutpair183" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[31]_i_18 
@@ -119847,14 +119830,14 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[28]),
         .I3(rst),
         .O(\read_data[31]_i_18_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair185" *) 
+  (* SOFT_HLUTNM = "soft_lutpair184" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \read_data[31]_i_20 
        (.I0(\dm_mem_addr_reg[29]_0 [24]),
         .I1(\dm_mem_addr_reg[29]_0 [25]),
         .O(\dm_mem_addr_reg[28]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair171" *) 
+  (* SOFT_HLUTNM = "soft_lutpair170" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[3]_i_9 
@@ -119863,7 +119846,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[1]),
         .I3(rst),
         .O(\read_data[3]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair172" *) 
+  (* SOFT_HLUTNM = "soft_lutpair171" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[4]_i_9 
@@ -119872,7 +119855,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[2]),
         .I3(rst),
         .O(\read_data[4]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair173" *) 
+  (* SOFT_HLUTNM = "soft_lutpair172" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[5]_i_9 
@@ -119881,7 +119864,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[3]),
         .I3(rst),
         .O(\read_data[5]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair174" *) 
+  (* SOFT_HLUTNM = "soft_lutpair173" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[6]_i_9 
@@ -119890,7 +119873,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[4]),
         .I3(rst),
         .O(\read_data[6]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair170" *) 
+  (* SOFT_HLUTNM = "soft_lutpair169" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[7]_i_10 
@@ -119899,7 +119882,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[5]),
         .I3(rst),
         .O(\read_data[7]_i_10_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair171" *) 
+  (* SOFT_HLUTNM = "soft_lutpair170" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[8]_i_10 
@@ -119908,7 +119891,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .I2(data_o0[6]),
         .I3(rst),
         .O(\read_data[8]_i_10_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair172" *) 
+  (* SOFT_HLUTNM = "soft_lutpair171" *) 
   LUT4 #(
     .INIT(16'h4000)) 
     \read_data[9]_i_10 
@@ -120468,7 +120451,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_dm
         .\gpio_ctrl_reg[0] (\gpio_ctrl_reg[0] ),
         .\gpio_ctrl_reg[0]_0 (\gpio_ctrl_reg[0]_0 ),
         .hartinfo(hartinfo),
-        .iic_sda_in_core(iic_sda_in_core),
+        .io_sda_zb(io_sda_zb),
         .is_read_reg(is_read_reg),
         .jtag_reg_data_i(jtag_reg_data_i),
         .m0_addr_i(m0_addr_i),
@@ -121319,14 +121302,14 @@ module design_1_tinyriscv_top_IO_0_0_jtag_driver
         .I1(\FSM_onehot_jtag_state_reg_n_0_[3] ),
         .I2(jtag_TMS),
         .O(\FSM_onehot_jtag_state[0]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair236" *) 
+  (* SOFT_HLUTNM = "soft_lutpair235" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \FSM_onehot_jtag_state[10]_i_1 
        (.I0(\FSM_onehot_jtag_state_reg_n_0_[2] ),
         .I1(jtag_TMS),
         .O(\FSM_onehot_jtag_state[10]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair230" *) 
+  (* SOFT_HLUTNM = "soft_lutpair229" *) 
   LUT4 #(
     .INIT(16'h0F0E)) 
     \FSM_onehot_jtag_state[11]_i_1 
@@ -121335,7 +121318,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_driver
         .I2(jtag_TMS),
         .I3(\FSM_onehot_jtag_state_reg_n_0_[14] ),
         .O(\FSM_onehot_jtag_state[11]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair230" *) 
+  (* SOFT_HLUTNM = "soft_lutpair229" *) 
   LUT3 #(
     .INIT(8'hE0)) 
     \FSM_onehot_jtag_state[12]_i_1 
@@ -121343,7 +121326,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_driver
         .I1(\FSM_onehot_jtag_state_reg_n_0_[10] ),
         .I2(jtag_TMS),
         .O(\FSM_onehot_jtag_state[12]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair233" *) 
+  (* SOFT_HLUTNM = "soft_lutpair232" *) 
   LUT3 #(
     .INIT(8'h0E)) 
     \FSM_onehot_jtag_state[13]_i_1 
@@ -121351,14 +121334,14 @@ module design_1_tinyriscv_top_IO_0_0_jtag_driver
         .I1(\FSM_onehot_jtag_state_reg_n_0_[13] ),
         .I2(jtag_TMS),
         .O(\FSM_onehot_jtag_state[13]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair235" *) 
+  (* SOFT_HLUTNM = "soft_lutpair234" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \FSM_onehot_jtag_state[14]_i_1 
        (.I0(\FSM_onehot_jtag_state_reg_n_0_[13] ),
         .I1(jtag_TMS),
         .O(\FSM_onehot_jtag_state[14]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair233" *) 
+  (* SOFT_HLUTNM = "soft_lutpair232" *) 
   LUT3 #(
     .INIT(8'hE0)) 
     \FSM_onehot_jtag_state[15]_i_1 
@@ -121366,7 +121349,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_driver
         .I1(\FSM_onehot_jtag_state_reg_n_0_[14] ),
         .I2(jtag_TMS),
         .O(\FSM_onehot_jtag_state[15]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair227" *) 
+  (* SOFT_HLUTNM = "soft_lutpair226" *) 
   LUT5 #(
     .INIT(32'h33333332)) 
     \FSM_onehot_jtag_state[1]_i_1 
@@ -121376,7 +121359,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_driver
         .I3(\FSM_onehot_jtag_state_reg_n_0_[9] ),
         .I4(\FSM_onehot_jtag_state_reg_n_0_[1] ),
         .O(\FSM_onehot_jtag_state[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair227" *) 
+  (* SOFT_HLUTNM = "soft_lutpair226" *) 
   LUT4 #(
     .INIT(16'hFE00)) 
     \FSM_onehot_jtag_state[2]_i_1 
@@ -121391,14 +121374,14 @@ module design_1_tinyriscv_top_IO_0_0_jtag_driver
        (.I0(\FSM_onehot_jtag_state_reg_n_0_[2] ),
         .I1(jtag_TMS),
         .O(\FSM_onehot_jtag_state[3]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair235" *) 
+  (* SOFT_HLUTNM = "soft_lutpair234" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \FSM_onehot_jtag_state[4]_i_1 
        (.I0(\FSM_onehot_jtag_state_reg_n_0_[3] ),
         .I1(jtag_TMS),
         .O(\FSM_onehot_jtag_state[4]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair231" *) 
+  (* SOFT_HLUTNM = "soft_lutpair230" *) 
   LUT4 #(
     .INIT(16'h0F0E)) 
     \FSM_onehot_jtag_state[5]_i_1 
@@ -121407,7 +121390,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_driver
         .I2(jtag_TMS),
         .I3(\FSM_onehot_jtag_state_reg_n_0_[8] ),
         .O(\FSM_onehot_jtag_state[5]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair231" *) 
+  (* SOFT_HLUTNM = "soft_lutpair230" *) 
   LUT3 #(
     .INIT(8'hE0)) 
     \FSM_onehot_jtag_state[6]_i_1 
@@ -121415,7 +121398,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_driver
         .I1(shift_reg0),
         .I2(jtag_TMS),
         .O(\FSM_onehot_jtag_state[6]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair234" *) 
+  (* SOFT_HLUTNM = "soft_lutpair233" *) 
   LUT3 #(
     .INIT(8'h0E)) 
     \FSM_onehot_jtag_state[7]_i_1 
@@ -121423,14 +121406,14 @@ module design_1_tinyriscv_top_IO_0_0_jtag_driver
         .I1(\FSM_onehot_jtag_state_reg_n_0_[7] ),
         .I2(jtag_TMS),
         .O(\FSM_onehot_jtag_state[7]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair236" *) 
+  (* SOFT_HLUTNM = "soft_lutpair235" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \FSM_onehot_jtag_state[8]_i_1 
        (.I0(\FSM_onehot_jtag_state_reg_n_0_[7] ),
         .I1(jtag_TMS),
         .O(\FSM_onehot_jtag_state[8]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair234" *) 
+  (* SOFT_HLUTNM = "soft_lutpair233" *) 
   LUT3 #(
     .INIT(8'hE0)) 
     \FSM_onehot_jtag_state[9]_i_1 
@@ -121823,14 +121806,14 @@ module design_1_tinyriscv_top_IO_0_0_jtag_driver
         .CLR(p_0_in0),
         .D(recv_data[9]),
         .Q(dm_resp_data[9]));
-  (* SOFT_HLUTNM = "soft_lutpair229" *) 
+  (* SOFT_HLUTNM = "soft_lutpair228" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \dtm_req_data[39]_i_2 
        (.I0(sticky_busy_reg_n_0),
         .I1(dm_is_busy),
         .O(\dtm_req_data[39]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair228" *) 
+  (* SOFT_HLUTNM = "soft_lutpair227" *) 
   LUT3 #(
     .INIT(8'hFE)) 
     \dtm_req_data[39]_i_3 
@@ -122293,7 +122276,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_driver
         .I4(\shift_reg[39]_i_3_n_0 ),
         .I5(\FSM_onehot_jtag_state_reg_n_0_[5] ),
         .O(\shift_reg[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair228" *) 
+  (* SOFT_HLUTNM = "soft_lutpair227" *) 
   LUT5 #(
     .INIT(32'h01000000)) 
     \shift_reg[1]_i_2 
@@ -122436,7 +122419,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_driver
         .I4(\shift_reg[39]_i_4_n_0 ),
         .I5(dm_resp_data[31]),
         .O(\shift_reg[31]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair232" *) 
+  (* SOFT_HLUTNM = "soft_lutpair231" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \shift_reg[31]_i_2 
@@ -122540,7 +122523,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_driver
         .I4(\ir_reg_reg_n_0_[2] ),
         .I5(\ir_reg_reg_n_0_[3] ),
         .O(\shift_reg[39]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair232" *) 
+  (* SOFT_HLUTNM = "soft_lutpair231" *) 
   LUT3 #(
     .INIT(8'h82)) 
     \shift_reg[39]_i_4 
@@ -122851,7 +122834,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_driver
         .D(\shift_reg[9]_i_1_n_0 ),
         .Q(\shift_reg_reg_n_0_[9] ),
         .R(shift_reg0));
-  (* SOFT_HLUTNM = "soft_lutpair229" *) 
+  (* SOFT_HLUTNM = "soft_lutpair228" *) 
   LUT4 #(
     .INIT(16'h3F20)) 
     sticky_busy_i_1
@@ -123101,7 +123084,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_top
     \uart_baud_reg[31] ,
     \tx_data_reg[0]_1 ,
     s7_we_o,
-    iic_sda_in_core,
+    io_sda_zb,
     jtag_TCK,
     p_0_in0,
     clk,
@@ -123313,7 +123296,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_top
   input \uart_baud_reg[31] ;
   input [0:0]\tx_data_reg[0]_1 ;
   input s7_we_o;
-  input iic_sda_in_core;
+  input io_sda_zb;
   input jtag_TCK;
   input p_0_in0;
   input clk;
@@ -123393,7 +123376,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_top
   wire \gpio_ctrl_reg[0]_0 ;
   wire [1:0]grant;
   wire halted_ind;
-  wire iic_sda_in_core;
+  wire io_sda_zb;
   wire jtag_TCK;
   wire jtag_TDI;
   wire jtag_TDO;
@@ -123654,7 +123637,7 @@ module design_1_tinyriscv_top_IO_0_0_jtag_top
         .\gpio_ctrl_reg[0] (\gpio_ctrl_reg[0] ),
         .\gpio_ctrl_reg[0]_0 (\gpio_ctrl_reg[0]_0 ),
         .halted_ind(halted_ind),
-        .iic_sda_in_core(iic_sda_in_core),
+        .io_sda_zb(io_sda_zb),
         .jtag_reg_data_i(jtag_reg_data_i),
         .m0_addr_i(m0_addr_i),
         .m0_data_i(m0_data_i),
@@ -124353,7 +124336,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
   wire [3:2]\NLW_pc_o_reg[31]_i_5__0_CO_UNCONNECTED ;
   wire [3:3]\NLW_pc_o_reg[31]_i_5__0_O_UNCONNECTED ;
 
-  (* SOFT_HLUTNM = "soft_lutpair626" *) 
+  (* SOFT_HLUTNM = "soft_lutpair625" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \A0[31]_i_19 
@@ -124361,7 +124344,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I1(\qout_r_reg[31]_2 [12]),
         .I2(chip_sel),
         .O(\pc_o_reg[23]_0 [12]));
-  (* SOFT_HLUTNM = "soft_lutpair627" *) 
+  (* SOFT_HLUTNM = "soft_lutpair626" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \A0[31]_i_21 
@@ -124369,7 +124352,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I1(\qout_r_reg[31]_2 [13]),
         .I2(chip_sel),
         .O(\pc_o_reg[23]_0 [13]));
-  (* SOFT_HLUTNM = "soft_lutpair627" *) 
+  (* SOFT_HLUTNM = "soft_lutpair626" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \A0[31]_i_33 
@@ -124377,7 +124360,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I1(\qout_r_reg[31]_2 [14]),
         .I2(chip_sel),
         .O(\pc_o_reg[23]_0 [14]));
-  (* SOFT_HLUTNM = "soft_lutpair628" *) 
+  (* SOFT_HLUTNM = "soft_lutpair627" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \A0[31]_i_35 
@@ -124385,7 +124368,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I1(\qout_r_reg[31]_2 [15]),
         .I2(chip_sel),
         .O(\pc_o_reg[23]_0 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair628" *) 
+  (* SOFT_HLUTNM = "soft_lutpair627" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \A1[31]_i_8 
@@ -124393,7 +124376,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I1(\qout_r_reg[31]_2 [16]),
         .I2(chip_sel),
         .O(\pc_o_reg[23]_0 [16]));
-  (* SOFT_HLUTNM = "soft_lutpair630" *) 
+  (* SOFT_HLUTNM = "soft_lutpair629" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \B0[31]_i_12 
@@ -124401,7 +124384,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I1(\qout_r_reg[31]_2 [20]),
         .I2(chip_sel),
         .O(\pc_o_reg[23]_0 [20]));
-  (* SOFT_HLUTNM = "soft_lutpair631" *) 
+  (* SOFT_HLUTNM = "soft_lutpair630" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \B0[31]_i_16 
@@ -124409,7 +124392,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I1(\qout_r_reg[31]_2 [22]),
         .I2(chip_sel),
         .O(\pc_o_reg[23]_0 [22]));
-  (* SOFT_HLUTNM = "soft_lutpair630" *) 
+  (* SOFT_HLUTNM = "soft_lutpair629" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \B0[31]_i_18 
@@ -124417,7 +124400,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I1(\qout_r_reg[31]_2 [21]),
         .I2(chip_sel),
         .O(\pc_o_reg[23]_0 [21]));
-  (* SOFT_HLUTNM = "soft_lutpair631" *) 
+  (* SOFT_HLUTNM = "soft_lutpair630" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \B0[31]_i_8 
@@ -124425,7 +124408,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I1(\qout_r_reg[31]_2 [23]),
         .I2(chip_sel),
         .O(\pc_o_reg[23]_0 [23]));
-  (* SOFT_HLUTNM = "soft_lutpair620" *) 
+  (* SOFT_HLUTNM = "soft_lutpair619" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \B3[31]_i_10 
@@ -124443,7 +124426,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I4(\pc_o_reg[29]_1 ),
         .I5(\pc_o_reg[28]_0 ),
         .O(\pc_o_reg[30]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair629" *) 
+  (* SOFT_HLUTNM = "soft_lutpair628" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \C[31]_i_19 
@@ -124451,7 +124434,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I1(\qout_r_reg[31]_2 [19]),
         .I2(chip_sel),
         .O(\pc_o_reg[23]_0 [19]));
-  (* SOFT_HLUTNM = "soft_lutpair626" *) 
+  (* SOFT_HLUTNM = "soft_lutpair625" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \C[31]_i_21 
@@ -124459,7 +124442,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I1(\qout_r_reg[31]_2 [17]),
         .I2(chip_sel),
         .O(\pc_o_reg[23]_0 [17]));
-  (* SOFT_HLUTNM = "soft_lutpair629" *) 
+  (* SOFT_HLUTNM = "soft_lutpair628" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \C[31]_i_25 
@@ -124627,7 +124610,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I4(m1_addr_i),
         .I5(\pc_o_reg[23]_0 [1]),
         .O(\IIC_DEVICE_ADDR[31]_i_49_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair625" *) 
+  (* SOFT_HLUTNM = "soft_lutpair624" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \IIC_DEVICE_ADDR[31]_i_52 
@@ -124695,7 +124678,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I4(m1_addr_i),
         .I5(\pc_o_reg[23]_0 [4]),
         .O(\IIC_DEVICE_ADDR[31]_i_63_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair618" *) 
+  (* SOFT_HLUTNM = "soft_lutpair617" *) 
   LUT2 #(
     .INIT(4'h7)) 
     \IIC_DEVICE_ADDR[31]_i_65 
@@ -124722,7 +124705,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I4(\pc_o_reg[29]_1 ),
         .I5(m1_addr_i),
         .O(\pc_o_reg[28]_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair621" *) 
+  (* SOFT_HLUTNM = "soft_lutpair620" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     _ram_reg_0_15_0_0_i_18
@@ -124730,7 +124713,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I1(\qout_r_reg[31]_2 [2]),
         .I2(chip_sel),
         .O(\pc_o_reg[23]_0 [2]));
-  (* SOFT_HLUTNM = "soft_lutpair622" *) 
+  (* SOFT_HLUTNM = "soft_lutpair621" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     _ram_reg_0_15_0_0_i_19
@@ -124738,7 +124721,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I1(\qout_r_reg[31]_2 [3]),
         .I2(chip_sel),
         .O(\pc_o_reg[23]_0 [3]));
-  (* SOFT_HLUTNM = "soft_lutpair622" *) 
+  (* SOFT_HLUTNM = "soft_lutpair621" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     _ram_reg_0_15_0_0_i_20
@@ -124746,7 +124729,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I1(\qout_r_reg[31]_2 [4]),
         .I2(chip_sel),
         .O(\pc_o_reg[23]_0 [4]));
-  (* SOFT_HLUTNM = "soft_lutpair623" *) 
+  (* SOFT_HLUTNM = "soft_lutpair622" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     _ram_reg_0_15_0_0_i_22
@@ -124764,7 +124747,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I4(grant[0]),
         .I5(grant[1]),
         .O(\pc_o_reg[30]_11 ));
-  (* SOFT_HLUTNM = "soft_lutpair625" *) 
+  (* SOFT_HLUTNM = "soft_lutpair624" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     _rom_reg_0_255_0_0_i_28
@@ -124772,7 +124755,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I1(\qout_r_reg[31]_2 [9]),
         .I2(chip_sel),
         .O(\pc_o_reg[23]_0 [9]));
-  (* SOFT_HLUTNM = "soft_lutpair624" *) 
+  (* SOFT_HLUTNM = "soft_lutpair623" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     _rom_reg_0_255_0_0_i_30
@@ -124780,7 +124763,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I1(\qout_r_reg[31]_2 [8]),
         .I2(chip_sel),
         .O(\pc_o_reg[23]_0 [8]));
-  (* SOFT_HLUTNM = "soft_lutpair624" *) 
+  (* SOFT_HLUTNM = "soft_lutpair623" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     _rom_reg_0_255_0_0_i_32
@@ -124788,7 +124771,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I1(\qout_r_reg[31]_2 [7]),
         .I2(chip_sel),
         .O(\pc_o_reg[23]_0 [7]));
-  (* SOFT_HLUTNM = "soft_lutpair623" *) 
+  (* SOFT_HLUTNM = "soft_lutpair622" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     _rom_reg_0_255_0_0_i_34
@@ -124816,7 +124799,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I4(\pc_o_reg[28]_0 ),
         .I5(\pc_o_reg[29]_1 ),
         .O(\pc_o_reg[30]_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair620" *) 
+  (* SOFT_HLUTNM = "soft_lutpair619" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \gpio_ctrl[31]_i_15 
@@ -125077,7 +125060,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .D(D[9]),
         .Q(\pc_o_reg[31]_2 [9]),
         .R(SR));
-  (* SOFT_HLUTNM = "soft_lutpair619" *) 
+  (* SOFT_HLUTNM = "soft_lutpair618" *) 
   LUT3 #(
     .INIT(8'hFB)) 
     \qout_r[0]_i_1__15 
@@ -125085,7 +125068,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I1(rst),
         .I2(ctrl_hold_flag_o_1),
         .O(rst_1));
-  (* SOFT_HLUTNM = "soft_lutpair619" *) 
+  (* SOFT_HLUTNM = "soft_lutpair618" *) 
   LUT3 #(
     .INIT(8'hFB)) 
     \qout_r[0]_i_1__2 
@@ -125771,7 +125754,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I4(grant[0]),
         .I5(grant[1]),
         .O(\pc_o_reg[29]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair621" *) 
+  (* SOFT_HLUTNM = "soft_lutpair620" *) 
   LUT3 #(
     .INIT(8'hAC)) 
     \spi_data[31]_i_13 
@@ -125838,7 +125821,7 @@ module design_1_tinyriscv_top_IO_0_0_pc_reg
         .I3(\pc_o_reg[28]_0 ),
         .I4(\pc_o_reg[23]_0 [6]),
         .O(\pc_o_reg[30]_9 ));
-  (* SOFT_HLUTNM = "soft_lutpair618" *) 
+  (* SOFT_HLUTNM = "soft_lutpair617" *) 
   LUT5 #(
     .INIT(32'h40000000)) 
     \tx_data[7]_i_13 
@@ -126750,224 +126733,224 @@ module design_1_tinyriscv_top_IO_0_0_ram
         .O(data_o0[7]),
         .WCLK(clk),
         .WE(s1_we_o));
-  (* SOFT_HLUTNM = "soft_lutpair242" *) 
+  (* SOFT_HLUTNM = "soft_lutpair241" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[10]_i_8__3 
        (.I0(rst),
         .I1(data_o0[8]),
         .O(rst_10));
-  (* SOFT_HLUTNM = "soft_lutpair242" *) 
+  (* SOFT_HLUTNM = "soft_lutpair241" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[11]_i_8__3 
        (.I0(rst),
         .I1(data_o0[9]),
         .O(rst_11));
-  (* SOFT_HLUTNM = "soft_lutpair243" *) 
+  (* SOFT_HLUTNM = "soft_lutpair242" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[12]_i_8__3 
        (.I0(rst),
         .I1(data_o0[10]),
         .O(rst_12));
-  (* SOFT_HLUTNM = "soft_lutpair243" *) 
+  (* SOFT_HLUTNM = "soft_lutpair242" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[13]_i_8__5 
        (.I0(rst),
         .I1(data_o0[11]),
         .O(rst_13));
-  (* SOFT_HLUTNM = "soft_lutpair244" *) 
+  (* SOFT_HLUTNM = "soft_lutpair243" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[14]_i_8__2 
        (.I0(rst),
         .I1(data_o0[12]),
         .O(rst_14));
-  (* SOFT_HLUTNM = "soft_lutpair244" *) 
+  (* SOFT_HLUTNM = "soft_lutpair243" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[15]_i_8__4 
        (.I0(rst),
         .I1(data_o0[13]),
         .O(rst_15));
-  (* SOFT_HLUTNM = "soft_lutpair245" *) 
+  (* SOFT_HLUTNM = "soft_lutpair244" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[16]_i_8__2 
        (.I0(rst),
         .I1(data_o0[14]),
         .O(rst_16));
-  (* SOFT_HLUTNM = "soft_lutpair245" *) 
+  (* SOFT_HLUTNM = "soft_lutpair244" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[17]_i_8__4 
        (.I0(rst),
         .I1(data_o0[15]),
         .O(rst_17));
-  (* SOFT_HLUTNM = "soft_lutpair246" *) 
+  (* SOFT_HLUTNM = "soft_lutpair245" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[18]_i_8__2 
        (.I0(rst),
         .I1(data_o0[16]),
         .O(rst_18));
-  (* SOFT_HLUTNM = "soft_lutpair246" *) 
+  (* SOFT_HLUTNM = "soft_lutpair245" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[19]_i_8__4 
        (.I0(rst),
         .I1(data_o0[17]),
         .O(rst_19));
-  (* SOFT_HLUTNM = "soft_lutpair237" *) 
+  (* SOFT_HLUTNM = "soft_lutpair236" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[1]_i_7__0 
        (.I0(rst),
         .I1(data_o0_0[1]),
         .O(rst_1));
-  (* SOFT_HLUTNM = "soft_lutpair247" *) 
+  (* SOFT_HLUTNM = "soft_lutpair246" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[20]_i_8__2 
        (.I0(rst),
         .I1(data_o0[18]),
         .O(rst_20));
-  (* SOFT_HLUTNM = "soft_lutpair247" *) 
+  (* SOFT_HLUTNM = "soft_lutpair246" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[21]_i_8__4 
        (.I0(rst),
         .I1(data_o0[19]),
         .O(rst_21));
-  (* SOFT_HLUTNM = "soft_lutpair248" *) 
+  (* SOFT_HLUTNM = "soft_lutpair247" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[22]_i_8__4 
        (.I0(rst),
         .I1(data_o0[20]),
         .O(rst_22));
-  (* SOFT_HLUTNM = "soft_lutpair248" *) 
+  (* SOFT_HLUTNM = "soft_lutpair247" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[23]_i_8__2 
        (.I0(rst),
         .I1(data_o0[21]),
         .O(rst_23));
-  (* SOFT_HLUTNM = "soft_lutpair249" *) 
+  (* SOFT_HLUTNM = "soft_lutpair248" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[24]_i_8__2 
        (.I0(rst),
         .I1(data_o0_0[24]),
         .O(rst_24));
-  (* SOFT_HLUTNM = "soft_lutpair249" *) 
+  (* SOFT_HLUTNM = "soft_lutpair248" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[25]_i_8__3 
        (.I0(rst),
         .I1(data_o0[22]),
         .O(rst_25));
-  (* SOFT_HLUTNM = "soft_lutpair250" *) 
+  (* SOFT_HLUTNM = "soft_lutpair249" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[26]_i_8__4 
        (.I0(rst),
         .I1(data_o0[23]),
         .O(rst_26));
-  (* SOFT_HLUTNM = "soft_lutpair250" *) 
+  (* SOFT_HLUTNM = "soft_lutpair249" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[27]_i_8__3 
        (.I0(rst),
         .I1(data_o0[24]),
         .O(rst_27));
-  (* SOFT_HLUTNM = "soft_lutpair251" *) 
+  (* SOFT_HLUTNM = "soft_lutpair250" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[28]_i_8__3 
        (.I0(rst),
         .I1(data_o0[25]),
         .O(rst_28));
-  (* SOFT_HLUTNM = "soft_lutpair251" *) 
+  (* SOFT_HLUTNM = "soft_lutpair250" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[29]_i_8__3 
        (.I0(rst),
         .I1(data_o0[26]),
         .O(rst_29));
-  (* SOFT_HLUTNM = "soft_lutpair238" *) 
+  (* SOFT_HLUTNM = "soft_lutpair237" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[2]_i_8__4 
        (.I0(rst),
         .I1(data_o0[0]),
         .O(rst_2));
-  (* SOFT_HLUTNM = "soft_lutpair252" *) 
+  (* SOFT_HLUTNM = "soft_lutpair251" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[30]_i_8__3 
        (.I0(rst),
         .I1(data_o0[27]),
         .O(rst_30));
-  (* SOFT_HLUTNM = "soft_lutpair252" *) 
+  (* SOFT_HLUTNM = "soft_lutpair251" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[31]_i_19__5 
        (.I0(rst),
         .I1(data_o0[28]),
         .O(rst_31));
-  (* SOFT_HLUTNM = "soft_lutpair238" *) 
+  (* SOFT_HLUTNM = "soft_lutpair237" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[3]_i_8__3 
        (.I0(rst),
         .I1(data_o0[1]),
         .O(rst_3));
-  (* SOFT_HLUTNM = "soft_lutpair239" *) 
+  (* SOFT_HLUTNM = "soft_lutpair238" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[4]_i_8__3 
        (.I0(rst),
         .I1(data_o0[2]),
         .O(rst_4));
-  (* SOFT_HLUTNM = "soft_lutpair239" *) 
+  (* SOFT_HLUTNM = "soft_lutpair238" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[5]_i_8__3 
        (.I0(rst),
         .I1(data_o0[3]),
         .O(rst_5));
-  (* SOFT_HLUTNM = "soft_lutpair240" *) 
+  (* SOFT_HLUTNM = "soft_lutpair239" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[6]_i_8__3 
        (.I0(rst),
         .I1(data_o0[4]),
         .O(rst_6));
-  (* SOFT_HLUTNM = "soft_lutpair240" *) 
+  (* SOFT_HLUTNM = "soft_lutpair239" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[7]_i_8__3 
        (.I0(rst),
         .I1(data_o0[5]),
         .O(rst_7));
-  (* SOFT_HLUTNM = "soft_lutpair241" *) 
+  (* SOFT_HLUTNM = "soft_lutpair240" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[8]_i_8__3 
        (.I0(rst),
         .I1(data_o0[6]),
         .O(rst_8));
-  (* SOFT_HLUTNM = "soft_lutpair241" *) 
+  (* SOFT_HLUTNM = "soft_lutpair240" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[9]_i_8__3 
        (.I0(rst),
         .I1(data_o0[7]),
         .O(rst_9));
-  (* SOFT_HLUTNM = "soft_lutpair237" *) 
+  (* SOFT_HLUTNM = "soft_lutpair236" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \rx_data[28][0]_i_6 
@@ -127065,7 +127048,7 @@ module design_1_tinyriscv_top_IO_0_0_read_temperature
   wire [24:0]\reg_wdata_o_reg[24]_0 ;
   wire [1:0]state__0;
 
-  (* SOFT_HLUTNM = "soft_lutpair656" *) 
+  (* SOFT_HLUTNM = "soft_lutpair655" *) 
   LUT5 #(
     .INIT(32'hD9D9D9C8)) 
     \FSM_sequential_state[0]_i_1__1 
@@ -127075,7 +127058,7 @@ module design_1_tinyriscv_top_IO_0_0_read_temperature
         .I3(\FSM_sequential_state_reg[0]_0 ),
         .I4(state__0[1]),
         .O(\FSM_sequential_state[0]_i_1__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair656" *) 
+  (* SOFT_HLUTNM = "soft_lutpair655" *) 
   LUT5 #(
     .INIT(32'hD9FB0404)) 
     \FSM_sequential_state[1]_i_1__1 
@@ -127085,7 +127068,7 @@ module design_1_tinyriscv_top_IO_0_0_read_temperature
         .I3(\FSM_sequential_state_reg[0]_0 ),
         .I4(state__0[1]),
         .O(\FSM_sequential_state[1]_i_1__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair655" *) 
+  (* SOFT_HLUTNM = "soft_lutpair654" *) 
   LUT5 #(
     .INIT(32'h8CAE8888)) 
     \FSM_sequential_state[2]_i_1__0 
@@ -127126,14 +127109,14 @@ module design_1_tinyriscv_top_IO_0_0_read_temperature
         .I4(\pc_o_reg[31]_0 ),
         .I5(\FSM_sequential_state_reg[2]_0 ),
         .O(extend_hold_flag_o));
-  (* SOFT_HLUTNM = "soft_lutpair659" *) 
+  (* SOFT_HLUTNM = "soft_lutpair658" *) 
   LUT2 #(
     .INIT(4'hE)) 
     hold_flag_o_i_8
        (.I0(state__0[0]),
         .I1(state__0[1]),
         .O(hold_flag_o_i_8_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair657" *) 
+  (* SOFT_HLUTNM = "soft_lutpair656" *) 
   LUT4 #(
     .INIT(16'h0400)) 
     \mem_raddr_o[17]_i_1 
@@ -127142,7 +127125,7 @@ module design_1_tinyriscv_top_IO_0_0_read_temperature
         .I2(\mem_raddr_o_reg[30]_0 ),
         .I3(state__0[1]),
         .O(mem_raddr_o__0[17]));
-  (* SOFT_HLUTNM = "soft_lutpair658" *) 
+  (* SOFT_HLUTNM = "soft_lutpair657" *) 
   LUT4 #(
     .INIT(16'h0F08)) 
     \mem_raddr_o[30]_i_1 
@@ -127163,7 +127146,7 @@ module design_1_tinyriscv_top_IO_0_0_read_temperature
         .D(mem_raddr_o__0[30]),
         .Q(extend_mem_raddr_o[1]),
         .R(SR));
-  (* SOFT_HLUTNM = "soft_lutpair658" *) 
+  (* SOFT_HLUTNM = "soft_lutpair657" *) 
   LUT4 #(
     .INIT(16'hFF54)) 
     mem_req_o_i_1
@@ -127178,7 +127161,7 @@ module design_1_tinyriscv_top_IO_0_0_read_temperature
         .D(mem_req_o_i_1_n_0),
         .Q(RT_mem_req_o),
         .R(SR));
-  (* SOFT_HLUTNM = "soft_lutpair657" *) 
+  (* SOFT_HLUTNM = "soft_lutpair656" *) 
   LUT4 #(
     .INIT(16'h0004)) 
     \mem_waddr_o[17]_i_1 
@@ -127193,7 +127176,7 @@ module design_1_tinyriscv_top_IO_0_0_read_temperature
         .D(mem_waddr_o__0),
         .Q(extend_mem_waddr_o[0]),
         .R(SR));
-  (* SOFT_HLUTNM = "soft_lutpair659" *) 
+  (* SOFT_HLUTNM = "soft_lutpair658" *) 
   LUT3 #(
     .INIT(8'h02)) 
     \mem_wdata_o[7]_i_1 
@@ -127207,7 +127190,7 @@ module design_1_tinyriscv_top_IO_0_0_read_temperature
         .D(\mem_wdata_o[7]_i_1_n_0 ),
         .Q(RT_mem_wdata_o),
         .R(SR));
-  (* SOFT_HLUTNM = "soft_lutpair655" *) 
+  (* SOFT_HLUTNM = "soft_lutpair654" *) 
   LUT5 #(
     .INIT(32'h00370004)) 
     mem_we_o_i_1__1
@@ -127233,35 +127216,35 @@ module design_1_tinyriscv_top_IO_0_0_read_temperature
         .I4(\qout_r[31]_i_2__6 [0]),
         .I5(\qout_r[31]_i_2__6 [1]),
         .O(\FSM_sequential_state_reg[1]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair674" *) 
+  (* SOFT_HLUTNM = "soft_lutpair673" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_waddr_o[0]_i_1__0 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(\reg_waddr_store_reg_n_0_[0] ),
         .O(\reg_waddr_o[0]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair674" *) 
+  (* SOFT_HLUTNM = "soft_lutpair673" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_waddr_o[1]_i_1__0 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(\reg_waddr_store_reg_n_0_[1] ),
         .O(\reg_waddr_o[1]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair673" *) 
+  (* SOFT_HLUTNM = "soft_lutpair672" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_waddr_o[2]_i_1__0 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(\reg_waddr_store_reg_n_0_[2] ),
         .O(\reg_waddr_o[2]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair673" *) 
+  (* SOFT_HLUTNM = "soft_lutpair672" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_waddr_o[3]_i_1__0 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(\reg_waddr_store_reg_n_0_[3] ),
         .O(\reg_waddr_o[3]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair672" *) 
+  (* SOFT_HLUTNM = "soft_lutpair671" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_waddr_o[4]_i_1__0 
@@ -127334,175 +127317,175 @@ module design_1_tinyriscv_top_IO_0_0_read_temperature
         .D(D[4]),
         .Q(\reg_waddr_store_reg_n_0_[4] ),
         .R(SR));
-  (* SOFT_HLUTNM = "soft_lutpair672" *) 
+  (* SOFT_HLUTNM = "soft_lutpair671" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[0]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[0]),
         .O(reg_wdata_o__0[0]));
-  (* SOFT_HLUTNM = "soft_lutpair667" *) 
+  (* SOFT_HLUTNM = "soft_lutpair666" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[10]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[10]),
         .O(reg_wdata_o__0[10]));
-  (* SOFT_HLUTNM = "soft_lutpair666" *) 
+  (* SOFT_HLUTNM = "soft_lutpair665" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[11]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[11]),
         .O(reg_wdata_o__0[11]));
-  (* SOFT_HLUTNM = "soft_lutpair666" *) 
+  (* SOFT_HLUTNM = "soft_lutpair665" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[12]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[12]),
         .O(reg_wdata_o__0[12]));
-  (* SOFT_HLUTNM = "soft_lutpair665" *) 
+  (* SOFT_HLUTNM = "soft_lutpair664" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[13]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[13]),
         .O(reg_wdata_o__0[13]));
-  (* SOFT_HLUTNM = "soft_lutpair665" *) 
+  (* SOFT_HLUTNM = "soft_lutpair664" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[14]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[14]),
         .O(reg_wdata_o__0[14]));
-  (* SOFT_HLUTNM = "soft_lutpair664" *) 
+  (* SOFT_HLUTNM = "soft_lutpair663" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[15]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[15]),
         .O(reg_wdata_o__0[15]));
-  (* SOFT_HLUTNM = "soft_lutpair664" *) 
+  (* SOFT_HLUTNM = "soft_lutpair663" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[16]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[16]),
         .O(reg_wdata_o__0[16]));
-  (* SOFT_HLUTNM = "soft_lutpair663" *) 
+  (* SOFT_HLUTNM = "soft_lutpair662" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[17]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[17]),
         .O(reg_wdata_o__0[17]));
-  (* SOFT_HLUTNM = "soft_lutpair663" *) 
+  (* SOFT_HLUTNM = "soft_lutpair662" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[18]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[18]),
         .O(reg_wdata_o__0[18]));
-  (* SOFT_HLUTNM = "soft_lutpair662" *) 
+  (* SOFT_HLUTNM = "soft_lutpair661" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[19]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[19]),
         .O(reg_wdata_o__0[19]));
-  (* SOFT_HLUTNM = "soft_lutpair671" *) 
+  (* SOFT_HLUTNM = "soft_lutpair670" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[1]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[1]),
         .O(reg_wdata_o__0[1]));
-  (* SOFT_HLUTNM = "soft_lutpair662" *) 
+  (* SOFT_HLUTNM = "soft_lutpair661" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[20]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[20]),
         .O(reg_wdata_o__0[20]));
-  (* SOFT_HLUTNM = "soft_lutpair661" *) 
+  (* SOFT_HLUTNM = "soft_lutpair660" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[21]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[21]),
         .O(reg_wdata_o__0[21]));
-  (* SOFT_HLUTNM = "soft_lutpair661" *) 
+  (* SOFT_HLUTNM = "soft_lutpair660" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[22]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[22]),
         .O(reg_wdata_o__0[22]));
-  (* SOFT_HLUTNM = "soft_lutpair660" *) 
+  (* SOFT_HLUTNM = "soft_lutpair659" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[23]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[23]),
         .O(reg_wdata_o__0[23]));
-  (* SOFT_HLUTNM = "soft_lutpair660" *) 
+  (* SOFT_HLUTNM = "soft_lutpair659" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[24]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[24]),
         .O(reg_wdata_o__0[24]));
-  (* SOFT_HLUTNM = "soft_lutpair671" *) 
+  (* SOFT_HLUTNM = "soft_lutpair670" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[2]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[2]),
         .O(reg_wdata_o__0[2]));
-  (* SOFT_HLUTNM = "soft_lutpair670" *) 
+  (* SOFT_HLUTNM = "soft_lutpair669" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[3]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[3]),
         .O(reg_wdata_o__0[3]));
-  (* SOFT_HLUTNM = "soft_lutpair670" *) 
+  (* SOFT_HLUTNM = "soft_lutpair669" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[4]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[4]),
         .O(reg_wdata_o__0[4]));
-  (* SOFT_HLUTNM = "soft_lutpair669" *) 
+  (* SOFT_HLUTNM = "soft_lutpair668" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[5]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[5]),
         .O(reg_wdata_o__0[5]));
-  (* SOFT_HLUTNM = "soft_lutpair669" *) 
+  (* SOFT_HLUTNM = "soft_lutpair668" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[6]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[6]),
         .O(reg_wdata_o__0[6]));
-  (* SOFT_HLUTNM = "soft_lutpair668" *) 
+  (* SOFT_HLUTNM = "soft_lutpair667" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[7]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[7]),
         .O(reg_wdata_o__0[7]));
-  (* SOFT_HLUTNM = "soft_lutpair668" *) 
+  (* SOFT_HLUTNM = "soft_lutpair667" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[8]_i_1 
        (.I0(\FSM_sequential_state_reg[2]_0 ),
         .I1(m0_data_o_wzx[8]),
         .O(reg_wdata_o__0[8]));
-  (* SOFT_HLUTNM = "soft_lutpair667" *) 
+  (* SOFT_HLUTNM = "soft_lutpair666" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \reg_wdata_o[9]_i_1 
@@ -129499,7 +129482,7 @@ module design_1_tinyriscv_top_IO_0_0_regs
   wire \regs_reg_n_0_[27][9] ;
   wire [0:0]succ_reg;
 
-  (* SOFT_HLUTNM = "soft_lutpair632" *) 
+  (* SOFT_HLUTNM = "soft_lutpair631" *) 
   LUT3 #(
     .INIT(8'h47)) 
     over_i_2
@@ -146682,7 +146665,7 @@ module design_1_tinyriscv_top_IO_0_0_regs
         .D(D[9]),
         .Q(\regs_reg[9]_39 [9]),
         .R(1'b0));
-  (* SOFT_HLUTNM = "soft_lutpair632" *) 
+  (* SOFT_HLUTNM = "soft_lutpair631" *) 
   LUT3 #(
     .INIT(8'h47)) 
     succ_i_1
@@ -165746,224 +165729,224 @@ module design_1_tinyriscv_top_IO_0_0_rom
         .O(data_o0[8]),
         .WCLK(clk),
         .WE(s0_we_o));
-  (* SOFT_HLUTNM = "soft_lutpair258" *) 
+  (* SOFT_HLUTNM = "soft_lutpair257" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[10]_i_10__3 
        (.I0(rst),
         .I1(data_o0[9]),
         .O(rst_10));
-  (* SOFT_HLUTNM = "soft_lutpair258" *) 
+  (* SOFT_HLUTNM = "soft_lutpair257" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[11]_i_10__3 
        (.I0(rst),
         .I1(data_o0[10]),
         .O(rst_11));
-  (* SOFT_HLUTNM = "soft_lutpair259" *) 
+  (* SOFT_HLUTNM = "soft_lutpair258" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[12]_i_10__3 
        (.I0(rst),
         .I1(data_o0[11]),
         .O(rst_12));
-  (* SOFT_HLUTNM = "soft_lutpair259" *) 
+  (* SOFT_HLUTNM = "soft_lutpair258" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[13]_i_10__3 
        (.I0(rst),
         .I1(data_o0[12]),
         .O(rst_13));
-  (* SOFT_HLUTNM = "soft_lutpair260" *) 
+  (* SOFT_HLUTNM = "soft_lutpair259" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[14]_i_10__3 
        (.I0(rst),
         .I1(data_o0[13]),
         .O(rst_14));
-  (* SOFT_HLUTNM = "soft_lutpair260" *) 
+  (* SOFT_HLUTNM = "soft_lutpair259" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[15]_i_10__3 
        (.I0(rst),
         .I1(data_o0[14]),
         .O(rst_15));
-  (* SOFT_HLUTNM = "soft_lutpair261" *) 
+  (* SOFT_HLUTNM = "soft_lutpair260" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[16]_i_10__3 
        (.I0(rst),
         .I1(data_o0[15]),
         .O(rst_16));
-  (* SOFT_HLUTNM = "soft_lutpair261" *) 
+  (* SOFT_HLUTNM = "soft_lutpair260" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[17]_i_10__4 
        (.I0(rst),
         .I1(data_o0[16]),
         .O(rst_17));
-  (* SOFT_HLUTNM = "soft_lutpair262" *) 
+  (* SOFT_HLUTNM = "soft_lutpair261" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[18]_i_10__3 
        (.I0(rst),
         .I1(data_o0[17]),
         .O(rst_18));
-  (* SOFT_HLUTNM = "soft_lutpair262" *) 
+  (* SOFT_HLUTNM = "soft_lutpair261" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[19]_i_10__4 
        (.I0(rst),
         .I1(data_o0[18]),
         .O(rst_19));
-  (* SOFT_HLUTNM = "soft_lutpair253" *) 
+  (* SOFT_HLUTNM = "soft_lutpair252" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[1]_i_9__4 
        (.I0(rst),
         .I1(data_o0[0]),
         .O(rst_1));
-  (* SOFT_HLUTNM = "soft_lutpair263" *) 
+  (* SOFT_HLUTNM = "soft_lutpair262" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[20]_i_10__3 
        (.I0(rst),
         .I1(data_o0[19]),
         .O(rst_20));
-  (* SOFT_HLUTNM = "soft_lutpair263" *) 
+  (* SOFT_HLUTNM = "soft_lutpair262" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[21]_i_10__4 
        (.I0(rst),
         .I1(data_o0[20]),
         .O(rst_21));
-  (* SOFT_HLUTNM = "soft_lutpair264" *) 
+  (* SOFT_HLUTNM = "soft_lutpair263" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[22]_i_10__4 
        (.I0(rst),
         .I1(data_o0[21]),
         .O(rst_22));
-  (* SOFT_HLUTNM = "soft_lutpair264" *) 
+  (* SOFT_HLUTNM = "soft_lutpair263" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[23]_i_10__3 
        (.I0(rst),
         .I1(data_o0[22]),
         .O(rst_23));
-  (* SOFT_HLUTNM = "soft_lutpair265" *) 
+  (* SOFT_HLUTNM = "soft_lutpair264" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[24]_i_10__3 
        (.I0(rst),
         .I1(data_o0_0[24]),
         .O(rst_24));
-  (* SOFT_HLUTNM = "soft_lutpair265" *) 
+  (* SOFT_HLUTNM = "soft_lutpair264" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[25]_i_10__3 
        (.I0(rst),
         .I1(data_o0[23]),
         .O(rst_25));
-  (* SOFT_HLUTNM = "soft_lutpair266" *) 
+  (* SOFT_HLUTNM = "soft_lutpair265" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[26]_i_10__3 
        (.I0(rst),
         .I1(data_o0[24]),
         .O(rst_26));
-  (* SOFT_HLUTNM = "soft_lutpair266" *) 
+  (* SOFT_HLUTNM = "soft_lutpair265" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[27]_i_10__3 
        (.I0(rst),
         .I1(data_o0[25]),
         .O(rst_27));
-  (* SOFT_HLUTNM = "soft_lutpair267" *) 
+  (* SOFT_HLUTNM = "soft_lutpair266" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[28]_i_10__2 
        (.I0(rst),
         .I1(data_o0[26]),
         .O(rst_28));
-  (* SOFT_HLUTNM = "soft_lutpair267" *) 
+  (* SOFT_HLUTNM = "soft_lutpair266" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[29]_i_10__3 
        (.I0(rst),
         .I1(data_o0[27]),
         .O(rst_29));
-  (* SOFT_HLUTNM = "soft_lutpair254" *) 
+  (* SOFT_HLUTNM = "soft_lutpair253" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[2]_i_10__4 
        (.I0(rst),
         .I1(data_o0[1]),
         .O(rst_2));
-  (* SOFT_HLUTNM = "soft_lutpair268" *) 
+  (* SOFT_HLUTNM = "soft_lutpair267" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[30]_i_10__3 
        (.I0(rst),
         .I1(data_o0[28]),
         .O(rst_30));
-  (* SOFT_HLUTNM = "soft_lutpair268" *) 
+  (* SOFT_HLUTNM = "soft_lutpair267" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[31]_i_21__5 
        (.I0(rst),
         .I1(data_o0[29]),
         .O(rst_31));
-  (* SOFT_HLUTNM = "soft_lutpair254" *) 
+  (* SOFT_HLUTNM = "soft_lutpair253" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[3]_i_10__3 
        (.I0(rst),
         .I1(data_o0[2]),
         .O(rst_3));
-  (* SOFT_HLUTNM = "soft_lutpair255" *) 
+  (* SOFT_HLUTNM = "soft_lutpair254" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[4]_i_10__3 
        (.I0(rst),
         .I1(data_o0[3]),
         .O(rst_4));
-  (* SOFT_HLUTNM = "soft_lutpair255" *) 
+  (* SOFT_HLUTNM = "soft_lutpair254" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[5]_i_10__3 
        (.I0(rst),
         .I1(data_o0[4]),
         .O(rst_5));
-  (* SOFT_HLUTNM = "soft_lutpair256" *) 
+  (* SOFT_HLUTNM = "soft_lutpair255" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[6]_i_10__3 
        (.I0(rst),
         .I1(data_o0[5]),
         .O(rst_6));
-  (* SOFT_HLUTNM = "soft_lutpair256" *) 
+  (* SOFT_HLUTNM = "soft_lutpair255" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[7]_i_10__3 
        (.I0(rst),
         .I1(data_o0[6]),
         .O(rst_7));
-  (* SOFT_HLUTNM = "soft_lutpair257" *) 
+  (* SOFT_HLUTNM = "soft_lutpair256" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[8]_i_10__3 
        (.I0(rst),
         .I1(data_o0[7]),
         .O(rst_8));
-  (* SOFT_HLUTNM = "soft_lutpair257" *) 
+  (* SOFT_HLUTNM = "soft_lutpair256" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[9]_i_10__3 
        (.I0(rst),
         .I1(data_o0[8]),
         .O(rst_9));
-  (* SOFT_HLUTNM = "soft_lutpair253" *) 
+  (* SOFT_HLUTNM = "soft_lutpair252" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \rx_data[28][0]_i_8 
@@ -166160,7 +166143,7 @@ module design_1_tinyriscv_top_IO_0_0_spi
         .I3(p_0_in),
         .I4(\bit_index_reg_n_0_[0] ),
         .O(\bit_index[0]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair24" *) 
+  (* SOFT_HLUTNM = "soft_lutpair23" *) 
   LUT4 #(
     .INIT(16'hBF4F)) 
     \bit_index[1]_i_1 
@@ -166169,7 +166152,7 @@ module design_1_tinyriscv_top_IO_0_0_spi
         .I2(en),
         .I3(\bit_index_reg_n_0_[1] ),
         .O(\bit_index[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair24" *) 
+  (* SOFT_HLUTNM = "soft_lutpair23" *) 
   LUT5 #(
     .INIT(32'hEFFF10FF)) 
     \bit_index[2]_i_1 
@@ -166213,20 +166196,20 @@ module design_1_tinyriscv_top_IO_0_0_spi
         .D(\bit_index[3]_i_1_n_0 ),
         .Q(\bit_index_reg_n_0_[3] ),
         .R(1'b0));
-  (* SOFT_HLUTNM = "soft_lutpair29" *) 
+  (* SOFT_HLUTNM = "soft_lutpair28" *) 
   LUT1 #(
     .INIT(2'h1)) 
     \clk_cnt[0]_i_1 
        (.I0(clk_cnt_reg__0[0]),
         .O(p_0_in__0[0]));
-  (* SOFT_HLUTNM = "soft_lutpair29" *) 
+  (* SOFT_HLUTNM = "soft_lutpair28" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \clk_cnt[1]_i_1 
        (.I0(clk_cnt_reg__0[0]),
         .I1(clk_cnt_reg__0[1]),
         .O(p_0_in__0[1]));
-  (* SOFT_HLUTNM = "soft_lutpair27" *) 
+  (* SOFT_HLUTNM = "soft_lutpair26" *) 
   LUT3 #(
     .INIT(8'h6A)) 
     \clk_cnt[2]_i_1 
@@ -166234,7 +166217,7 @@ module design_1_tinyriscv_top_IO_0_0_spi
         .I1(clk_cnt_reg__0[1]),
         .I2(clk_cnt_reg__0[0]),
         .O(\clk_cnt[2]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair26" *) 
+  (* SOFT_HLUTNM = "soft_lutpair25" *) 
   LUT4 #(
     .INIT(16'h7F80)) 
     \clk_cnt[3]_i_1 
@@ -166243,7 +166226,7 @@ module design_1_tinyriscv_top_IO_0_0_spi
         .I2(clk_cnt_reg__0[2]),
         .I3(clk_cnt_reg__0[3]),
         .O(p_0_in__0[3]));
-  (* SOFT_HLUTNM = "soft_lutpair26" *) 
+  (* SOFT_HLUTNM = "soft_lutpair25" *) 
   LUT5 #(
     .INIT(32'h6AAAAAAA)) 
     \clk_cnt[4]_i_1 
@@ -166263,7 +166246,7 @@ module design_1_tinyriscv_top_IO_0_0_spi
         .I4(clk_cnt_reg__0[1]),
         .I5(clk_cnt_reg__0[4]),
         .O(\clk_cnt[5]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair25" *) 
+  (* SOFT_HLUTNM = "soft_lutpair24" *) 
   LUT4 #(
     .INIT(16'h6AAA)) 
     \clk_cnt[6]_i_1 
@@ -166272,7 +166255,7 @@ module design_1_tinyriscv_top_IO_0_0_spi
         .I2(clk_cnt_reg__0[4]),
         .I3(\clk_cnt[8]_i_3_n_0 ),
         .O(\clk_cnt[6]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair25" *) 
+  (* SOFT_HLUTNM = "soft_lutpair24" *) 
   LUT5 #(
     .INIT(32'h6AAAAAAA)) 
     \clk_cnt[7]_i_1 
@@ -166299,7 +166282,7 @@ module design_1_tinyriscv_top_IO_0_0_spi
         .I4(\clk_cnt[8]_i_3_n_0 ),
         .I5(clk_cnt_reg__0[7]),
         .O(p_0_in__0[8]));
-  (* SOFT_HLUTNM = "soft_lutpair27" *) 
+  (* SOFT_HLUTNM = "soft_lutpair26" *) 
   LUT4 #(
     .INIT(16'h8000)) 
     \clk_cnt[8]_i_3 
@@ -166401,7 +166384,7 @@ module design_1_tinyriscv_top_IO_0_0_spi
         .I4(spi_clk_edge_cnt[4]),
         .I5(spi_clk_edge_cnt[0]),
         .O(\rdata[7]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair22" *) 
+  (* SOFT_HLUTNM = "soft_lutpair21" *) 
   LUT5 #(
     .INIT(32'h00015554)) 
     \rdata[7]_i_2 
@@ -166464,7 +166447,7 @@ module design_1_tinyriscv_top_IO_0_0_spi
     \spi_clk_edge_cnt[0]_i_1 
        (.I0(spi_clk_edge_cnt[0]),
         .O(\spi_clk_edge_cnt[0]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair22" *) 
+  (* SOFT_HLUTNM = "soft_lutpair21" *) 
   LUT5 #(
     .INIT(32'h00FFFD00)) 
     \spi_clk_edge_cnt[1]_i_1 
@@ -166474,7 +166457,7 @@ module design_1_tinyriscv_top_IO_0_0_spi
         .I3(spi_clk_edge_cnt[0]),
         .I4(spi_clk_edge_cnt[1]),
         .O(\spi_clk_edge_cnt[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair28" *) 
+  (* SOFT_HLUTNM = "soft_lutpair27" *) 
   LUT3 #(
     .INIT(8'h6A)) 
     \spi_clk_edge_cnt[2]_i_1 
@@ -166482,7 +166465,7 @@ module design_1_tinyriscv_top_IO_0_0_spi
         .I1(spi_clk_edge_cnt[1]),
         .I2(spi_clk_edge_cnt[0]),
         .O(\spi_clk_edge_cnt[2]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair28" *) 
+  (* SOFT_HLUTNM = "soft_lutpair27" *) 
   LUT4 #(
     .INIT(16'h6AAA)) 
     \spi_clk_edge_cnt[3]_i_1 
@@ -166497,7 +166480,7 @@ module design_1_tinyriscv_top_IO_0_0_spi
        (.I0(en),
         .I1(rst),
         .O(\spi_clk_edge_cnt[4]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair23" *) 
+  (* SOFT_HLUTNM = "soft_lutpair22" *) 
   LUT5 #(
     .INIT(32'h7FEF8000)) 
     \spi_clk_edge_cnt[4]_i_3 
@@ -166581,7 +166564,7 @@ module design_1_tinyriscv_top_IO_0_0_spi
         .I2(en),
         .I3(rst),
         .O(spi_clk_edge_level_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair23" *) 
+  (* SOFT_HLUTNM = "soft_lutpair22" *) 
   LUT5 #(
     .INIT(32'hFFFFEFFF)) 
     spi_clk_edge_level_i_2
@@ -171700,7 +171683,6 @@ module design_1_tinyriscv_top_IO_0_0_tinyriscv_soc_top_joint
   wire iic_0_n_126;
   wire iic_0_n_127;
   wire iic_0_n_128;
-  wire iic_sda_in_core;
   wire io_sda_wzx;
   wire io_sda_zb;
   wire jtag_TCK;
@@ -172860,7 +172842,6 @@ module design_1_tinyriscv_top_IO_0_0_tinyriscv_soc_top_joint
         .chip_sel(chip_sel),
         .chip_sel_0(iic_0_n_1),
         .clk(clk),
-        .iic_sda_in_core(iic_sda_in_core),
         .io_sda_zb(io_sda_zb),
         .p_0_in0(p_0_in0),
         .rst(rst),
@@ -173211,7 +173192,7 @@ module design_1_tinyriscv_top_IO_0_0_tinyriscv_soc_top_joint
         .\gpio_ctrl_reg[0]_0 (u_uart_debug_n_225),
         .grant(\u_rib/grant ),
         .halted_ind(halted_ind),
-        .iic_sda_in_core(iic_sda_in_core),
+        .io_sda_zb(io_sda_zb),
         .jtag_TCK(jtag_TCK),
         .jtag_TDI(jtag_TDI),
         .jtag_TDO(jtag_TDO),
@@ -175417,7 +175398,7 @@ module design_1_tinyriscv_top_IO_0_0_tinyriscv_zb
         .state0_carry__2_0({u_id_ex_n_340,u_id_ex_n_341,u_id_ex_n_342,u_id_ex_n_343}),
         .\timer_value_reg[0] (u_id_ex_n_203),
         .\timer_value_reg[0]_0 (u_id_ex_n_94));
-  (* SOFT_HLUTNM = "soft_lutpair1010" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1009" *) 
   LUT3 #(
     .INIT(8'hF4)) 
     \spi_ctrl[10]_i_4 
@@ -175425,7 +175406,7 @@ module design_1_tinyriscv_top_IO_0_0_tinyriscv_zb
         .I1(u_id_ex_n_94),
         .I2(extend_mem_wdata_o[10]),
         .O(m0_data_i_zb[9]));
-  (* SOFT_HLUTNM = "soft_lutpair1011" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1010" *) 
   LUT3 #(
     .INIT(8'hF4)) 
     \spi_ctrl[11]_i_4 
@@ -175433,7 +175414,7 @@ module design_1_tinyriscv_top_IO_0_0_tinyriscv_zb
         .I1(u_id_ex_n_94),
         .I2(extend_mem_wdata_o[11]),
         .O(m0_data_i_zb[10]));
-  (* SOFT_HLUTNM = "soft_lutpair1012" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1011" *) 
   LUT3 #(
     .INIT(8'hF4)) 
     \spi_ctrl[12]_i_4 
@@ -175441,7 +175422,7 @@ module design_1_tinyriscv_top_IO_0_0_tinyriscv_zb
         .I1(u_id_ex_n_94),
         .I2(extend_mem_wdata_o[12]),
         .O(m0_data_i_zb[11]));
-  (* SOFT_HLUTNM = "soft_lutpair1013" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1012" *) 
   LUT3 #(
     .INIT(8'hF4)) 
     \spi_ctrl[13]_i_4 
@@ -175449,7 +175430,7 @@ module design_1_tinyriscv_top_IO_0_0_tinyriscv_zb
         .I1(u_id_ex_n_94),
         .I2(extend_mem_wdata_o[13]),
         .O(m0_data_i_zb[12]));
-  (* SOFT_HLUTNM = "soft_lutpair1013" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1012" *) 
   LUT3 #(
     .INIT(8'hF4)) 
     \spi_ctrl[14]_i_4 
@@ -175457,7 +175438,7 @@ module design_1_tinyriscv_top_IO_0_0_tinyriscv_zb
         .I1(u_id_ex_n_94),
         .I2(extend_mem_wdata_o[14]),
         .O(m0_data_i_zb[13]));
-  (* SOFT_HLUTNM = "soft_lutpair1012" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1011" *) 
   LUT3 #(
     .INIT(8'hF4)) 
     \spi_ctrl[15]_i_5 
@@ -175652,7 +175633,7 @@ module design_1_tinyriscv_top_IO_0_0_tinyriscv_zb
         .I2(IF_mem_wdata_o[7]),
         .I3(RT_mem_wdata_o),
         .O(m0_data_i_zb[6]));
-  (* SOFT_HLUTNM = "soft_lutpair1010" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1009" *) 
   LUT3 #(
     .INIT(8'hF4)) 
     \spi_ctrl[8]_i_4 
@@ -175660,7 +175641,7 @@ module design_1_tinyriscv_top_IO_0_0_tinyriscv_zb
         .I1(u_id_ex_n_94),
         .I2(extend_mem_wdata_o[8]),
         .O(m0_data_i_zb[7]));
-  (* SOFT_HLUTNM = "soft_lutpair1011" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1010" *) 
   LUT3 #(
     .INIT(8'hF4)) 
     \spi_ctrl[9]_i_4 
@@ -176805,20 +176786,20 @@ module design_1_tinyriscv_top_IO_0_0_uart
   wire [3:0]\NLW_state_reg[3]_i_4_O_UNCONNECTED ;
   wire [3:0]\NLW_state_reg[3]_i_7_O_UNCONNECTED ;
 
-  (* SOFT_HLUTNM = "soft_lutpair1197" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1196" *) 
   LUT1 #(
     .INIT(2'h1)) 
     \bit_cnt[0]_i_1 
        (.I0(bit_cnt_reg__0[0]),
         .O(p_0_in__1[0]));
-  (* SOFT_HLUTNM = "soft_lutpair1197" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1196" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \bit_cnt[1]_i_1 
        (.I0(bit_cnt_reg__0[0]),
         .I1(bit_cnt_reg__0[1]),
         .O(p_0_in__1[1]));
-  (* SOFT_HLUTNM = "soft_lutpair1184" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1183" *) 
   LUT3 #(
     .INIT(8'h78)) 
     \bit_cnt[2]_i_1 
@@ -176845,7 +176826,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I3(\state_reg_n_0_[2] ),
         .I4(\state_reg_n_0_[0] ),
         .O(\bit_cnt[3]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1184" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1183" *) 
   LUT4 #(
     .INIT(16'h7F80)) 
     \bit_cnt[3]_i_3 
@@ -176878,14 +176859,14 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .D(p_0_in__1[3]),
         .Q(bit_cnt_reg__0[3]),
         .R(\bit_cnt[3]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1196" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1195" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \byte_count[0]_i_1 
        (.I0(sid_state__0[1]),
         .I1(\byte_count_reg_n_0_[0] ),
         .O(byte_count[0]));
-  (* SOFT_HLUTNM = "soft_lutpair1182" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1181" *) 
   LUT3 #(
     .INIT(8'h48)) 
     \byte_count[1]_i_1 
@@ -176893,7 +176874,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I1(sid_state__0[1]),
         .I2(\byte_count_reg_n_0_[1] ),
         .O(byte_count[1]));
-  (* SOFT_HLUTNM = "soft_lutpair1180" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1179" *) 
   LUT4 #(
     .INIT(16'h7080)) 
     \byte_count[2]_i_1 
@@ -176910,7 +176891,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I2(sid_state__0[0]),
         .I3(sid_state__0[2]),
         .O(\byte_count[3]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1180" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1179" *) 
   LUT5 #(
     .INIT(32'h7F008000)) 
     \byte_count[3]_i_2 
@@ -177240,7 +177221,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
     \rx_clk_edge_cnt[0]_i_1 
        (.I0(rx_clk_edge_cnt[0]),
         .O(\rx_clk_edge_cnt[0]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1183" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1182" *) 
   LUT4 #(
     .INIT(16'h33C4)) 
     \rx_clk_edge_cnt[1]_i_1 
@@ -177249,7 +177230,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I2(rx_clk_edge_cnt[2]),
         .I3(rx_clk_edge_cnt[1]),
         .O(\rx_clk_edge_cnt[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1193" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1192" *) 
   LUT3 #(
     .INIT(8'h6C)) 
     \rx_clk_edge_cnt[2]_i_1 
@@ -177273,7 +177254,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I4(rx_div_cnt[2]),
         .I5(rx_clk_cnt_reg[2]),
         .O(\rx_clk_edge_cnt[3]_i_10_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1181" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1180" *) 
   LUT4 #(
     .INIT(16'h7B80)) 
     \rx_clk_edge_cnt[3]_i_3 
@@ -177526,7 +177507,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .D(\rx_data[7]_i_2_n_0 ),
         .Q(\rx_data_reg_n_0_[7] ),
         .R(rx_data));
-  (* SOFT_HLUTNM = "soft_lutpair1190" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1189" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[0]_i_1 
@@ -177534,7 +177515,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I1(rx_div_cnt1),
         .I2(\uart_baud_reg_n_0_[0] ),
         .O(\rx_div_cnt[0]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1188" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1187" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[10]_i_1 
@@ -177542,7 +177523,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I1(rx_div_cnt1),
         .I2(Q[8]),
         .O(\rx_div_cnt[10]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1192" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1191" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[11]_i_1 
@@ -177550,7 +177531,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I1(rx_div_cnt1),
         .I2(Q[9]),
         .O(\rx_div_cnt[11]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1189" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1188" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[12]_i_1 
@@ -177558,7 +177539,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I1(rx_div_cnt1),
         .I2(Q[10]),
         .O(\rx_div_cnt[12]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1189" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1188" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[13]_i_1 
@@ -177566,7 +177547,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I1(rx_div_cnt1),
         .I2(Q[11]),
         .O(\rx_div_cnt[13]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1190" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1189" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[14]_i_1 
@@ -177574,7 +177555,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I1(rx_div_cnt1),
         .I2(Q[12]),
         .O(\rx_div_cnt[14]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1181" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1180" *) 
   LUT5 #(
     .INIT(32'h00000004)) 
     \rx_div_cnt[14]_i_2 
@@ -177594,7 +177575,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I4(rx_start),
         .I5(rx_clk_edge_cnt[0]),
         .O(\rx_div_cnt[15]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1192" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1191" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[1]_i_1 
@@ -177609,7 +177590,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I1(rx_div_cnt1),
         .I2(Q[0]),
         .O(\rx_div_cnt[2]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1191" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1190" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[3]_i_1 
@@ -177617,7 +177598,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I1(rx_div_cnt1),
         .I2(Q[1]),
         .O(\rx_div_cnt[3]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1191" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1190" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[4]_i_1 
@@ -177625,7 +177606,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I1(rx_div_cnt1),
         .I2(Q[2]),
         .O(\rx_div_cnt[4]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1187" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1186" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[5]_i_1 
@@ -177633,7 +177614,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I1(rx_div_cnt1),
         .I2(Q[3]),
         .O(\rx_div_cnt[5]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1187" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1186" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[6]_i_1 
@@ -177641,7 +177622,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I1(rx_div_cnt1),
         .I2(Q[4]),
         .O(\rx_div_cnt[6]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1186" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1185" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[7]_i_1 
@@ -177649,7 +177630,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I1(rx_div_cnt1),
         .I2(Q[5]),
         .O(\rx_div_cnt[7]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1186" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1185" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[8]_i_1 
@@ -177657,7 +177638,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I1(rx_div_cnt1),
         .I2(Q[6]),
         .O(\rx_div_cnt[8]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1188" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1187" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[9]_i_1 
@@ -177771,7 +177752,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I4(rst),
         .I5(rx_start),
         .O(rx_over_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair1183" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1182" *) 
   LUT4 #(
     .INIT(16'h0008)) 
     rx_over_i_2
@@ -177780,7 +177761,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I2(rx_clk_edge_cnt[2]),
         .I3(rx_clk_edge_cnt[1]),
         .O(rx_over8_in__0));
-  (* SOFT_HLUTNM = "soft_lutpair1193" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1192" *) 
   LUT3 #(
     .INIT(8'h1E)) 
     rx_over_i_3
@@ -177815,7 +177796,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .D(rx_start_i_1_n_0),
         .Q(rx_start),
         .R(p_0_in0));
-  (* SOFT_HLUTNM = "soft_lutpair1177" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1176" *) 
   LUT5 #(
     .INIT(32'h0030B000)) 
     \sid_data[0]_i_1 
@@ -177835,14 +177816,14 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I4(sid_state__0[0]),
         .I5(\sid_state[1]_i_3_n_0 ),
         .O(\sid_data[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1196" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1195" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \sid_data[1]_i_2 
        (.I0(sid_state__0[1]),
         .I1(p_1_in[0]),
         .O(\sid_data[1]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1177" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1176" *) 
   LUT5 #(
     .INIT(32'h000A2800)) 
     \sid_data[2]_i_1 
@@ -177886,7 +177867,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .D(\sid_data[4]_i_1_n_0 ),
         .Q(\sid_data_reg[4]_0 [3]),
         .R(p_0_in0));
-  (* SOFT_HLUTNM = "soft_lutpair1179" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1178" *) 
   LUT5 #(
     .INIT(32'h00080000)) 
     sid_done_i_1
@@ -177921,7 +177902,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I3(p_1_in[0]),
         .I4(sid_state__0[0]),
         .O(p_0_in__0[1]));
-  (* SOFT_HLUTNM = "soft_lutpair1182" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1181" *) 
   LUT4 #(
     .INIT(16'hFDFF)) 
     \sid_state[1]_i_2 
@@ -177930,7 +177911,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I2(\byte_count_reg_n_0_[2] ),
         .I3(\byte_count_reg_n_0_[0] ),
         .O(\sid_state[1]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1179" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1178" *) 
   LUT4 #(
     .INIT(16'h5700)) 
     \sid_state[1]_i_3 
@@ -177977,7 +177958,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .D(p_0_in__0[2]),
         .Q(sid_state__0[2]),
         .R(p_0_in0));
-  (* SOFT_HLUTNM = "soft_lutpair1195" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1194" *) 
   LUT3 #(
     .INIT(8'hF8)) 
     \state[0]_i_1__2 
@@ -177985,7 +177966,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I1(\state_reg_n_0_[2] ),
         .I2(\state_reg_n_0_[3] ),
         .O(state[0]));
-  (* SOFT_HLUTNM = "soft_lutpair1185" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1184" *) 
   LUT4 #(
     .INIT(16'hFF10)) 
     \state[1]_i_1__3 
@@ -177994,7 +177975,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I2(bit_cnt_reg__0[1]),
         .I3(\state_reg_n_0_[0] ),
         .O(state[1]));
-  (* SOFT_HLUTNM = "soft_lutpair1194" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1193" *) 
   LUT3 #(
     .INIT(8'hF8)) 
     \state[2]_i_1__2 
@@ -178051,7 +178032,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I3(state1),
         .I4(\state[3]_i_5__1_n_0 ),
         .O(\state[3]_i_1__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1194" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1193" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \state[3]_i_2__1 
@@ -178068,7 +178049,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I4(\state_reg_n_0_[2] ),
         .I5(\state_reg_n_0_[1] ),
         .O(\state[3]_i_3__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1178" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1177" *) 
   LUT4 #(
     .INIT(16'h0004)) 
     \state[3]_i_5__1 
@@ -178077,7 +178058,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I2(\state_reg_n_0_[3] ),
         .I3(\state_reg_n_0_[2] ),
         .O(\state[3]_i_5__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1195" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1194" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \state[3]_i_6__1 
@@ -178148,7 +178129,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I4(rst),
         .I5(\state[3]_i_5__1_n_0 ),
         .O(tx_data_ready_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair1185" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1184" *) 
   LUT3 #(
     .INIT(8'h02)) 
     tx_data_ready_i_2
@@ -178246,7 +178227,7 @@ module design_1_tinyriscv_top_IO_0_0_uart
         .I4(\state_reg_n_0_[1] ),
         .I5(\state_reg_n_0_[2] ),
         .O(tx_reg_i_2_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair1178" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1177" *) 
   LUT5 #(
     .INIT(32'h01011600)) 
     tx_reg_i_3
@@ -181680,7 +181661,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\A0[31]_i_6_n_0 ),
         .I5(\A0[31]_i_7_n_0 ),
         .O(\mem_addr_o_reg[19]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1077" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1076" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \A0[31]_i_11 
@@ -181688,7 +181669,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(m3_addr_i[14]),
         .I2(\mem_addr_o_reg[30]_0 ),
         .O(s6_addr_o[14]));
-  (* SOFT_HLUTNM = "soft_lutpair1073" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1072" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \A0[31]_i_12 
@@ -181696,7 +181677,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(m3_addr_i[15]),
         .I2(\mem_addr_o_reg[30]_0 ),
         .O(s6_addr_o[15]));
-  (* SOFT_HLUTNM = "soft_lutpair1071" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1070" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \A0[31]_i_13 
@@ -181710,7 +181691,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
        (.I0(s6_addr_o[2]),
         .I1(s6_addr_o[3]),
         .O(\A0[31]_i_14_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1129" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1128" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \A0[31]_i_15 
@@ -181723,7 +181704,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
        (.I0(s6_addr_o[8]),
         .I1(s6_addr_o[9]),
         .O(\A0[31]_i_16_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1045" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1044" *) 
   LUT4 #(
     .INIT(16'h0001)) 
     \A0[31]_i_17 
@@ -181742,7 +181723,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(s6_addr_o[18]),
         .I5(s6_addr_o[20]),
         .O(\A0[31]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1078" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1077" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \A0[31]_i_25 
@@ -181750,7 +181731,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(m3_addr_i[11]),
         .I2(\mem_addr_o_reg[30]_0 ),
         .O(s6_addr_o[11]));
-  (* SOFT_HLUTNM = "soft_lutpair1084" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1083" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \A0[31]_i_26 
@@ -181758,7 +181739,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(mem_addr_o[3]),
         .I2(\mem_addr_o_reg[30]_0 ),
         .O(s6_addr_o[6]));
-  (* SOFT_HLUTNM = "soft_lutpair1083" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1082" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \A0[31]_i_27 
@@ -181766,7 +181747,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(mem_addr_o[2]),
         .I2(\mem_addr_o_reg[30]_0 ),
         .O(s6_addr_o[5]));
-  (* SOFT_HLUTNM = "soft_lutpair1082" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1081" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \A0[31]_i_3 
@@ -181774,7 +181755,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(mem_addr_o[6]),
         .I2(\mem_addr_o_reg[30]_0 ),
         .O(s6_addr_o[12]));
-  (* SOFT_HLUTNM = "soft_lutpair1075" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1074" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \A0[31]_i_4 
@@ -181782,7 +181763,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(mem_addr_o[7]),
         .I2(\mem_addr_o_reg[30]_0 ),
         .O(s6_addr_o[13]));
-  (* SOFT_HLUTNM = "soft_lutpair1079" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1078" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \A0[31]_i_5 
@@ -181821,14 +181802,14 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\C[31]_i_3_n_0 ),
         .I5(\A1[31]_i_5_n_0 ),
         .O(\mem_addr_o_reg[16]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair1081" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1080" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \A1[31]_i_2 
        (.I0(\A3[31]_i_2_n_0 ),
         .I1(s6_addr_o[1]),
         .O(\A1[31]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1131" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1130" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \A1[31]_i_3 
@@ -181842,7 +181823,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(m3_addr_i[16]),
         .I2(\mem_addr_o_reg[30]_0 ),
         .O(\mem_addr_o_reg[17]_0 [0]));
-  (* SOFT_HLUTNM = "soft_lutpair1130" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1129" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \A1[31]_i_5 
@@ -181885,7 +181866,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
        (.I0(\mem_addr_o_reg[17]_0 [1]),
         .I1(\mem_addr_o_reg[17]_0 [0]),
         .O(\A3[31]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1072" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1071" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \A3[31]_i_4 
@@ -181893,7 +181874,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(m3_addr_i[2]),
         .I2(\mem_addr_o_reg[30]_0 ),
         .O(s6_addr_o[2]));
-  (* SOFT_HLUTNM = "soft_lutpair1082" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1081" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \A3[31]_i_5 
@@ -181901,7 +181882,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(mem_addr_o[1]),
         .I2(\mem_addr_o_reg[30]_0 ),
         .O(s6_addr_o[4]));
-  (* SOFT_HLUTNM = "soft_lutpair1075" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1074" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \A3[31]_i_6 
@@ -181909,7 +181890,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(m3_addr_i[3]),
         .I2(\mem_addr_o_reg[30]_0 ),
         .O(s6_addr_o[3]));
-  (* SOFT_HLUTNM = "soft_lutpair1086" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1085" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \A3[31]_i_7 
@@ -181917,7 +181898,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(m3_addr_i[7]),
         .I2(\mem_addr_o_reg[30]_0 ),
         .O(s6_addr_o[7]));
-  (* SOFT_HLUTNM = "soft_lutpair1086" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1085" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \A3[31]_i_8 
@@ -181925,7 +181906,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(mem_addr_o[4]),
         .I2(\mem_addr_o_reg[30]_0 ),
         .O(s6_addr_o[8]));
-  (* SOFT_HLUTNM = "soft_lutpair1045" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1044" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \A3[31]_i_9 
@@ -181952,7 +181933,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(mem_addr_o[13]),
         .I5(\B0[31]_i_5_n_0 ),
         .O(\B0[31]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1072" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1071" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \B0[31]_i_3 
@@ -181995,21 +181976,21 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\B0[31]_i_2_n_0 ),
         .I5(\B1[31]_i_2_n_0 ),
         .O(\mem_addr_o_reg[17]_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair1130" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1129" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \B2[31]_i_2 
        (.I0(\B3[31]_i_2_n_0 ),
         .I1(\mem_addr_o_reg[17]_0 [0]),
         .O(\B2[31]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1131" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1130" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \B2[31]_i_3 
        (.I0(s6_addr_o[18]),
         .I1(\A2_reg[31] ),
         .O(\B2[31]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1081" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1080" *) 
   LUT3 #(
     .INIT(8'h10)) 
     \B3[31]_i_1 
@@ -182037,14 +182018,14 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(s6_addr_o[18]),
         .I5(\B0[31]_i_2_n_0 ),
         .O(\B3[31]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1129" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1128" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \B3[31]_i_4 
        (.I0(s6_addr_o[11]),
         .I1(s6_addr_o[12]),
         .O(\B3[31]_i_4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1084" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1083" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \B3[31]_i_5 
@@ -182052,7 +182033,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(mem_addr_o[5]),
         .I2(\mem_addr_o_reg[30]_0 ),
         .O(s6_addr_o[9]));
-  (* SOFT_HLUTNM = "soft_lutpair1083" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1082" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \B3[31]_i_6 
@@ -182104,7 +182085,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(m3_addr_i[17]),
         .I2(\mem_addr_o_reg[30]_0 ),
         .O(\mem_addr_o_reg[17]_0 [1]));
-  (* SOFT_HLUTNM = "soft_lutpair1016" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1015" *) 
   LUT5 #(
     .INIT(32'hAAAAEAAA)) 
     \C[31]_i_6 
@@ -182114,7 +182095,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I3(m3_addr_i[29]),
         .I4(m3_addr_i[28]),
         .O(s6_we_o));
-  (* SOFT_HLUTNM = "soft_lutpair1071" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1070" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \C[31]_i_7 
@@ -182158,7 +182139,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\reg_wdata_o[24]_i_2 [1]),
         .I5(s6_data_i[1]),
         .O(\spi_data_reg[1] ));
-  (* SOFT_HLUTNM = "soft_lutpair1043" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1042" *) 
   LUT4 #(
     .INIT(16'h0008)) 
     \IIC_DEVICE_ADDR[31]_i_1 
@@ -182167,42 +182148,42 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(\mem_addr_o_reg[17]_1 [1]),
         .I3(\IIC_STATE_reg[31]_1 ),
         .O(\mem_addr_o_reg[16]_3 ));
-  (* SOFT_HLUTNM = "soft_lutpair1073" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1072" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \IIC_DEVICE_ADDR[31]_i_24 
        (.I0(\mem_addr_o_reg[30]_2 ),
         .I1(m3_addr_i[15]),
         .O(\mem_addr_o_reg[15]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1077" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1076" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \IIC_DEVICE_ADDR[31]_i_26 
        (.I0(\mem_addr_o_reg[30]_2 ),
         .I1(m3_addr_i[14]),
         .O(\mem_addr_o_reg[14]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1148" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1147" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \IIC_DEVICE_ADDR[31]_i_30 
        (.I0(\mem_addr_o_reg[30]_2 ),
         .I1(m3_addr_i[7]),
         .O(\mem_addr_o_reg[7]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1148" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1147" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \IIC_DEVICE_ADDR[31]_i_32 
        (.I0(\mem_addr_o_reg[30]_2 ),
         .I1(mem_addr_o[3]),
         .O(\mem_addr_o_reg[6]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1076" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1075" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \IIC_DEVICE_ADDR[31]_i_36 
        (.I0(\mem_addr_o_reg[30]_2 ),
         .I1(m3_addr_i[3]),
         .O(\mem_addr_o_reg[3]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair1074" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1073" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \IIC_DEVICE_ADDR[31]_i_38 
@@ -182228,7 +182209,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I3(mem_addr_o[7]),
         .I4(\IIC_DEVICE_ADDR[31]_i_3_2 ),
         .O(\mem_addr_o_reg[12]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1030" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1029" *) 
   LUT5 #(
     .INIT(32'hFFFFFCEC)) 
     \IIC_DEVICE_ADDR[31]_i_9 
@@ -182238,7 +182219,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I3(m3_addr_i[11]),
         .I4(\IIC_DEVICE_ADDR[31]_i_3_0 ),
         .O(\mem_addr_o_reg[10]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair1085" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1084" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \IIC_STATE[0]_i_1 
@@ -182253,7 +182234,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(\mem_addr_o_reg[17]_1 [1]),
         .I2(s7_data_o[1]),
         .O(\mem_addr_o_reg[16]_4 [1]));
-  (* SOFT_HLUTNM = "soft_lutpair1043" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1042" *) 
   LUT4 #(
     .INIT(16'h3100)) 
     \IIC_STATE[31]_i_2 
@@ -182317,7 +182298,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(m3_addr_i[28]),
         .I5(m3_addr_i[29]),
         .O(\mem_addr_o_reg[30]_4 ));
-  (* SOFT_HLUTNM = "soft_lutpair1014" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1013" *) 
   LUT5 #(
     .INIT(32'h00000040)) 
     _rom_reg_0_255_0_0_i_15
@@ -182384,7 +182365,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(m3_addr_i[3]),
         .I2(\mem_addr_o_reg[30]_4 ),
         .O(A[1]));
-  (* SOFT_HLUTNM = "soft_lutpair1023" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1022" *) 
   LUT5 #(
     .INIT(32'h0800FFFF)) 
     \addr[31]_i_1 
@@ -182394,7 +182375,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I3(\mem_addr_o_reg[17]_1 [0]),
         .I4(rst),
         .O(rst_33));
-  (* SOFT_HLUTNM = "soft_lutpair1035" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1034" *) 
   LUT5 #(
     .INIT(32'h00001F00)) 
     \crc_bit_index[0]_i_1 
@@ -182404,7 +182385,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I3(state[11]),
         .I4(\crc_bit_index_reg_n_0_[0] ),
         .O(\crc_bit_index[0]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1052" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1051" *) 
   LUT4 #(
     .INIT(16'h0440)) 
     \crc_bit_index[1]_i_1 
@@ -182413,7 +182394,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(\crc_bit_index_reg_n_0_[0] ),
         .I3(\crc_bit_index_reg_n_0_[1] ),
         .O(\crc_bit_index[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1035" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1034" *) 
   LUT5 #(
     .INIT(32'h04444000)) 
     \crc_bit_index[2]_i_1 
@@ -182433,7 +182414,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(state[10]),
         .I5(state[11]),
         .O(crc_bit_index));
-  (* SOFT_HLUTNM = "soft_lutpair1036" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1035" *) 
   LUT5 #(
     .INIT(32'h00028000)) 
     \crc_bit_index[3]_i_2 
@@ -182467,14 +182448,14 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .D(\crc_bit_index[3]_i_2_n_0 ),
         .Q(\crc_bit_index_reg_n_0_[3] ),
         .R(\state[13]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1059" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1058" *) 
   LUT2 #(
     .INIT(4'h7)) 
     \crc_byte_index[0]_i_1 
        (.I0(\crc_byte_index_reg_n_0_[0] ),
         .I1(state[11]),
         .O(\crc_byte_index[0]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1089" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1088" *) 
   LUT3 #(
     .INIT(8'h60)) 
     \crc_byte_index[1]_i_1 
@@ -182482,7 +182463,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(\crc_byte_index_reg_n_0_[0] ),
         .I2(state[11]),
         .O(\crc_byte_index[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1018" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1017" *) 
   LUT4 #(
     .INIT(16'h2A80)) 
     \crc_byte_index[2]_i_1 
@@ -182491,7 +182472,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(\crc_byte_index_reg_n_0_[1] ),
         .I3(\crc_byte_index_reg_n_0_[2] ),
         .O(\crc_byte_index[2]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1018" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1017" *) 
   LUT5 #(
     .INIT(32'h2AAA8000)) 
     \crc_byte_index[3]_i_1 
@@ -182511,7 +182492,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\crc_byte_index_reg_n_0_[3] ),
         .I5(\crc_byte_index_reg_n_0_[4] ),
         .O(\crc_byte_index[4]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1089" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1088" *) 
   LUT3 #(
     .INIT(8'h28)) 
     \crc_byte_index[5]_i_1 
@@ -182528,7 +182509,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I3(\crc_byte_index_reg_n_0_[0] ),
         .I4(\crc_byte_index_reg_n_0_[4] ),
         .O(\crc_byte_index[5]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1065" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1064" *) 
   LUT3 #(
     .INIT(8'h28)) 
     \crc_byte_index[6]_i_1 
@@ -182544,7 +182525,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(state[10]),
         .I3(state[11]),
         .O(crc_byte_index));
-  (* SOFT_HLUTNM = "soft_lutpair1065" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1064" *) 
   LUT4 #(
     .INIT(16'h2A80)) 
     \crc_byte_index[7]_i_2 
@@ -182563,7 +182544,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(state[4]),
         .I5(\crc_byte_index[7]_i_7_n_0 ),
         .O(\crc_byte_index[7]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1052" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1051" *) 
   LUT4 #(
     .INIT(16'h0001)) 
     \crc_byte_index[7]_i_4 
@@ -182582,14 +182563,14 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\crc_byte_index_reg_n_0_[3] ),
         .I5(\crc_byte_index_reg_n_0_[5] ),
         .O(\crc_byte_index[7]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1055" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1054" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \crc_byte_index[7]_i_6 
        (.I0(state[9]),
         .I1(state[8]),
         .O(\crc_byte_index[7]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1067" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1066" *) 
   LUT4 #(
     .INIT(16'h0001)) 
     \crc_byte_index[7]_i_7 
@@ -182755,7 +182736,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\crc_byte_index_reg_n_0_[0] ),
         .I5(\rx_data_reg_n_0_[24][0] ),
         .O(\crc_result[0]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1054" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1053" *) 
   LUT4 #(
     .INIT(16'hE2FF)) 
     \crc_result[10]_i_1 
@@ -182764,7 +182745,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(p_0_in_1[9]),
         .I3(state[11]),
         .O(\crc_result[10]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1054" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1053" *) 
   LUT4 #(
     .INIT(16'hE2FF)) 
     \crc_result[11]_i_1 
@@ -182790,7 +182771,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I3(p_0_in_1[12]),
         .I4(state[11]),
         .O(\crc_result[13]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1056" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1055" *) 
   LUT4 #(
     .INIT(16'hE2FF)) 
     \crc_result[14]_i_1 
@@ -182808,7 +182789,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I3(\crc_result[15]_i_3_n_0 ),
         .I4(\crc_bit_index_reg_n_0_[3] ),
         .O(crc_result));
-  (* SOFT_HLUTNM = "soft_lutpair1056" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1055" *) 
   LUT4 #(
     .INIT(16'hE2FF)) 
     \crc_result[15]_i_2 
@@ -183587,7 +183568,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\crc_byte_index_reg_n_0_[0] ),
         .I5(\rx_data_reg_n_0_[24][7] ),
         .O(\crc_result[7]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1053" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1052" *) 
   LUT4 #(
     .INIT(16'hE2FF)) 
     \crc_result[8]_i_1 
@@ -183596,7 +183577,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(p_0_in_1[7]),
         .I3(state[11]),
         .O(\crc_result[8]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1053" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1052" *) 
   LUT4 #(
     .INIT(16'hE2FF)) 
     \crc_result[9]_i_1 
@@ -183901,7 +183882,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .D(\crc_result[9]_i_1_n_0 ),
         .Q(p_0_in_1[8]),
         .R(\state[13]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1085" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1084" *) 
   LUT3 #(
     .INIT(8'hA8)) 
     \data_o_reg[31]_i_2 
@@ -184035,7 +184016,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .D(p_1_in__0[9]),
         .Q(\fw_file_size_reg_n_0_[9] ),
         .R(\state[13]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1020" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1019" *) 
   LUT5 #(
     .INIT(32'h00000002)) 
     \gpio_ctrl[31]_i_1 
@@ -184076,7 +184057,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(m3_addr_i[2]),
         .I2(\mem_addr_o_reg[30]_3 ),
         .O(s4_addr_o[2]));
-  (* SOFT_HLUTNM = "soft_lutpair1020" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1019" *) 
   LUT4 #(
     .INIT(16'h0002)) 
     \gpio_data[31]_i_2 
@@ -184085,105 +184066,105 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(s4_addr_o[3]),
         .I3(s4_addr_o[1]),
         .O(gpio_data0));
-  (* SOFT_HLUTNM = "soft_lutpair1146" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1145" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_addr_o[10]_i_1 
        (.I0(\write_mem_addr_reg_n_0_[10] ),
         .I1(state[13]),
         .O(\mem_addr_o[10]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1145" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1144" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_addr_o[11]_i_1 
        (.I0(\write_mem_addr_reg_n_0_[11] ),
         .I1(state[13]),
         .O(\mem_addr_o[11]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1145" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1144" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_addr_o[12]_i_1 
        (.I0(\write_mem_addr_reg_n_0_[12] ),
         .I1(state[13]),
         .O(\mem_addr_o[12]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1144" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1143" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_addr_o[13]_i_1 
        (.I0(\write_mem_addr_reg_n_0_[13] ),
         .I1(state[13]),
         .O(\mem_addr_o[13]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1060" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1059" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_addr_o[14]_i_1 
        (.I0(\write_mem_addr_reg_n_0_[14] ),
         .I1(state[13]),
         .O(\mem_addr_o[14]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1144" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1143" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_addr_o[15]_i_1 
        (.I0(\write_mem_addr_reg_n_0_[15] ),
         .I1(state[13]),
         .O(\mem_addr_o[15]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1143" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1142" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_addr_o[16]_i_1 
        (.I0(\write_mem_addr_reg_n_0_[16] ),
         .I1(state[13]),
         .O(\mem_addr_o[16]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1143" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1142" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_addr_o[17]_i_1 
        (.I0(\write_mem_addr_reg_n_0_[17] ),
         .I1(state[13]),
         .O(\mem_addr_o[17]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1128" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1127" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_addr_o[18]_i_1 
        (.I0(\write_mem_addr_reg_n_0_[18] ),
         .I1(state[13]),
         .O(\mem_addr_o[18]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1070" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1069" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_addr_o[19]_i_1 
        (.I0(\write_mem_addr_reg_n_0_[19] ),
         .I1(state[13]),
         .O(\mem_addr_o[19]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1128" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1127" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_addr_o[1]_i_1 
        (.I0(state[13]),
         .I1(in51[1]),
         .O(\mem_addr_o[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1119" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1118" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_addr_o[20]_i_1 
        (.I0(\write_mem_addr_reg_n_0_[20] ),
         .I1(state[13]),
         .O(\mem_addr_o[20]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1119" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1118" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_addr_o[21]_i_1 
        (.I0(\write_mem_addr_reg_n_0_[21] ),
         .I1(state[13]),
         .O(\mem_addr_o[21]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1118" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1117" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_addr_o[22]_i_1 
        (.I0(\write_mem_addr_reg_n_0_[22] ),
         .I1(state[13]),
         .O(\mem_addr_o[22]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1118" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1117" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_addr_o[23]_i_1 
@@ -184220,7 +184201,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(state[9]),
         .I5(state[8]),
         .O(\mem_addr_o[2]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1103" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1102" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_addr_o[30]_i_1 
@@ -184237,7 +184218,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\mem_addr_o[31]_i_7_n_0 ),
         .I5(\mem_addr_o[31]_i_8_n_0 ),
         .O(\mem_addr_o[31]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1058" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1057" *) 
   LUT3 #(
     .INIT(8'h01)) 
     \mem_addr_o[31]_i_10 
@@ -184266,14 +184247,14 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(\need_to_rec_bytes_reg_n_0_[1] ),
         .I2(\write_mem_byte_index0_reg_n_0_[0] ),
         .O(\mem_addr_o[31]_i_14_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1102" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1101" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_addr_o[31]_i_2 
        (.I0(\write_mem_addr_reg_n_0_[31] ),
         .I1(state[13]),
         .O(\mem_addr_o[31]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1061" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1060" *) 
   LUT4 #(
     .INIT(16'h0001)) 
     \mem_addr_o[31]_i_3 
@@ -184292,7 +184273,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(state[3]),
         .I5(state[4]),
         .O(\mem_addr_o[31]_i_4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1062" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1061" *) 
   LUT3 #(
     .INIT(8'h01)) 
     \mem_addr_o[31]_i_5 
@@ -184320,7 +184301,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\mem_addr_o_reg[31]_i_11_n_1 ),
         .I5(state[7]),
         .O(\mem_addr_o[31]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1059" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1058" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \mem_addr_o[31]_i_8 
@@ -184329,7 +184310,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(state[12]),
         .I3(state[5]),
         .O(\mem_addr_o[31]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1025" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1024" *) 
   LUT3 #(
     .INIT(8'h01)) 
     \mem_addr_o[31]_i_9 
@@ -184337,7 +184318,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(state[8]),
         .I2(state[9]),
         .O(\mem_addr_o[31]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1025" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1024" *) 
   LUT5 #(
     .INIT(32'hFFFEFEFE)) 
     \mem_addr_o[3]_i_1 
@@ -184347,7 +184328,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I3(state[13]),
         .I4(\write_mem_addr_reg_n_0_[3] ),
         .O(\mem_addr_o[3]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1103" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1102" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \mem_addr_o[4]_i_1 
@@ -184355,35 +184336,35 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(state[13]),
         .I2(\write_mem_addr_reg_n_0_[4] ),
         .O(\mem_addr_o[4]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1149" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1148" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_addr_o[5]_i_1 
        (.I0(\write_mem_addr_reg_n_0_[5] ),
         .I1(state[13]),
         .O(\mem_addr_o[5]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1147" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1146" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_addr_o[6]_i_1 
        (.I0(\write_mem_addr_reg_n_0_[6] ),
         .I1(state[13]),
         .O(\mem_addr_o[6]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1147" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1146" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_addr_o[7]_i_1 
        (.I0(\write_mem_addr_reg_n_0_[7] ),
         .I1(state[13]),
         .O(\mem_addr_o[7]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1146" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1145" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_addr_o[8]_i_1 
        (.I0(\write_mem_addr_reg_n_0_[8] ),
         .I1(state[13]),
         .O(\mem_addr_o[8]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1057" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1056" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_addr_o[9]_i_1 
@@ -184559,7 +184540,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .D(\mem_addr_o[9]_i_1_n_0 ),
         .Q(mem_addr_o[5]),
         .R(\state[13]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1063" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1062" *) 
   LUT4 #(
     .INIT(16'hFEEE)) 
     \mem_wdata_o[0]_i_1__1 
@@ -184568,77 +184549,77 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(\write_mem_data_reg_n_0_[0] ),
         .I3(state[13]),
         .O(\mem_wdata_o[0]_i_1__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1160" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1159" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[10]_i_1__0 
        (.I0(state[13]),
         .I1(\write_mem_data_reg_n_0_[10] ),
         .O(\mem_wdata_o[10]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1159" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1158" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[11]_i_1__0 
        (.I0(state[13]),
         .I1(\write_mem_data_reg_n_0_[11] ),
         .O(\mem_wdata_o[11]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1159" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1158" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[12]_i_1__0 
        (.I0(state[13]),
         .I1(\write_mem_data_reg_n_0_[12] ),
         .O(\mem_wdata_o[12]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1158" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1157" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[13]_i_1__0 
        (.I0(state[13]),
         .I1(\write_mem_data_reg_n_0_[13] ),
         .O(\mem_wdata_o[13]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1158" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1157" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[14]_i_1__0 
        (.I0(state[13]),
         .I1(\write_mem_data_reg_n_0_[14] ),
         .O(\mem_wdata_o[14]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1157" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1156" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[15]_i_1__0 
        (.I0(state[13]),
         .I1(\write_mem_data_reg_n_0_[15] ),
         .O(\mem_wdata_o[15]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1157" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1156" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[16]_i_1__0 
        (.I0(state[13]),
         .I1(\write_mem_data_reg_n_0_[16] ),
         .O(\mem_wdata_o[16]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1156" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1155" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[17]_i_1__0 
        (.I0(state[13]),
         .I1(\write_mem_data_reg_n_0_[17] ),
         .O(\mem_wdata_o[17]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1156" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1155" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[18]_i_1__0 
        (.I0(state[13]),
         .I1(\write_mem_data_reg_n_0_[18] ),
         .O(\mem_wdata_o[18]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1155" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1154" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[19]_i_1__0 
        (.I0(state[13]),
         .I1(\write_mem_data_reg_n_0_[19] ),
         .O(\mem_wdata_o[19]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1055" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1054" *) 
   LUT4 #(
     .INIT(16'hFEEE)) 
     \mem_wdata_o[1]_i_1__1 
@@ -184647,77 +184628,77 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(\write_mem_data_reg_n_0_[1] ),
         .I3(state[13]),
         .O(\mem_wdata_o[1]_i_1__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1155" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1154" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[20]_i_1__0 
        (.I0(state[13]),
         .I1(\write_mem_data_reg_n_0_[20] ),
         .O(\mem_wdata_o[20]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1154" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1153" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[21]_i_1__0 
        (.I0(state[13]),
         .I1(\write_mem_data_reg_n_0_[21] ),
         .O(\mem_wdata_o[21]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1154" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1153" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[22]_i_1__0 
        (.I0(state[13]),
         .I1(\write_mem_data_reg_n_0_[22] ),
         .O(\mem_wdata_o[22]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1153" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1152" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[23]_i_1__0 
        (.I0(state[13]),
         .I1(\write_mem_data_reg_n_0_[23] ),
         .O(\mem_wdata_o[23]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1153" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1152" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[24]_i_1__0 
        (.I0(state[13]),
         .I1(\write_mem_data_reg_n_0_[24] ),
         .O(\mem_wdata_o[24]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1152" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1151" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[25]_i_1__0 
        (.I0(state[13]),
         .I1(\write_mem_data_reg_n_0_[25] ),
         .O(\mem_wdata_o[25]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1152" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1151" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[26]_i_1__0 
        (.I0(state[13]),
         .I1(\write_mem_data_reg_n_0_[26] ),
         .O(\mem_wdata_o[26]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1151" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1150" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[27]_i_1__0 
        (.I0(state[13]),
         .I1(\write_mem_data_reg_n_0_[27] ),
         .O(\mem_wdata_o[27]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1151" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1150" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[28]_i_1__0 
        (.I0(state[13]),
         .I1(\write_mem_data_reg_n_0_[28] ),
         .O(\mem_wdata_o[28]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1150" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1149" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[29]_i_1__0 
        (.I0(state[13]),
         .I1(\write_mem_data_reg_n_0_[29] ),
         .O(\mem_wdata_o[29]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1061" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1060" *) 
   LUT4 #(
     .INIT(16'hFEEE)) 
     \mem_wdata_o[2]_i_1__1 
@@ -184726,21 +184707,21 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(\write_mem_data_reg_n_0_[2] ),
         .I3(state[13]),
         .O(\mem_wdata_o[2]_i_1__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1150" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1149" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[30]_i_1__0 
        (.I0(state[13]),
         .I1(\write_mem_data_reg_n_0_[30] ),
         .O(\mem_wdata_o[30]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1149" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1148" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[31]_i_1__0 
        (.I0(state[13]),
         .I1(\write_mem_data_reg_n_0_[31] ),
         .O(\mem_wdata_o[31]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1102" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1101" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \mem_wdata_o[3]_i_1__1 
@@ -184748,7 +184729,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(\write_mem_data_reg_n_0_[3] ),
         .I2(state[13]),
         .O(\mem_wdata_o[3]_i_1__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1049" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1048" *) 
   LUT4 #(
     .INIT(16'hFEEE)) 
     \mem_wdata_o[4]_i_1__0 
@@ -184757,7 +184738,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(\write_mem_data_reg_n_0_[4] ),
         .I3(state[13]),
         .O(\mem_wdata_o[4]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1091" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1090" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \mem_wdata_o[5]_i_1__0 
@@ -184771,7 +184752,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
        (.I0(state[13]),
         .I1(\write_mem_data_reg_n_0_[6] ),
         .O(\mem_wdata_o[6]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1091" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1090" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \mem_wdata_o[7]_i_1__1 
@@ -184779,7 +184760,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(\write_mem_data_reg_n_0_[7] ),
         .I2(state[13]),
         .O(\mem_wdata_o[7]_i_1__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1049" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1048" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \mem_wdata_o[8]_i_1__0 
@@ -184787,7 +184768,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(\write_mem_data_reg_n_0_[8] ),
         .I2(state[13]),
         .O(\mem_wdata_o[8]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1160" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1159" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \mem_wdata_o[9]_i_1__0 
@@ -185012,7 +184993,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\need_to_rec_bytes[1]_i_3_n_0 ),
         .I5(\state[13]_i_1_n_0 ),
         .O(\need_to_rec_bytes[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1041" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1040" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \need_to_rec_bytes[1]_i_2 
@@ -185029,7 +185010,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(state[9]),
         .I5(\rx_data[27][7]_i_3_n_0 ),
         .O(\need_to_rec_bytes[1]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1062" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1061" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \need_to_rec_bytes[1]_i_4 
@@ -185054,7 +185035,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\qout_r_reg[1] [1]),
         .I5(s6_data_i[0]),
         .O(\spi_ctrl_reg[0]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1113" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1112" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[10]_i_11__3 
@@ -185148,7 +185129,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[10]_i_7_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[10]));
-  (* SOFT_HLUTNM = "soft_lutpair1114" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1113" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[11]_i_11__3 
@@ -185242,7 +185223,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[11]_i_8_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[11]));
-  (* SOFT_HLUTNM = "soft_lutpair1115" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1114" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[12]_i_11__3 
@@ -185336,7 +185317,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[12]_i_7_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[12]));
-  (* SOFT_HLUTNM = "soft_lutpair1116" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1115" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[13]_i_11__3 
@@ -185430,7 +185411,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[13]_i_7_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[13]));
-  (* SOFT_HLUTNM = "soft_lutpair1117" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1116" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[14]_i_11__3 
@@ -185524,7 +185505,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[14]_i_7_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[14]));
-  (* SOFT_HLUTNM = "soft_lutpair1127" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1126" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[15]_i_11__3 
@@ -185618,7 +185599,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[15]_i_7_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[15]));
-  (* SOFT_HLUTNM = "soft_lutpair1127" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1126" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[16]_i_11__3 
@@ -185805,7 +185786,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[17]_i_8_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[17]));
-  (* SOFT_HLUTNM = "soft_lutpair1115" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1114" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[18]_i_11__3 
@@ -185899,7 +185880,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[18]_i_7_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[18]));
-  (* SOFT_HLUTNM = "soft_lutpair1117" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1116" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[19]_i_11__4 
@@ -186032,14 +186013,14 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(s4_addr_o[2]),
         .I5(gpio_data[1]),
         .O(s4_data_i[1]));
-  (* SOFT_HLUTNM = "soft_lutpair1029" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1028" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[1]_i_6__0 
        (.I0(\rx_data[28][1]_i_13_n_0 ),
         .I1(\rx_data[28][1]_i_14_n_0 ),
         .O(s6_data_i[1]));
-  (* SOFT_HLUTNM = "soft_lutpair1113" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1112" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[20]_i_11__3 
@@ -186133,7 +186114,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[20]_i_7_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[20]));
-  (* SOFT_HLUTNM = "soft_lutpair1112" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1111" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[21]_i_11__4 
@@ -186227,7 +186208,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[21]_i_7_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[21]));
-  (* SOFT_HLUTNM = "soft_lutpair1111" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1110" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[22]_i_11__4 
@@ -186321,7 +186302,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[22]_i_8_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[22]));
-  (* SOFT_HLUTNM = "soft_lutpair1110" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1109" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[23]_i_11__3 
@@ -186415,7 +186396,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[23]_i_7_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[23]));
-  (* SOFT_HLUTNM = "soft_lutpair1109" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1108" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[24]_i_11__3 
@@ -186509,7 +186490,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[24]_i_11_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[24]));
-  (* SOFT_HLUTNM = "soft_lutpair1108" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1107" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[25]_i_11__3 
@@ -186603,7 +186584,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[25]_i_7_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[25]));
-  (* SOFT_HLUTNM = "soft_lutpair1116" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1115" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[26]_i_11__3 
@@ -186697,7 +186678,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[26]_i_7_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[26]));
-  (* SOFT_HLUTNM = "soft_lutpair1114" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1113" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[27]_i_11__3 
@@ -186791,7 +186772,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[27]_i_7_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[27]));
-  (* SOFT_HLUTNM = "soft_lutpair1107" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1106" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[28]_i_11__3 
@@ -186885,7 +186866,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[28]_i_7_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[28]));
-  (* SOFT_HLUTNM = "soft_lutpair1105" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1104" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[29]_i_11__3 
@@ -186979,7 +186960,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[29]_i_7_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[29]));
-  (* SOFT_HLUTNM = "soft_lutpair1105" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1104" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[2]_i_11__4 
@@ -187073,7 +187054,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[2]_i_7_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[2]));
-  (* SOFT_HLUTNM = "soft_lutpair1104" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1103" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[30]_i_11__3 
@@ -187211,7 +187192,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[31]_i_14_1 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[31]));
-  (* SOFT_HLUTNM = "soft_lutpair1106" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1105" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[31]_i_22__5 
@@ -187334,7 +187315,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\qout_r_reg[1] [1]),
         .I5(s6_data_i[31]),
         .O(\spi_data_reg[31]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1106" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1105" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[3]_i_11__3 
@@ -187428,7 +187409,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[3]_i_7_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[3]));
-  (* SOFT_HLUTNM = "soft_lutpair1107" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1106" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[4]_i_11__3 
@@ -187522,7 +187503,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[4]_i_7_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[4]));
-  (* SOFT_HLUTNM = "soft_lutpair1108" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1107" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[5]_i_11__3 
@@ -187616,7 +187597,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[5]_i_7_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[5]));
-  (* SOFT_HLUTNM = "soft_lutpair1109" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1108" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[6]_i_11__3 
@@ -187710,7 +187691,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[6]_i_7_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[6]));
-  (* SOFT_HLUTNM = "soft_lutpair1110" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1109" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[7]_i_11__3 
@@ -187804,7 +187785,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[7]_i_8_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[7]));
-  (* SOFT_HLUTNM = "soft_lutpair1111" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1110" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[8]_i_11__3 
@@ -187898,7 +187879,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[8]_i_8_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[8]));
-  (* SOFT_HLUTNM = "soft_lutpair1112" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1111" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \qout_r[9]_i_11__3 
@@ -189200,7 +189181,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I3(\read_data[31]_i_11 [0]),
         .I4(s4_data_i[9]),
         .O(\dm_mem_addr_reg[29]_7 ));
-  (* SOFT_HLUTNM = "soft_lutpair1039" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1038" *) 
   LUT3 #(
     .INIT(8'h01)) 
     \rec_bytes_index[0]_i_1 
@@ -189208,7 +189189,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(state[7]),
         .I2(\rec_bytes_index_reg_n_0_[0] ),
         .O(\rec_bytes_index[0]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1019" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1018" *) 
   LUT4 #(
     .INIT(16'h0110)) 
     \rec_bytes_index[1]_i_1 
@@ -189217,7 +189198,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(\rec_bytes_index_reg_n_0_[1] ),
         .I3(\rec_bytes_index_reg_n_0_[0] ),
         .O(\rec_bytes_index[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1019" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1018" *) 
   LUT5 #(
     .INIT(32'h00000078)) 
     \rec_bytes_index[2]_i_1 
@@ -189247,7 +189228,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\rec_bytes_index_reg_n_0_[3] ),
         .I5(\rec_bytes_index_reg_n_0_[4] ),
         .O(\rec_bytes_index[4]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1040" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1039" *) 
   LUT5 #(
     .INIT(32'h01111000)) 
     \rec_bytes_index[5]_i_1 
@@ -189297,7 +189278,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(state[4]),
         .I5(state[8]),
         .O(\rec_bytes_index[7]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1031" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1030" *) 
   LUT3 #(
     .INIT(8'h01)) 
     \rec_bytes_index[7]_i_4 
@@ -189305,21 +189286,21 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(state[12]),
         .I2(state[13]),
         .O(\rec_bytes_index[7]_i_4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1063" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1062" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \rec_bytes_index[7]_i_5 
        (.I0(state[9]),
         .I1(state[10]),
         .O(\rec_bytes_index[7]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1040" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1039" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \rec_bytes_index[7]_i_6 
        (.I0(state[7]),
         .I1(state[6]),
         .O(\rec_bytes_index[7]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1064" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1063" *) 
   LUT4 #(
     .INIT(16'h8000)) 
     \rec_bytes_index[7]_i_7 
@@ -189666,7 +189647,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\reg_wdata_o[24]_i_2 [1]),
         .I5(s6_data_i[6]),
         .O(\spi_data_reg[6] ));
-  (* SOFT_HLUTNM = "soft_lutpair1050" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1049" *) 
   LUT4 #(
     .INIT(16'h4700)) 
     \remain_packet_count[0]_i_1 
@@ -189695,7 +189676,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\remain_packet_count_reg_n_0_[8] ),
         .I5(\remain_packet_count_reg_n_0_[11] ),
         .O(\remain_packet_count[0]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1050" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1049" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \remain_packet_count[0]_i_4 
@@ -189712,21 +189693,21 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\remain_packet_count_reg_n_0_[2] ),
         .I5(\remain_packet_count_reg_n_0_[9] ),
         .O(\remain_packet_count[0]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1125" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1124" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \remain_packet_count[10]_i_1 
        (.I0(state[12]),
         .I1(\remain_packet_count_reg[12]_i_2_n_6 ),
         .O(remain_packet_count[10]));
-  (* SOFT_HLUTNM = "soft_lutpair1124" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1123" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \remain_packet_count[11]_i_1 
        (.I0(state[12]),
         .I1(\remain_packet_count_reg[12]_i_2_n_5 ),
         .O(remain_packet_count[11]));
-  (* SOFT_HLUTNM = "soft_lutpair1123" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1122" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \remain_packet_count[12]_i_1 
@@ -189797,14 +189778,14 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I3(\fw_file_size_reg_n_0_[15] ),
         .I4(state12_out),
         .O(\remain_packet_count[12]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1122" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1121" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \remain_packet_count[13]_i_1 
        (.I0(state[12]),
         .I1(\remain_packet_count_reg[15]_i_3_n_7 ),
         .O(remain_packet_count[13]));
-  (* SOFT_HLUTNM = "soft_lutpair1121" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1120" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \remain_packet_count[14]_i_1 
@@ -189821,7 +189802,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(state[13]),
         .I5(\write_mem_byte_index0[7]_i_4_n_0 ),
         .O(\remain_packet_count[15]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1120" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1119" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \remain_packet_count[15]_i_2 
@@ -189870,28 +189851,28 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I3(\fw_file_size_reg_n_0_[18] ),
         .I4(state12_out),
         .O(\remain_packet_count[15]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1120" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1119" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \remain_packet_count[1]_i_1 
        (.I0(state[12]),
         .I1(\remain_packet_count_reg[4]_i_2_n_7 ),
         .O(remain_packet_count[1]));
-  (* SOFT_HLUTNM = "soft_lutpair1121" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1120" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \remain_packet_count[2]_i_1 
        (.I0(state[12]),
         .I1(\remain_packet_count_reg[4]_i_2_n_6 ),
         .O(remain_packet_count[2]));
-  (* SOFT_HLUTNM = "soft_lutpair1122" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1121" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \remain_packet_count[3]_i_1 
        (.I0(state[12]),
         .I1(\remain_packet_count_reg[4]_i_2_n_5 ),
         .O(remain_packet_count[3]));
-  (* SOFT_HLUTNM = "soft_lutpair1123" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1122" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \remain_packet_count[4]_i_1 
@@ -189967,21 +189948,21 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I3(\fw_file_size_reg_n_0_[8] ),
         .I4(state12_out),
         .O(\remain_packet_count[4]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1124" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1123" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \remain_packet_count[5]_i_1 
        (.I0(state[12]),
         .I1(\remain_packet_count_reg[8]_i_2_n_7 ),
         .O(remain_packet_count[5]));
-  (* SOFT_HLUTNM = "soft_lutpair1125" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1124" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \remain_packet_count[6]_i_1 
        (.I0(state[12]),
         .I1(\remain_packet_count_reg[8]_i_2_n_6 ),
         .O(remain_packet_count[6]));
-  (* SOFT_HLUTNM = "soft_lutpair1126" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1125" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \remain_packet_count[7]_i_1 
@@ -190058,7 +190039,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I3(\fw_file_size_reg_n_0_[11] ),
         .I4(state12_out),
         .O(\remain_packet_count[8]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1126" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1125" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \remain_packet_count[9]_i_1 
@@ -190203,7 +190184,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\rec_bytes_index_reg_n_0_[0] ),
         .I5(\rec_bytes_index_reg_n_0_[3] ),
         .O(\rx_data[0][7]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1015" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1014" *) 
   LUT5 #(
     .INIT(32'h00000004)) 
     \rx_data[0][7]_i_2 
@@ -190213,7 +190194,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I3(state[4]),
         .I4(state[3]),
         .O(\rx_data[0][7]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1037" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1036" *) 
   LUT5 #(
     .INIT(32'hFFFFFFFE)) 
     \rx_data[0][7]_i_3 
@@ -190293,14 +190274,14 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\rec_bytes_index_reg_n_0_[3] ),
         .I5(\rx_data[16][7]_i_3_n_0 ),
         .O(\rx_data[16][7]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1046" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1045" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \rx_data[16][7]_i_2 
        (.I0(\rx_data[0][7]_i_2_n_0 ),
         .I1(\rx_data[26][7]_i_5_n_0 ),
         .O(\rx_data[16][7]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1048" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1047" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \rx_data[16][7]_i_3 
@@ -190338,7 +190319,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\rec_bytes_index_reg_n_0_[2] ),
         .I5(\rx_data[26][7]_i_3_n_0 ),
         .O(\rx_data[19][7]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1048" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1047" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \rx_data[19][7]_i_2 
@@ -190393,7 +190374,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\rec_bytes_index_reg_n_0_[3] ),
         .I5(\rx_data[23][7]_i_3_n_0 ),
         .O(\rx_data[23][7]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1046" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1045" *) 
   LUT4 #(
     .INIT(16'hFFEF)) 
     \rx_data[23][7]_i_2 
@@ -190402,7 +190383,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(state[5]),
         .I3(\state[13]_i_15_n_0 ),
         .O(\rx_data[23][7]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1058" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1057" *) 
   LUT4 #(
     .INIT(16'hEFFF)) 
     \rx_data[23][7]_i_3 
@@ -190446,7 +190427,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
        (.I0(\rx_data[0][7]_i_2_n_0 ),
         .I1(\rec_bytes_index_reg_n_0_[2] ),
         .O(\rx_data[26][7]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1038" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1037" *) 
   LUT3 #(
     .INIT(8'hFE)) 
     \rx_data[26][7]_i_3 
@@ -190454,7 +190435,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(\rec_bytes_index_reg_n_0_[6] ),
         .I2(\rec_bytes_index_reg_n_0_[7] ),
         .O(\rx_data[26][7]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1047" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1046" *) 
   LUT2 #(
     .INIT(4'h7)) 
     \rx_data[26][7]_i_4 
@@ -190481,7 +190462,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\rec_bytes_index_reg_n_0_[3] ),
         .I5(\rec_bytes_index_reg_n_0_[0] ),
         .O(\rx_data[27][7]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1038" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1037" *) 
   LUT5 #(
     .INIT(32'h00000001)) 
     \rx_data[27][7]_i_2 
@@ -190491,7 +190472,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I3(\rec_bytes_index_reg_n_0_[7] ),
         .I4(\rec_bytes_index_reg_n_0_[2] ),
         .O(\rx_data[27][7]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1015" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1014" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \rx_data[27][7]_i_3 
@@ -190577,7 +190558,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\read_data[0]_i_8_0 ),
         .I5(\qout_r[31]_i_28__3_n_0 ),
         .O(s6_data_i[0]));
-  (* SOFT_HLUTNM = "soft_lutpair1104" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1103" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \rx_data[28][0]_i_9 
@@ -190630,7 +190611,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\rx_data[28][1]_i_5_1 ),
         .I5(\rx_data[28][1]_i_22_n_0 ),
         .O(\rx_data[28][1]_i_14_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1014" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1013" *) 
   LUT4 #(
     .INIT(16'h0040)) 
     \rx_data[28][1]_i_15 
@@ -190669,7 +190650,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(s6_addr_o[12]),
         .I5(s6_addr_o[11]),
         .O(\rx_data[28][1]_i_18_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1079" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1078" *) 
   LUT3 #(
     .INIT(8'h01)) 
     \rx_data[28][1]_i_19 
@@ -190694,14 +190675,14 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(s6_addr_o[18]),
         .I2(\A2_reg[31] ),
         .O(\rx_data[28][1]_i_22_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1016" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1015" *) 
   LUT2 #(
     .INIT(4'h7)) 
     \rx_data[28][1]_i_4 
        (.I0(m3_addr_i[29]),
         .I1(m3_addr_i[28]),
         .O(\mem_addr_o_reg[29]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1029" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1028" *) 
   LUT5 #(
     .INIT(32'h008F0080)) 
     \rx_data[28][1]_i_5 
@@ -190729,7 +190710,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(m3_addr_i[28]),
         .I5(m3_addr_i[29]),
         .O(\rx_data[28][1]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1024" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1023" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \rx_data[28][1]_i_8 
@@ -191029,7 +191010,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(rst),
         .I5(uart_debug_pin),
         .O(\rx_data[34][7]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1037" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1036" *) 
   LUT3 #(
     .INIT(8'h01)) 
     \rx_data[34][7]_i_3 
@@ -191037,7 +191018,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(\rec_bytes_index_reg_n_0_[6] ),
         .I2(\rec_bytes_index_reg_n_0_[7] ),
         .O(\rx_data[34][7]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1039" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1038" *) 
   LUT5 #(
     .INIT(32'h00000001)) 
     \rx_data[34][7]_i_4 
@@ -192863,7 +192844,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .D(m3_data_o[7]),
         .Q(\rx_data_reg_n_0_[9][7] ),
         .R(1'b0));
-  (* SOFT_HLUTNM = "soft_lutpair1021" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1020" *) 
   LUT5 #(
     .INIT(32'h80888000)) 
     \spi_ctrl[0]_i_1 
@@ -192873,14 +192854,14 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I3(\spi_0/p_1_in ),
         .I4(\spi_ctrl_reg[0]_1 ),
         .O(rst_35));
-  (* SOFT_HLUTNM = "soft_lutpair1021" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1020" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_ctrl[31]_i_1 
        (.I0(s5_we_o),
         .I1(\spi_0/p_1_in ),
         .O(\mem_addr_o_reg[29]_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair1024" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1023" *) 
   LUT5 #(
     .INIT(32'hAEAAAAAA)) 
     \spi_ctrl[31]_i_3 
@@ -192890,7 +192871,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I3(m3_addr_i[28]),
         .I4(m3_we_i),
         .O(s5_we_o));
-  (* SOFT_HLUTNM = "soft_lutpair1022" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1021" *) 
   LUT3 #(
     .INIT(8'h02)) 
     \spi_ctrl[31]_i_4 
@@ -192908,70 +192889,70 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(grant[0]),
         .I5(grant[1]),
         .O(\mem_addr_o_reg[29]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair1133" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1132" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_data[10]_i_1 
        (.I0(s5_we_o),
         .I1(s5_data_o[3]),
         .O(D[2]));
-  (* SOFT_HLUTNM = "soft_lutpair1134" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1133" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_data[11]_i_1 
        (.I0(s5_we_o),
         .I1(s5_data_o[4]),
         .O(D[3]));
-  (* SOFT_HLUTNM = "soft_lutpair1135" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1134" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_data[12]_i_1 
        (.I0(s5_we_o),
         .I1(s5_data_o[5]),
         .O(D[4]));
-  (* SOFT_HLUTNM = "soft_lutpair1136" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1135" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_data[13]_i_1 
        (.I0(s5_we_o),
         .I1(s5_data_o[6]),
         .O(D[5]));
-  (* SOFT_HLUTNM = "soft_lutpair1137" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1136" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_data[14]_i_1 
        (.I0(s5_we_o),
         .I1(s5_data_o[7]),
         .O(D[6]));
-  (* SOFT_HLUTNM = "soft_lutpair1138" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1137" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_data[15]_i_1 
        (.I0(s5_we_o),
         .I1(s5_data_o[8]),
         .O(D[7]));
-  (* SOFT_HLUTNM = "soft_lutpair1139" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1138" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_data[16]_i_1 
        (.I0(s5_we_o),
         .I1(s5_data_o[9]),
         .O(D[8]));
-  (* SOFT_HLUTNM = "soft_lutpair1140" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1139" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_data[17]_i_1 
        (.I0(s5_we_o),
         .I1(s5_data_o[10]),
         .O(D[9]));
-  (* SOFT_HLUTNM = "soft_lutpair1141" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1140" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_data[18]_i_1 
        (.I0(s5_we_o),
         .I1(s5_data_o[11]),
         .O(D[10]));
-  (* SOFT_HLUTNM = "soft_lutpair1142" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1141" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_data[19]_i_1 
@@ -192984,77 +192965,77 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
        (.I0(s5_we_o),
         .I1(s5_data_o[13]),
         .O(D[12]));
-  (* SOFT_HLUTNM = "soft_lutpair1142" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1141" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_data[21]_i_1 
        (.I0(s5_we_o),
         .I1(s5_data_o[14]),
         .O(D[13]));
-  (* SOFT_HLUTNM = "soft_lutpair1141" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1140" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_data[22]_i_1 
        (.I0(s5_we_o),
         .I1(s5_data_o[15]),
         .O(D[14]));
-  (* SOFT_HLUTNM = "soft_lutpair1140" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1139" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_data[23]_i_1 
        (.I0(s5_we_o),
         .I1(s5_data_o[16]),
         .O(D[15]));
-  (* SOFT_HLUTNM = "soft_lutpair1139" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1138" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_data[24]_i_1 
        (.I0(s5_we_o),
         .I1(s5_data_o[17]),
         .O(D[16]));
-  (* SOFT_HLUTNM = "soft_lutpair1138" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1137" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_data[25]_i_1 
        (.I0(s5_we_o),
         .I1(s5_data_o[18]),
         .O(D[17]));
-  (* SOFT_HLUTNM = "soft_lutpair1137" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1136" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_data[26]_i_1 
        (.I0(s5_we_o),
         .I1(s5_data_o[19]),
         .O(D[18]));
-  (* SOFT_HLUTNM = "soft_lutpair1136" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1135" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_data[27]_i_1 
        (.I0(s5_we_o),
         .I1(s5_data_o[20]),
         .O(D[19]));
-  (* SOFT_HLUTNM = "soft_lutpair1135" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1134" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_data[28]_i_1 
        (.I0(s5_we_o),
         .I1(s5_data_o[21]),
         .O(D[20]));
-  (* SOFT_HLUTNM = "soft_lutpair1134" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1133" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_data[29]_i_1 
        (.I0(s5_we_o),
         .I1(s5_data_o[22]),
         .O(D[21]));
-  (* SOFT_HLUTNM = "soft_lutpair1133" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1132" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_data[30]_i_1 
        (.I0(s5_we_o),
         .I1(s5_data_o[23]),
         .O(D[22]));
-  (* SOFT_HLUTNM = "soft_lutpair1090" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1089" *) 
   LUT3 #(
     .INIT(8'h4F)) 
     \spi_data[31]_i_1 
@@ -193062,7 +193043,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(done),
         .I2(rst),
         .O(SR));
-  (* SOFT_HLUTNM = "soft_lutpair1022" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1021" *) 
   LUT5 #(
     .INIT(32'h08FF0800)) 
     \spi_data[31]_i_2 
@@ -193072,7 +193053,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I3(s5_we_o),
         .I4(done),
         .O(E));
-  (* SOFT_HLUTNM = "soft_lutpair1132" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1131" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_data[31]_i_3 
@@ -193101,21 +193082,21 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(m3_addr_i[3]),
         .I2(\mem_addr_o_reg[29]_1 ),
         .O(s5_addr_o[3]));
-  (* SOFT_HLUTNM = "soft_lutpair1090" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1089" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_data[8]_i_1 
        (.I0(s5_we_o),
         .I1(s5_data_o[1]),
         .O(D[0]));
-  (* SOFT_HLUTNM = "soft_lutpair1132" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1131" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \spi_data[9]_i_1 
        (.I0(s5_we_o),
         .I1(s5_data_o[2]),
         .O(D[1]));
-  (* SOFT_HLUTNM = "soft_lutpair1047" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1046" *) 
   LUT4 #(
     .INIT(16'h8000)) 
     \state[10]_i_1 
@@ -193134,7 +193115,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\rec_bytes_index_reg_n_0_[6] ),
         .I5(\rec_bytes_index_reg_n_0_[7] ),
         .O(\state[10]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1064" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1063" *) 
   LUT4 #(
     .INIT(16'hFEFF)) 
     \state[10]_i_3 
@@ -193175,7 +193156,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(state[9]),
         .I5(\state[13]_i_24_n_0 ),
         .O(\state[13]_i_13_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1080" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1079" *) 
   LUT3 #(
     .INIT(8'h01)) 
     \state[13]_i_14 
@@ -193183,7 +193164,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(state[6]),
         .I2(state[4]),
         .O(\state[13]_i_14_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1031" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1030" *) 
   LUT5 #(
     .INIT(32'hFFFFFFFE)) 
     \state[13]_i_15 
@@ -193193,7 +193174,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I3(state[13]),
         .I4(state[12]),
         .O(\state[13]_i_15_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1026" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1025" *) 
   LUT5 #(
     .INIT(32'h00000001)) 
     \state[13]_i_16 
@@ -193213,14 +193194,14 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\state[13]_i_8_0 ),
         .I5(\rx_data[28][1]_i_2_n_0 ),
         .O(\state[13]_i_17_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1042" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1041" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \state[13]_i_18 
        (.I0(state[5]),
         .I1(state[12]),
         .O(\state[13]_i_18_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1080" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1079" *) 
   LUT3 #(
     .INIT(8'hF8)) 
     \state[13]_i_19 
@@ -193266,7 +193247,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\mem_addr_o_reg[31]_i_11_n_1 ),
         .I5(state[13]),
         .O(\state[13]_i_23_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1032" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1031" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \state[13]_i_24 
@@ -193313,7 +193294,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\state[13]_i_41_n_0 ),
         .I5(\state[13]_i_42_n_0 ),
         .O(\state[13]_i_29_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1068" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1067" *) 
   LUT3 #(
     .INIT(8'h40)) 
     \state[13]_i_3 
@@ -193337,7 +193318,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(\need_to_rec_bytes_reg_n_0_[1] ),
         .I3(\rx_data_reg_n_0_[34][4] ),
         .O(\state[13]_i_31_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1036" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1035" *) 
   LUT4 #(
     .INIT(16'hFEFF)) 
     \state[13]_i_32 
@@ -193386,7 +193367,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(\need_to_rec_bytes_reg_n_0_[1] ),
         .I3(\rx_data_reg_n_0_[33][4] ),
         .O(\state[13]_i_39_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1017" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1016" *) 
   LUT5 #(
     .INIT(32'h00000008)) 
     \state[13]_i_4 
@@ -193443,7 +193424,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(\crc_byte_index_reg_n_0_[0] ),
         .I3(\need_to_rec_bytes_reg_n_0_[1] ),
         .O(\state[13]_i_49_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1017" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1016" *) 
   LUT5 #(
     .INIT(32'hFFFBFBBA)) 
     \state[13]_i_5 
@@ -193453,21 +193434,21 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I3(state[2]),
         .I4(state[1]),
         .O(\state[13]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1078" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1077" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \state[13]_i_50 
        (.I0(\mem_addr_o_reg[30]_2 ),
         .I1(m3_addr_i[11]),
         .O(\mem_addr_o_reg[11]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1030" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1029" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \state[13]_i_51 
        (.I0(\mem_addr_o_reg[30]_2 ),
         .I1(m3_addr_i[10]),
         .O(\mem_addr_o_reg[10]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1032" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1031" *) 
   LUT5 #(
     .INIT(32'h00080888)) 
     \state[13]_i_6 
@@ -193497,7 +193478,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\state[13]_i_18_n_0 ),
         .I5(\state[13]_i_19_n_0 ),
         .O(\state[13]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1067" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1066" *) 
   LUT3 #(
     .INIT(8'hFE)) 
     \state[13]_i_9 
@@ -193535,7 +193516,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(state[7]),
         .I5(state[6]),
         .O(p_1_in[2]));
-  (* SOFT_HLUTNM = "soft_lutpair1066" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1065" *) 
   LUT4 #(
     .INIT(16'hF0FE)) 
     \state[6]_i_1 
@@ -193544,7 +193525,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(state[1]),
         .I3(\state[7]_i_2_n_0 ),
         .O(p_1_in[6]));
-  (* SOFT_HLUTNM = "soft_lutpair1066" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1065" *) 
   LUT3 #(
     .INIT(8'hA8)) 
     \state[7]_i_1 
@@ -193587,7 +193568,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(\remain_packet_count_reg_n_0_[2] ),
         .I3(\remain_packet_count_reg_n_0_[1] ),
         .O(\state[7]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1068" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1067" *) 
   LUT4 #(
     .INIT(16'hEAAA)) 
     \state[8]_i_1 
@@ -193743,7 +193724,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
        (.I0(\mem_addr_o_reg[3]_0 [1]),
         .I1(\mem_addr_o_reg[3]_0 [0]),
         .O(\mem_addr_o_reg[3]_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair1076" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1075" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \timer_value[31]_i_11 
@@ -193751,7 +193732,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(m3_addr_i[3]),
         .I2(\mem_addr_o_reg[30]_1 ),
         .O(\mem_addr_o_reg[3]_0 [1]));
-  (* SOFT_HLUTNM = "soft_lutpair1074" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1073" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \timer_value[31]_i_12 
@@ -194105,7 +194086,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\mem_addr_o_reg[17]_1 [1]),
         .I5(s7_data_o[30]),
         .O(rst_30));
-  (* SOFT_HLUTNM = "soft_lutpair1023" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1022" *) 
   LUT5 #(
     .INIT(32'h8000FFFF)) 
     \wdata[31]_i_1 
@@ -194367,7 +194348,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(in50[22]),
         .I3(state[12]),
         .O(write_mem_addr[22]));
-  (* SOFT_HLUTNM = "soft_lutpair1041" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1040" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \write_mem_addr[23]_i_1 
@@ -194376,7 +194357,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(in50[23]),
         .I3(state[12]),
         .O(write_mem_addr[23]));
-  (* SOFT_HLUTNM = "soft_lutpair1042" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1041" *) 
   LUT4 #(
     .INIT(16'hF888)) 
     \write_mem_addr[24]_i_1 
@@ -194489,7 +194470,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(\write_mem_addr[31]_i_4_n_0 ),
         .I3(\write_mem_addr[31]_i_5_n_0 ),
         .O(\write_mem_addr[31]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1070" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1069" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \write_mem_addr[31]_i_10 
@@ -194523,7 +194504,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
     \write_mem_addr[31]_i_14 
        (.I0(\write_mem_addr_reg_n_0_[29] ),
         .O(\write_mem_addr[31]_i_14_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1060" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1059" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \write_mem_addr[31]_i_15 
@@ -194570,7 +194551,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\write_mem_addr_reg_n_0_[17] ),
         .I5(\write_mem_addr[31]_i_11_n_0 ),
         .O(\write_mem_addr[31]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1057" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1056" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \write_mem_addr[31]_i_8 
@@ -194998,7 +194979,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .D(write_mem_addr[9]),
         .Q(\write_mem_addr_reg_n_0_[9] ),
         .R(\state[13]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1092" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1091" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \write_mem_byte_index0[0]_i_1 
@@ -195006,7 +194987,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(state[13]),
         .I2(\write_mem_byte_index0_reg_n_0_[0] ),
         .O(write_mem_byte_index0[0]));
-  (* SOFT_HLUTNM = "soft_lutpair1044" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1043" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     \write_mem_byte_index0[2]_i_1 
@@ -195014,7 +194995,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(\write_mem_byte_index0_reg_n_0_[2] ),
         .I2(state[13]),
         .O(write_mem_byte_index0[2]));
-  (* SOFT_HLUTNM = "soft_lutpair1051" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1050" *) 
   LUT3 #(
     .INIT(8'h60)) 
     \write_mem_byte_index0[3]_i_1 
@@ -195022,7 +195003,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(\write_mem_byte_index0_reg_n_0_[2] ),
         .I2(state[13]),
         .O(\write_mem_byte_index0[3]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1027" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1026" *) 
   LUT4 #(
     .INIT(16'h2A80)) 
     \write_mem_byte_index0[4]_i_1 
@@ -195031,7 +195012,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(\write_mem_byte_index0_reg_n_0_[3] ),
         .I3(\write_mem_byte_index0_reg_n_0_[4] ),
         .O(write_mem_byte_index0[4]));
-  (* SOFT_HLUTNM = "soft_lutpair1027" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1026" *) 
   LUT5 #(
     .INIT(32'h2AAA8000)) 
     \write_mem_byte_index0[5]_i_1 
@@ -195060,7 +195041,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I3(state[12]),
         .I4(\write_mem_byte_index0[7]_i_4_n_0 ),
         .O(\write_mem_byte_index0[7]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1069" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1068" *) 
   LUT4 #(
     .INIT(16'h2A80)) 
     \write_mem_byte_index0[7]_i_2 
@@ -195079,7 +195060,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(state[8]),
         .I5(state[7]),
         .O(\write_mem_byte_index0[7]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1026" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1025" *) 
   LUT3 #(
     .INIT(8'h01)) 
     \write_mem_byte_index0[7]_i_4 
@@ -195087,7 +195068,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(state[10]),
         .I2(state[9]),
         .O(\write_mem_byte_index0[7]_i_4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1051" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1050" *) 
   LUT4 #(
     .INIT(16'h8000)) 
     \write_mem_byte_index0[7]_i_5 
@@ -195138,7 +195119,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .D(write_mem_byte_index0[7]),
         .Q(\write_mem_byte_index0_reg_n_0_[7] ),
         .R(\state[13]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1092" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1091" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \write_mem_byte_index1[1]_i_1 
@@ -195146,7 +195127,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(\write_mem_byte_index1_reg_n_0_[1] ),
         .I2(state[13]),
         .O(write_mem_byte_index1[1]));
-  (* SOFT_HLUTNM = "soft_lutpair1088" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1087" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     \write_mem_byte_index1[2]_i_1 
@@ -195154,7 +195135,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(\write_mem_byte_index1_reg_n_0_[2] ),
         .I2(state[13]),
         .O(write_mem_byte_index1[2]));
-  (* SOFT_HLUTNM = "soft_lutpair1088" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1087" *) 
   LUT3 #(
     .INIT(8'h60)) 
     \write_mem_byte_index1[3]_i_1 
@@ -195162,7 +195143,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(\write_mem_byte_index1_reg_n_0_[2] ),
         .I2(state[13]),
         .O(\write_mem_byte_index1[3]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1034" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1033" *) 
   LUT4 #(
     .INIT(16'h2A80)) 
     \write_mem_byte_index1[4]_i_1 
@@ -195171,7 +195152,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(\write_mem_byte_index1_reg_n_0_[3] ),
         .I3(\write_mem_byte_index1_reg_n_0_[4] ),
         .O(write_mem_byte_index1[4]));
-  (* SOFT_HLUTNM = "soft_lutpair1034" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1033" *) 
   LUT5 #(
     .INIT(32'h2AAA8000)) 
     \write_mem_byte_index1[5]_i_1 
@@ -195211,7 +195192,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .D(write_mem_byte_index1[5]),
         .Q(\write_mem_byte_index1_reg_n_0_[5] ),
         .R(\state[13]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1094" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1093" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \write_mem_byte_index2[0]_i_1 
@@ -195219,7 +195200,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(\write_mem_byte_index2_reg_n_0_[0] ),
         .I2(state[13]),
         .O(write_mem_byte_index2[0]));
-  (* SOFT_HLUTNM = "soft_lutpair1094" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1093" *) 
   LUT3 #(
     .INIT(8'hEA)) 
     \write_mem_byte_index2[1]_i_1 
@@ -195227,7 +195208,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(\write_mem_byte_index2_reg_n_0_[1] ),
         .I2(state[13]),
         .O(write_mem_byte_index2[1]));
-  (* SOFT_HLUTNM = "soft_lutpair1087" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1086" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     \write_mem_byte_index2[2]_i_1 
@@ -195235,7 +195216,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(\write_mem_byte_index2_reg_n_0_[2] ),
         .I2(state[13]),
         .O(write_mem_byte_index2[2]));
-  (* SOFT_HLUTNM = "soft_lutpair1087" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1086" *) 
   LUT3 #(
     .INIT(8'h60)) 
     \write_mem_byte_index2[3]_i_1 
@@ -195243,7 +195224,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I1(\write_mem_byte_index2_reg_n_0_[2] ),
         .I2(state[13]),
         .O(\write_mem_byte_index2[3]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1033" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1032" *) 
   LUT4 #(
     .INIT(16'h2A80)) 
     \write_mem_byte_index2[4]_i_1 
@@ -195252,7 +195233,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(\write_mem_byte_index2_reg_n_0_[3] ),
         .I3(\write_mem_byte_index2_reg_n_0_[4] ),
         .O(write_mem_byte_index2[4]));
-  (* SOFT_HLUTNM = "soft_lutpair1033" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1032" *) 
   LUT5 #(
     .INIT(32'h2AAA8000)) 
     \write_mem_byte_index2[5]_i_1 
@@ -195298,14 +195279,14 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .D(write_mem_byte_index2[5]),
         .Q(\write_mem_byte_index2_reg_n_0_[5] ),
         .R(\state[13]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1069" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1068" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \write_mem_byte_index3[2]_i_1 
        (.I0(state[13]),
         .I1(\write_mem_byte_index3_reg_n_0_[2] ),
         .O(write_mem_byte_index3[2]));
-  (* SOFT_HLUTNM = "soft_lutpair1044" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1043" *) 
   LUT4 #(
     .INIT(16'hAEEA)) 
     \write_mem_byte_index3[3]_i_1 
@@ -195314,7 +195295,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(\write_mem_byte_index3_reg_n_0_[2] ),
         .I3(\write_mem_byte_index3_reg_n_0_[3] ),
         .O(write_mem_byte_index3[3]));
-  (* SOFT_HLUTNM = "soft_lutpair1028" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1027" *) 
   LUT4 #(
     .INIT(16'h2A80)) 
     \write_mem_byte_index3[4]_i_1 
@@ -195323,7 +195304,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I2(\write_mem_byte_index3_reg_n_0_[3] ),
         .I3(\write_mem_byte_index3_reg_n_0_[4] ),
         .O(write_mem_byte_index3[4]));
-  (* SOFT_HLUTNM = "soft_lutpair1028" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1027" *) 
   LUT5 #(
     .INIT(32'h2AAA8000)) 
     \write_mem_byte_index3[5]_i_1 
@@ -195367,7 +195348,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(in53[0]),
         .I5(state[12]),
         .O(write_mem_data[0]));
-  (* SOFT_HLUTNM = "soft_lutpair1093" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1092" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \write_mem_data[0]_i_2 
@@ -195425,7 +195406,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\write_mem_byte_index1_reg_n_0_[5] ),
         .I5(\write_mem_data_reg[10]_i_3_n_0 ),
         .O(write_mem_data[10]));
-  (* SOFT_HLUTNM = "soft_lutpair1100" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1099" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \write_mem_data[10]_i_2 
@@ -195483,7 +195464,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\write_mem_byte_index1_reg_n_0_[5] ),
         .I5(\write_mem_data_reg[11]_i_3_n_0 ),
         .O(write_mem_data[11]));
-  (* SOFT_HLUTNM = "soft_lutpair1101" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1100" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \write_mem_data[11]_i_2 
@@ -195541,7 +195522,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\write_mem_byte_index1_reg_n_0_[5] ),
         .I5(\write_mem_data_reg[12]_i_3_n_0 ),
         .O(write_mem_data[12]));
-  (* SOFT_HLUTNM = "soft_lutpair1101" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1100" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \write_mem_data[12]_i_2 
@@ -195599,7 +195580,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\write_mem_byte_index1_reg_n_0_[5] ),
         .I5(\write_mem_data_reg[13]_i_3_n_0 ),
         .O(write_mem_data[13]));
-  (* SOFT_HLUTNM = "soft_lutpair1100" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1099" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \write_mem_data[13]_i_2 
@@ -195657,7 +195638,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\write_mem_byte_index1_reg_n_0_[5] ),
         .I5(\write_mem_data_reg[14]_i_3_n_0 ),
         .O(write_mem_data[14]));
-  (* SOFT_HLUTNM = "soft_lutpair1099" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1098" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \write_mem_data[14]_i_2 
@@ -195715,7 +195696,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\write_mem_byte_index1_reg_n_0_[5] ),
         .I5(\write_mem_data_reg[15]_i_3_n_0 ),
         .O(write_mem_data[15]));
-  (* SOFT_HLUTNM = "soft_lutpair1098" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1097" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \write_mem_data[15]_i_2 
@@ -196213,7 +196194,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(in53[1]),
         .I5(state[12]),
         .O(write_mem_data[1]));
-  (* SOFT_HLUTNM = "soft_lutpair1095" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1094" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \write_mem_data[1]_i_2 
@@ -196891,7 +196872,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(in53[2]),
         .I5(state[12]),
         .O(write_mem_data[2]));
-  (* SOFT_HLUTNM = "soft_lutpair1096" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1095" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \write_mem_data[2]_i_2 
@@ -197009,7 +196990,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(in53[3]),
         .I5(state[12]),
         .O(write_mem_data[3]));
-  (* SOFT_HLUTNM = "soft_lutpair1097" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1096" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \write_mem_data[3]_i_2 
@@ -197067,7 +197048,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(in53[4]),
         .I5(state[12]),
         .O(write_mem_data[4]));
-  (* SOFT_HLUTNM = "soft_lutpair1097" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1096" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \write_mem_data[4]_i_2 
@@ -197125,7 +197106,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(in53[5]),
         .I5(state[12]),
         .O(write_mem_data[5]));
-  (* SOFT_HLUTNM = "soft_lutpair1096" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1095" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \write_mem_data[5]_i_2 
@@ -197183,7 +197164,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(in53[6]),
         .I5(state[12]),
         .O(write_mem_data[6]));
-  (* SOFT_HLUTNM = "soft_lutpair1095" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1094" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \write_mem_data[6]_i_2 
@@ -197241,7 +197222,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(in53[7]),
         .I5(state[12]),
         .O(write_mem_data[7]));
-  (* SOFT_HLUTNM = "soft_lutpair1093" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1092" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \write_mem_data[7]_i_2 
@@ -197299,7 +197280,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\write_mem_byte_index1_reg_n_0_[5] ),
         .I5(\write_mem_data_reg[8]_i_3_n_0 ),
         .O(write_mem_data[8]));
-  (* SOFT_HLUTNM = "soft_lutpair1098" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1097" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \write_mem_data[8]_i_2 
@@ -197357,7 +197338,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_debug
         .I4(\write_mem_byte_index1_reg_n_0_[5] ),
         .I5(\write_mem_data_reg[9]_i_3_n_0 ),
         .O(write_mem_data[9]));
-  (* SOFT_HLUTNM = "soft_lutpair1099" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1098" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \write_mem_data[9]_i_2 
@@ -198279,20 +198260,20 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
   wire [3:0]\NLW_state_reg[3]_i_4__0_O_UNCONNECTED ;
   wire [3:0]\NLW_state_reg[3]_i_6_O_UNCONNECTED ;
 
-  (* SOFT_HLUTNM = "soft_lutpair1176" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1175" *) 
   LUT1 #(
     .INIT(2'h1)) 
     \bit_cnt[0]_i_1__0 
        (.I0(bit_cnt_reg__0__0[0]),
         .O(p_0_in__0[0]));
-  (* SOFT_HLUTNM = "soft_lutpair1176" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1175" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \bit_cnt[1]_i_1__0 
        (.I0(bit_cnt_reg__0__0[0]),
         .I1(bit_cnt_reg__0__0[1]),
         .O(p_0_in__0[1]));
-  (* SOFT_HLUTNM = "soft_lutpair1166" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1165" *) 
   LUT3 #(
     .INIT(8'h78)) 
     \bit_cnt[2]_i_1__0 
@@ -198319,7 +198300,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .I3(state1),
         .I4(\state_reg_n_0_[2] ),
         .O(\bit_cnt[3]_i_2__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1166" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1165" *) 
   LUT4 #(
     .INIT(16'h7F80)) 
     \bit_cnt[3]_i_3__0 
@@ -198633,13 +198614,13 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .D(\rx_clk_cnt_reg[8]_i_1__0_n_6 ),
         .Q(rx_clk_cnt_reg[9]),
         .R(\rx_clk_cnt[0]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1174" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1173" *) 
   LUT1 #(
     .INIT(2'h1)) 
     \rx_clk_edge_cnt[0]_i_1__0 
        (.I0(rx_clk_edge_cnt[0]),
         .O(\rx_clk_edge_cnt[0]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1164" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1163" *) 
   LUT4 #(
     .INIT(16'h0FB0)) 
     \rx_clk_edge_cnt[1]_i_1__0 
@@ -198648,7 +198629,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .I2(rx_clk_edge_cnt[0]),
         .I3(rx_clk_edge_cnt[1]),
         .O(\rx_clk_edge_cnt[1]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1174" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1173" *) 
   LUT3 #(
     .INIT(8'h78)) 
     \rx_clk_edge_cnt[2]_i_1__0 
@@ -198672,7 +198653,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
        (.I0(rst),
         .I1(rx_start),
         .O(rx_data));
-  (* SOFT_HLUTNM = "soft_lutpair1164" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1163" *) 
   LUT4 #(
     .INIT(16'h68AA)) 
     \rx_clk_edge_cnt[3]_i_3__0 
@@ -198917,7 +198898,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .D(\rx_data[7]_i_2__0_n_0 ),
         .Q(\rx_data_reg_n_0_[7] ),
         .R(rx_data));
-  (* SOFT_HLUTNM = "soft_lutpair1175" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1174" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[0]_i_1__0 
@@ -198925,7 +198906,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .I1(\rx_div_cnt[14]_i_2__0_n_0 ),
         .I2(Q[1]),
         .O(p_1_in[0]));
-  (* SOFT_HLUTNM = "soft_lutpair1169" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1168" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[10]_i_1__0 
@@ -198933,7 +198914,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .I1(\rx_div_cnt[14]_i_2__0_n_0 ),
         .I2(Q[11]),
         .O(p_1_in[10]));
-  (* SOFT_HLUTNM = "soft_lutpair1167" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1166" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[11]_i_1__0 
@@ -198941,7 +198922,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .I1(\rx_div_cnt[14]_i_2__0_n_0 ),
         .I2(Q[12]),
         .O(p_1_in[11]));
-  (* SOFT_HLUTNM = "soft_lutpair1167" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1166" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[12]_i_1__0 
@@ -198949,7 +198930,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .I1(\rx_div_cnt[14]_i_2__0_n_0 ),
         .I2(Q[13]),
         .O(p_1_in[12]));
-  (* SOFT_HLUTNM = "soft_lutpair1168" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1167" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[13]_i_1__0 
@@ -198957,7 +198938,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .I1(\rx_div_cnt[14]_i_2__0_n_0 ),
         .I2(Q[14]),
         .O(p_1_in[13]));
-  (* SOFT_HLUTNM = "soft_lutpair1168" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1167" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[14]_i_1__0 
@@ -198965,7 +198946,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .I1(\rx_div_cnt[14]_i_2__0_n_0 ),
         .I2(Q[15]),
         .O(p_1_in[14]));
-  (* SOFT_HLUTNM = "soft_lutpair1162" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1161" *) 
   LUT5 #(
     .INIT(32'hFFFFFFFD)) 
     \rx_div_cnt[14]_i_2__0 
@@ -198992,7 +198973,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .I1(\rx_div_cnt[14]_i_2__0_n_0 ),
         .I2(Q[2]),
         .O(p_1_in[1]));
-  (* SOFT_HLUTNM = "soft_lutpair1170" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1169" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[2]_i_1__0 
@@ -199000,7 +198981,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .I1(\rx_div_cnt[14]_i_2__0_n_0 ),
         .I2(Q[3]),
         .O(p_1_in[2]));
-  (* SOFT_HLUTNM = "soft_lutpair1170" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1169" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[3]_i_1__0 
@@ -199008,7 +198989,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .I1(\rx_div_cnt[14]_i_2__0_n_0 ),
         .I2(Q[4]),
         .O(p_1_in[3]));
-  (* SOFT_HLUTNM = "soft_lutpair1175" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1174" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[4]_i_1__0 
@@ -199016,7 +198997,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .I1(\rx_div_cnt[14]_i_2__0_n_0 ),
         .I2(Q[5]),
         .O(p_1_in[4]));
-  (* SOFT_HLUTNM = "soft_lutpair1173" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1172" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[5]_i_1__0 
@@ -199024,7 +199005,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .I1(\rx_div_cnt[14]_i_2__0_n_0 ),
         .I2(Q[6]),
         .O(p_1_in[5]));
-  (* SOFT_HLUTNM = "soft_lutpair1173" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1172" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[6]_i_1__0 
@@ -199032,7 +199013,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .I1(\rx_div_cnt[14]_i_2__0_n_0 ),
         .I2(Q[7]),
         .O(p_1_in[6]));
-  (* SOFT_HLUTNM = "soft_lutpair1172" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1171" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[7]_i_1__0 
@@ -199040,7 +199021,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .I1(\rx_div_cnt[14]_i_2__0_n_0 ),
         .I2(Q[8]),
         .O(p_1_in[7]));
-  (* SOFT_HLUTNM = "soft_lutpair1172" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1171" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[8]_i_1__0 
@@ -199048,7 +199029,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .I1(\rx_div_cnt[14]_i_2__0_n_0 ),
         .I2(Q[9]),
         .O(p_1_in[8]));
-  (* SOFT_HLUTNM = "soft_lutpair1169" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1168" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \rx_div_cnt[9]_i_1__0 
@@ -199182,7 +199163,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .I3(rx_start_i_2_n_0),
         .I4(rx_start),
         .O(rx_start_i_1__0_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair1162" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1161" *) 
   LUT4 #(
     .INIT(16'hFDFF)) 
     rx_start_i_2
@@ -199197,7 +199178,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .D(rx_start_i_1__0_n_0),
         .Q(rx_start),
         .R(p_0_in0));
-  (* SOFT_HLUTNM = "soft_lutpair1171" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1170" *) 
   LUT3 #(
     .INIT(8'hF8)) 
     \state[0]_i_1__3 
@@ -199205,7 +199186,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .I1(\state_reg_n_0_[2] ),
         .I2(\state_reg_n_0_[3] ),
         .O(state[0]));
-  (* SOFT_HLUTNM = "soft_lutpair1165" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1164" *) 
   LUT4 #(
     .INIT(16'hFF10)) 
     \state[1]_i_1__4 
@@ -199271,14 +199252,14 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .I4(\state_reg_n_0_[0] ),
         .I5(\state[3]_i_5__2_n_0 ),
         .O(\state[3]_i_1__2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1163" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1162" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \state[3]_i_2__2 
        (.I0(\state_reg_n_0_[2] ),
         .I1(bit_cnt_reg__0__0[3]),
         .O(state[3]));
-  (* SOFT_HLUTNM = "soft_lutpair1161" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1160" *) 
   LUT5 #(
     .INIT(32'h00040400)) 
     \state[3]_i_3__2 
@@ -199314,7 +199295,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .I4(cycle_cnt_reg[12]),
         .I5(Q[12]),
         .O(\state[3]_i_8__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair1165" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1164" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \state[3]_i_9__2 
@@ -199465,7 +199446,7 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .I4(\cycle_cnt[0]_i_2__0_n_0 ),
         .I5(tx_data_valid),
         .O(tx_reg_i_1__0_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair1161" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1160" *) 
   LUT5 #(
     .INIT(32'h00030228)) 
     tx_reg_i_2__0
@@ -199505,14 +199486,14 @@ module design_1_tinyriscv_top_IO_0_0_uart_zb
         .I4(bit_cnt_reg__0__0[1]),
         .I5(\state_reg_n_0_[3] ),
         .O(tx_reg_i_5__0_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair1171" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1170" *) 
   LUT2 #(
     .INIT(4'h7)) 
     tx_reg_i_6__0
        (.I0(bit_cnt_reg__0__0[0]),
         .I1(bit_cnt_reg__0__0[1]),
         .O(tx_reg_i_6__0_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair1163" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1162" *) 
   LUT5 #(
     .INIT(32'hBBBBB888)) 
     tx_reg_i_7

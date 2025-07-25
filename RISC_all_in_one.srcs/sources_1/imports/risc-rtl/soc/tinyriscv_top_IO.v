@@ -152,18 +152,19 @@ PDDW0204CDG 	mgpioD 	(.OEN(OEN_inout), .I(gpio_out_core[13]), .PAD(gpio[13]), .C
 PDDW0204CDG 	mgpioE 	(.OEN(OEN_inout), .I(gpio_out_core[14]), .PAD(gpio[14]), .C(gpio_in_core[14]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
 PDDW0204CDG 	mgpioF 	(.OEN(OEN_inout), .I(gpio_out_core[15]), .PAD(gpio[15]), .C(gpio_in_core[15]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
 
-// I2C SDA实例化
-PDDW0204CDG 	miic_sda (
-	.OEN(iic_sda_oen), 
-	.I(iic_sda_out_core), 
-	.PAD(io_sda_zb), 
-	.C(iic_sda_in_core),
-	.DS(iic_sda_ds), 
-	.PE(1'b0), 
-	.IE(iic_sda_ie)
-);
+// // I2C SDA实例化
+// PDDW0204CDG 	miic_sda (
+// 	.OEN(iic_sda_oen), 
+// 	.I(iic_sda_out_core), 
+// 	.PAD(io_sda_zb), 
+// 	.C(iic_sda_in_core),
+// 	.DS(iic_sda_ds), 
+// 	.PE(1'b0), 
+// 	.IE(iic_sda_ie)
+// );
 
-
+assign iic_sda_in_core = io_sda_zb;
+assign io_sda_zb = iic_sda_ctrl_core ? iic_sda_out_core : 1'bz;
 tinyriscv_soc_top_joint		tinyriscv_joint(
     .clk(clk_core),
     .rst(rst_core),
