@@ -74,8 +74,9 @@ module RISC_BD_tinyriscv_soc_top_jo_0_0 (
   spi_ss,
   spi_clk,
   PWM_o,
-  io_sda,
   io_scl,
+  io_sda_zb,
+  io_sda_wzx,
   chip_sel
 );
 
@@ -103,8 +104,9 @@ output wire spi_ss;
 (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 spi_clk CLK" *)
 output wire spi_clk;
 output wire [3 : 0] PWM_o;
-inout wire io_sda;
 output wire io_scl;
+inout wire io_sda_zb;
+inout wire io_sda_wzx;
 input wire chip_sel;
 
   tinyriscv_soc_top_joint inst (
@@ -126,8 +128,9 @@ input wire chip_sel;
     .spi_ss(spi_ss),
     .spi_clk(spi_clk),
     .PWM_o(PWM_o),
-    .io_sda(io_sda),
     .io_scl(io_scl),
+    .io_sda_zb(io_sda_zb),
+    .io_sda_wzx(io_sda_wzx),
     .chip_sel(chip_sel)
   );
 endmodule

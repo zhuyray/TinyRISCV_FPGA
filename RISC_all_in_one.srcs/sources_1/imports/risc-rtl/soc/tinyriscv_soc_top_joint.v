@@ -45,8 +45,9 @@ module tinyriscv_soc_top_joint(
 
     output wire [3:0] PWM_o,  // PWM 引脚
 
-    inout io_sda,           // IIC SDA引脚
 	output wire io_scl,      // IIC SCL引脚
+    inout io_sda_zb,         // IIC SDA引脚
+    inout io_sda_wzx, 
 
     input wire	chip_sel    //core select signal
     );
@@ -325,10 +326,10 @@ module tinyriscv_soc_top_joint(
     );
 
     wire[`MemBus] s7_data_i_zb,s7_data_i_wzx;
-    wire io_sda_zb,io_scl_zb;
-    wire io_sda_wzx,io_scl_wzx;
+    wire io_scl_zb;
+    wire io_scl_wzx;
     assign  io_scl = chip_sel ? io_scl_wzx : io_scl_zb;
-    assign  io_sda = io_sda_zb;
+    // assign  io_sda = io_sda_zb;
     assign  s7_data_i = chip_sel ? s7_data_i_wzx : s7_data_i_zb;
     // IIC模块例化
     IIC iic_0
