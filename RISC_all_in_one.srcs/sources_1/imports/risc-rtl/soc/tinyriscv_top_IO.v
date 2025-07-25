@@ -13,8 +13,7 @@ module tinyriscv_top_IO(
     input wire uart_rx_pin,  // UART接收引脚
     inout wire[15:0] gpio,    // GPIO引脚
 
-    inout wire io_sda_zb,     //I2C引脚（改为双向）
-	inout wire io_sda_wzx,     //I2C引脚（改为双向）
+    inout wire io_sda,     //I2C引脚（改为双向）
 	output wire io_scl,     //I2C引脚（改为双向）
 	
     output wire pwm_out0,       // PWM 输出引脚0
@@ -195,7 +194,7 @@ tinyriscv_soc_top_joint		tinyriscv_joint(
     
     // I2C信号（补充完整）
     .io_scl(io_scl),     // IIC SCL引脚（输出）
-	.io_sda_zb(io_sda_zb),
+	.io_sda(io_sda),
 	// .io_sda_wzx(io_sda_wzx),
    	// .iic_sda_in(iic_sda_in), // SDA输入数据
   	// .iic_sda_ctrl(iic_sda_ctrl), // SDA方向控制

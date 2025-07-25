@@ -1,7 +1,7 @@
 //Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
-//Date        : Fri Jul 25 22:46:28 2025
+//Date        : Sat Jul 26 00:42:09 2025
 //Host        : DESKTOP-FPKSN1P running 64-bit major release  (build 9200)
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -54,7 +54,7 @@ module design_1
         .clk(clk_1),
         .gpio(gpio_out[15:0]),
         .io_scl(tinyriscv_top_IO_0_io_scl),
-        .io_sda_wzx(io_sda),
+        .io_sda(io_sda),
         .jtag_TCK(xlconstant_1_dout),
         .jtag_TDI(xlconstant_1_dout),
         .jtag_TMS(xlconstant_1_dout),
