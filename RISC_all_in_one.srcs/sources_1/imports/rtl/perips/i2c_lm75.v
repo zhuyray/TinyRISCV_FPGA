@@ -8,7 +8,9 @@ module i2c_read_lm75
 input                          sys_clk,
 input                          rst_n,
 output                         scl, 
-inout                          sda,      
+input                          iic_sda_in,
+output reg                      sda_r, 
+output reg                      sda_link,      
 input wire we_i,
 input wire[31:0] addr_i,
 input wire[31:0] data_i,
@@ -101,9 +103,7 @@ parameter     DATA2     = 4'd6;
 parameter     NACK      = 4'd7;
 parameter     STOP      = 4'd8;
 
-reg[3:0]                 cstate;    
-reg                      sda_r; 
-reg                      sda_link;         
+reg[3:0]                 cstate;            
 reg[3:0]                 num;  
 reg[25:0]                tim;           //count
 always @ (posedge sys_clk or negedge rst_n) 
@@ -187,14 +187,14 @@ else
                         if(`SCL_HIG) begin
                                 num <= num+1'b1;    
                                 case (num)
-                                    4'd0: read_data[15] <= sda;
-                                    4'd1: read_data[14] <= sda;  
-                                    4'd2: read_data[13] <= sda; 
-                                    4'd3: read_data[12] <= sda; 
-                                    4'd4: read_data[11] <= sda; 
-                                    4'd5: read_data[10] <= sda; 
-                                    4'd6: read_data[9]  <= sda; 
-                                    4'd7: read_data[8]  <= sda; 
+                                    4'd0: read_data[15] <= iic_sda_in;
+                                    4'd1: read_data[14] <= iic_sda_in;  
+                                    4'd2: read_data[13] <= iic_sda_in; 
+                                    4'd3: read_data[12] <= iic_sda_in; 
+                                    4'd4: read_data[11] <= iic_sda_in; 
+                                    4'd5: read_data[10] <= iic_sda_in; 
+                                    4'd6: read_data[9]  <= iic_sda_in; 
+                                    4'd7: read_data[8]  <= iic_sda_in; 
                                     default: ;
                                     endcase                                                          
                                 end
@@ -222,14 +222,14 @@ else
                     if(`SCL_HIG) begin    
                             num <= num+1'b1;    
                             case (num)
-                                4'd0: read_data[7] <= sda;
-                                4'd1: read_data[6] <= sda;  
-                                4'd2: read_data[5] <= sda; 
-                                4'd3: read_data[4] <= sda; 
-                                4'd4: read_data[3] <= sda; 
-                                4'd5: read_data[2] <= sda; 
-                                4'd6: read_data[1] <= sda; 
-                                4'd7: read_data[0] <= sda; 
+                                4'd0: read_data[7] <= iic_sda_in;
+                                4'd1: read_data[6] <= iic_sda_in;  
+                                4'd2: read_data[5] <= iic_sda_in; 
+                                4'd3: read_data[4] <= iic_sda_in; 
+                                4'd4: read_data[3] <= iic_sda_in; 
+                                4'd5: read_data[2] <= iic_sda_in; 
+                                4'd6: read_data[1] <= iic_sda_in; 
+                                4'd7: read_data[0] <= iic_sda_in; 
                                 default: ;
                                 endcase                                                                     
                         end
@@ -258,7 +258,7 @@ else
         endcase
 end
 
-assign sda = sda_link ? sda_r:1'bz;
+// assign sda = sda_link ? sda_r:1'bz;
 
 always @ (posedge sys_clk or negedge rst_n)
 begin 

@@ -12,7 +12,9 @@ module IIC
 
     output reg[31:0] data_o,
 
-	inout i2c_sda,
+	output reg i2c_sda_t,           //数据线   //inout类型 ,主机发送控制命令、地址、数据，接收回传，接收从机回传的应答信号和读取数据
+	output reg i2c_sda_o,
+	input  wire iic_sda_in, 
 	output reg i2c_scl
 );
 
@@ -49,12 +51,13 @@ reg [3:0] shift_count;
 
 reg [2:0] i2c_scl_inner;
 wire i2c_sda_i;
-reg i2c_sda_t;
-reg i2c_sda_o;
 
 
-assign i2c_sda_i=i2c_sda;
-assign i2c_sda=(i2c_sda_t)?(i2c_sda_o):(1'bz);
+
+
+assign i2c_sda_i=iic_sda_in;
+//assign iic_sda_out=i2c_sda_o;
+//assign iic_sda_ctrl=i2c_sda_t;
 
 
 always @ (*) begin

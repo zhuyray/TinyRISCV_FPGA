@@ -174,6 +174,16 @@ module tinyriscv_soc_top_joint(
     wire[31:0] gpio_ctrl;
     wire[31:0] gpio_data;
 
+    // i2c
+    wire iic_sda_in_zb;
+    wire iic_sda_ctrl_zb;
+    wire iic_sda_out_zb;
+
+    // i2c wzx
+    wire iic_sda_in_wzx;
+    wire iic_sda_ctrl_wzx;
+    wire iic_sda_out_wzx;
+
     assign int_flag = {7'h0, timer0_int};
 
     // 低电平点亮LED
@@ -334,6 +344,13 @@ module tinyriscv_soc_top_joint(
     assign  io_scl = chip_sel ? io_scl_wzx : io_scl_zb;
     // assign  io_sda = io_sda_zb;
     assign  s7_data_i = chip_sel ? s7_data_i_wzx : s7_data_i_zb;
+
+    assign io_sda_zb  = (iic_sda_ctrl_zb)? iic_sda_out_zb: 1'bz;
+    assign iic_sda_in_zb = io_sda_zb;
+    assign io_sda_wzx  = (iic_sda_ctrl_wzx)? iic_sda_out_wzx: 1'bz;
+    assign iic_sda_in_wzx = io_sda_wzx;
+
+
     // IIC模块例化
     IIC iic_0
     (
@@ -343,7 +360,9 @@ module tinyriscv_soc_top_joint(
         .addr_i(s7_addr_o),
         .data_i(s7_data_o),
         .data_o(s7_data_i_zb),
-        .i2c_sda(io_sda_zb),
+        .i2c_sda_o(iic_sda_out_zb),
+        .i2c_sda_t(iic_sda_ctrl_zb),
+        .iic_sda_in(iic_sda_in_zb),
         .i2c_scl(io_scl_zb)
     );
 
@@ -355,7 +374,9 @@ module tinyriscv_soc_top_joint(
         .addr_i(s7_addr_o),
         .data_i(s7_data_o),
         .data_o(s7_data_i_wzx),
-        .sda(io_sda_wzx),
+        .sda_r(iic_sda_out_wzx),
+        .sda_link(iic_sda_ctrl_wzx),
+        .iic_sda_in(iic_sda_in_wzx),
         .scl(io_scl_wzx)
     );
     PWM pwm_0
