@@ -29,7 +29,7 @@ module tinyriscv_soc_top_joint(
 
     input wire uart_debug_pin, // 串口下载使能引脚
 
-    output wire uart_tx_pin, // UART发送引脚
+    output wire uart_tx_pin, // UART发�?�引�?
     input wire uart_rx_pin,  // UART接收引脚
     inout wire[15:0] gpio_out,    // GPIO引脚
 
@@ -240,7 +240,7 @@ module tinyriscv_soc_top_joint(
     tinyriscv u_tinyriscv(
         .clk(clk),
         .rst(rst),
-        .rib_ex_addr_o(m0_addr_i_wzx),  //读、写外设的地址
+        .rib_ex_addr_o(m0_addr_i_wzx),  //读�?�写外设的地�?
         .rib_ex_data_i(m0_data_o_wzx),
         .rib_ex_data_o(m0_data_i_wzx),
         .rib_ex_req_o(m0_req_i_wzx),
@@ -294,6 +294,12 @@ module tinyriscv_soc_top_joint(
         .int_sig_o(timer0_int)
     );
 
+    wire[`MemBus] s3_data_i_wzx,s3_data_i_zb;
+    wire uart_tx_pin_wzx , uart_tx_pin_zb;
+    
+    assign  s3_data_i = chip_sel ? s3_data_i_wzx : s3_data_i_zb;
+    assign  uart_tx_pin = chip_sel ? uart_tx_pin_wzx : uart_tx_pin_zb;
+
     // uart模块例化
     uart_zb uart_0(
         .clk(clk),
@@ -301,11 +307,28 @@ module tinyriscv_soc_top_joint(
         .we_i(s3_we_o),
         .addr_i(s3_addr_o),
         .data_i(s3_data_o),
-        .data_o(s3_data_i),
-        .tx_pin(uart_tx_pin),
+        .data_o(s3_data_i_zb),
+        .tx_pin(uart_tx_pin_zb),
         .rx_pin(uart_rx_pin)
     );
 
+
+        uart uart_1(
+        .clk(clk),
+        .rst(rst),
+        .we_i(s3_we_o),
+        .addr_i(s3_addr_o),
+        .data_i(s3_data_o),
+        .data_o(s3_data_i_wzx),
+        .tx_pin(uart_tx_pin_wzx),
+        .rx_pin(uart_rx_pin)
+    );
+
+    wire[`MemBus] s7_data_i_wzx,s7_data_i_zb;
+    wire iic_scl_wzx , iic_scl_zb;
+    assign  iic_scl = chip_sel ? io_scl_wzx : iic_scl_zb;
+    assign  io_sda = chip_sel ? io_sda_wzx : io_sda_zb;
+    assign  s7_data_i = chip_sel ? s7_data_i_wzx : s7_data_i_zb;
     // IIC模块例化
     IIC iic_0
     (
@@ -314,11 +337,22 @@ module tinyriscv_soc_top_joint(
         .we_i(s7_we_o),
         .addr_i(s7_addr_o),
         .data_i(s7_data_o),
-        .data_o(s7_data_i),
-        .i2c_sda(io_sda),
-        .i2c_scl(io_scl)
+        .data_o(s7_data_i_zb),
+        .i2c_sda(io_sda_zb),
+        .i2c_scl(io_scl_zb)
     );
 
+
+    i2c_read_lm75 iic_1(
+        .sys_clk(clk),
+        .rst_n(rst),
+        .we_i(s7_we_o),
+        .addr_i(s7_addr_o),
+        .data_i(s7_data_o),
+        .data_o(s7_data_i_wzx),
+        .sda(io_sda_wzx),
+        .scl(io_scl_wzx)
+    );
     PWM pwm_0
     (
         .clk(clk),
