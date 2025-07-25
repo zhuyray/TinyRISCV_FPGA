@@ -3,6 +3,8 @@
 
 # XDC: new/const.xdc
 
+# XDC: new/constIO.xdc
+
 # Block Designs: bd/RISC_BD/RISC_BD.bd
 set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==RISC_BD || ORIG_REF_NAME==RISC_BD} -quiet] -quiet
 
