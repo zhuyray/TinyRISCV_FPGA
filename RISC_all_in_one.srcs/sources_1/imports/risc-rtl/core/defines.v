@@ -177,3 +177,9 @@
 `define IIC_READ  32'b01
 `define IIC_WRITE 32'b10
 
+// wzx new instruction
+`define NEW_OP 8'b0101111
+//new funct3
+`define SID 3'b000
+`define RT  3'b001
+`define IF 3'b010

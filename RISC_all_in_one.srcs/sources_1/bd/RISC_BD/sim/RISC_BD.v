@@ -1,7 +1,7 @@
 //Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
-//Date        : Fri Jul 25 15:45:38 2025
+//Date        : Fri Jul 25 18:06:33 2025
 //Host        : DESKTOP-FPKSN1P running 64-bit major release  (build 9200)
 //Command     : generate_target RISC_BD.bd
 //Design      : RISC_BD
@@ -22,7 +22,7 @@ module RISC_BD
     uart_rx_pin,
     uart_tx_pin);
   output [2:0]PWM_o;
-  (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 CLK.CLK CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME CLK.CLK, CLK_DOMAIN RISC_BD_clk_0, FREQ_HZ 100000000, INSERT_VIP 0, PHASE 0.000" *) input clk;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 CLK.CLK CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME CLK.CLK, CLK_DOMAIN RISC_BD_clk, FREQ_HZ 100000000, INSERT_VIP 0, PHASE 0.000" *) input clk;
   inout [15:0]gpio_out;
   output io_scl;
   inout io_sda;
@@ -34,43 +34,43 @@ module RISC_BD
 
   wire [15:0]Net;
   wire Net1;
-  wire clk_0_1;
-  wire rst_0_1;
-  wire [3:0]tinyriscv_soc_top_0_PWM_o;
-  wire tinyriscv_soc_top_0_io_scl;
-  wire tinyriscv_soc_top_0_succ;
-  wire tinyriscv_soc_top_0_uart_tx_pin;
+  wire clk_1;
+  wire rst_1;
+  wire [3:0]tinyriscv_soc_top_jo_0_PWM_o;
+  wire tinyriscv_soc_top_jo_0_io_scl;
+  wire tinyriscv_soc_top_jo_0_succ;
+  wire tinyriscv_soc_top_jo_0_uart_tx_pin;
   wire uart_debug_pin_1;
-  wire uart_rx_pin_0_1;
+  wire uart_rx_pin_1;
   wire [0:0]xlconstant_0_dout;
   wire [2:0]xlslice_0_Dout;
 
   assign PWM_o[2:0] = xlslice_0_Dout;
-  assign clk_0_1 = clk;
-  assign io_scl = tinyriscv_soc_top_0_io_scl;
-  assign rst_0_1 = rst;
-  assign succ = tinyriscv_soc_top_0_succ;
+  assign clk_1 = clk;
+  assign io_scl = tinyriscv_soc_top_jo_0_io_scl;
+  assign rst_1 = rst;
+  assign succ = tinyriscv_soc_top_jo_0_succ;
   assign uart_debug_pin_1 = uart_debug_pin;
-  assign uart_rx_pin_0_1 = uart_rx_pin;
-  assign uart_tx_pin = tinyriscv_soc_top_0_uart_tx_pin;
-  RISC_BD_tinyriscv_soc_top_0_0 tinyriscv_soc_top_0
-       (.PWM_o(tinyriscv_soc_top_0_PWM_o),
-        .clk(clk_0_1),
+  assign uart_rx_pin_1 = uart_rx_pin;
+  assign uart_tx_pin = tinyriscv_soc_top_jo_0_uart_tx_pin;
+  RISC_BD_tinyriscv_soc_top_jo_0_0 tinyriscv_soc_top_jo_0
+       (.PWM_o(tinyriscv_soc_top_jo_0_PWM_o),
+        .clk(clk_1),
         .gpio_out(gpio_out[15:0]),
-        .io_scl(tinyriscv_soc_top_0_io_scl),
+        .io_scl(tinyriscv_soc_top_jo_0_io_scl),
         .io_sda(io_sda),
         .jtag_TCK(xlconstant_0_dout),
         .jtag_TDI(xlconstant_0_dout),
         .jtag_TMS(xlconstant_0_dout),
-        .rst(rst_0_1),
+        .rst(rst_1),
         .spi_miso(xlconstant_0_dout),
-        .succ(tinyriscv_soc_top_0_succ),
+        .succ(tinyriscv_soc_top_jo_0_succ),
         .uart_debug_pin(uart_debug_pin_1),
-        .uart_rx_pin(uart_rx_pin_0_1),
-        .uart_tx_pin(tinyriscv_soc_top_0_uart_tx_pin));
+        .uart_rx_pin(uart_rx_pin_1),
+        .uart_tx_pin(tinyriscv_soc_top_jo_0_uart_tx_pin));
   RISC_BD_xlconstant_0_0 xlconstant_0
        (.dout(xlconstant_0_dout));
   RISC_BD_xlslice_0_0 xlslice_0
-       (.Din(tinyriscv_soc_top_0_PWM_o),
+       (.Din(tinyriscv_soc_top_jo_0_PWM_o),
         .Dout(xlslice_0_Dout));
 endmodule

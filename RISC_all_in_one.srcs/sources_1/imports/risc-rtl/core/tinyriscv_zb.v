@@ -17,7 +17,7 @@
 `include "defines.v"
 
 // tinyriscv处理器核顶层模块
-module tinyriscv(
+module tinyriscv_zb(
 
     input wire clk,
     input wire rst,
@@ -170,7 +170,7 @@ module tinyriscv(
 
 
     // pc_reg模块例化
-    pc_reg u_pc_reg(
+    pc_reg_zb u_pc_reg(
         .clk(clk),
         .rst(rst),
         .jtag_reset_flag_i(jtag_reset_flag_i),
@@ -181,7 +181,7 @@ module tinyriscv(
     );
 
     // ctrl模块例化
-    ctrl u_ctrl(
+    ctrl_zb u_ctrl(
         .rst(rst),
         .jump_flag_i(ex_jump_flag_o),
         .jump_addr_i(ex_jump_addr_o),
@@ -195,7 +195,7 @@ module tinyriscv(
     );
 
     // regs模块例化
-    regs u_regs(
+    regs_zb u_regs(
         .clk(clk),
         .rst(rst),
         .we_i(ex_reg_we_o),
@@ -212,7 +212,7 @@ module tinyriscv(
     );
 
     // csr_reg模块例化
-    csr_reg u_csr_reg(
+    csr_reg_zb u_csr_reg(
         .clk(clk),
         .rst(rst),
         .we_i(ex_csr_we_o),
@@ -232,7 +232,7 @@ module tinyriscv(
     );
 
     // if_id模块例化
-    if_id u_if_id(
+    if_id_zb u_if_id(
         .clk(clk),
         .rst(rst),
         .inst_i(rib_pc_data_i),
@@ -245,7 +245,7 @@ module tinyriscv(
     );
 
     // id模块例化
-    id u_id(
+    id_zb u_id(
         .rst(rst),
         .inst_i(if_inst_o),
         .inst_addr_i(if_inst_addr_o),
@@ -272,7 +272,7 @@ module tinyriscv(
     );
 
     // id_ex模块例化
-    id_ex u_id_ex(
+    id_ex_zb u_id_ex(
         .clk(clk),
         .rst(rst),
         .inst_i(id_inst_o),
@@ -305,7 +305,7 @@ module tinyriscv(
     );
 
     // ex模块例化
-    ex u_ex(
+    ex_zb u_ex(
         .rst(rst),
         .inst_i(ie_inst_o),
         .inst_addr_i(ie_inst_addr_o),
@@ -363,7 +363,7 @@ module tinyriscv(
     );
 
     // div模块例化
-    div u_div(
+    div_zb u_div(
         .clk(clk),
         .rst(rst),
         .dividend_i(ex_div_dividend_o),
@@ -405,7 +405,7 @@ module tinyriscv(
 
 
     // clint模块例化
-    clint u_clint(
+    clint_zb u_clint(
         .clk(clk),
         .rst(rst),
         .int_flag_i(if_int_flag_o),

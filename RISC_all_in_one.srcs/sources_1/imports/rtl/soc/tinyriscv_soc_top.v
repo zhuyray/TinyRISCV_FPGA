@@ -14,7 +14,7 @@
  limitations under the License.                                          
  */
 
-`include "../core/defines.v"
+`include "../../risc-rtl/core/defines.v"
 
 // tinyriscv soc顶层模块
 module tinyriscv_soc_top(
@@ -25,29 +25,46 @@ module tinyriscv_soc_top(
     output reg over,         // 测试是否完成信号
     output reg succ,         // 测试是否成功信号
 
-    output wire halted_ind,  // jtag是否已经halt住CPU信号
+    // output wire halted_ind,  // jtag是否已经halt住CPU信号
 
     input wire uart_debug_pin, // 串口下载使能引脚
 
-    output wire uart_tx_pin, // UART发送引脚
+    output wire uart_tx_pin, // UART发�?�引�???
     input wire uart_rx_pin,  // UART接收引脚
-    inout wire[15:0] gpio_out,    // GPIO引脚
+    inout wire[15:0] gpio,    // GPIO引脚 改成16�??
 
-    input wire jtag_TCK,     // JTAG TCK引脚
-    input wire jtag_TMS,     // JTAG TMS引脚
-    input wire jtag_TDI,     // JTAG TDI引脚
-    output wire jtag_TDO,    // JTAG TDO引脚
+    // input wire jtag_TCK,     // JTAG TCK引脚
+    // input wire jtag_TMS,     // JTAG TMS引脚
+    // input wire jtag_TDI,     // JTAG TDI引脚
+    // output wire jtag_TDO,    // JTAG TDO引脚
 
-    input wire spi_miso,     // SPI MISO引脚
-    output wire spi_mosi,    // SPI MOSI引脚
-    output wire spi_ss,      // SPI SS引脚
-    output wire spi_clk,     // SPI CLK引脚
+    // input wire spi_miso,     // SPI MISO引脚
+    // output wire spi_mosi,    // SPI MOSI引脚
+    // output wire spi_ss,      // SPI SS引脚
+    // output wire spi_clk,      // SPI CLK引脚
 
-    output wire [3:0] PWM_o,  // PWM 引脚
+    output wire pwm0_out,   //4个PWM输出
+    output wire pwm1_out,
+    output wire pwm2_out,
+    output wire pwm3_out,
 
-    inout io_sda,           // IIC SDA引脚
-	output wire io_scl      // IIC SCL引脚
+    output wire io_scl,     // I2C SCL引脚
+    inout wire io_sda     // I2C SDA引脚
+
     );
+    
+    wire halted_ind;  // jtag是否已经halt住CPU信号
+
+    wire spi_miso;     // SPI MISO引脚
+    wire spi_mosi;    // SPI MOSI引脚
+    wire spi_ss;      // SPI SS引脚
+    wire spi_clk;      // SPI CLK引脚
+
+    
+    wire jtag_TCK;     // JTAG TCK引脚
+    wire jtag_TMS;     // JTAG TMS引脚
+    wire jtag_TDI;     // JTAG TDI引脚
+    wire jtag_TDO;    // JTAG TDO引脚
 
 
     // master 0 interface
@@ -125,7 +142,6 @@ module tinyriscv_soc_top(
     wire[`MemBus] s7_data_o;
     wire[`MemBus] s7_data_i;
     wire s7_we_o;
-
 
     // rib
     wire rib_hold_flag_o;
@@ -234,82 +250,55 @@ module tinyriscv_soc_top(
         .rx_pin(uart_rx_pin)
     );
 
-    // IIC模块例化
-    IIC IIC_inst
-    (
-        .clk(clk),
-        .rst(rst),
-        .we_i(s7_we_o),
-        .addr_i(s7_addr_o),
-        .data_i(s7_data_o),
-        .data_o(s7_data_i),
-        .i2c_sda(io_sda),
-        .i2c_scl(io_scl)
-    );
-
-    PWM PWM_inst
-    (
-        .clk(clk),
-        .rst(rst),
-        .we_i(s6_we_o),
-        .addr_i(s6_addr_o),
-        .data_i(s6_data_o),
-        .data_o(s6_data_i),
-        .PWM_0_o(PWM_o[0]),
-        .PWM_1_o(PWM_o[1]),
-        .PWM_2_o(PWM_o[2]),
-        .PWM_3_o(PWM_o[3])
-    );
-
-
     // io0
-    assign gpio_out[0] = (gpio_ctrl[1:0] == 2'b01)? gpio_data[0]: 1'bz;
-    assign io_in[0] = gpio_out[0];
+    assign gpio[0] = (gpio_ctrl[1:0] == 2'b01)? gpio_data[0]: 1'bz;
+    assign io_in[0] = gpio[0];
     // io1
-    assign gpio_out[1] = (gpio_ctrl[3:2] == 2'b01)? gpio_data[1]: 1'bz;
-    assign io_in[1] = gpio_out[1];
+    assign gpio[1] = (gpio_ctrl[3:2] == 2'b01)? gpio_data[1]: 1'bz;
+    assign io_in[1] = gpio[1];
+    // io2
+    assign gpio[2] = (gpio_ctrl[5:4] == 2'b01)? gpio_data[2]: 1'bz;
+    assign io_in[2] = gpio[2];
+    // io3
+    assign gpio[3] = (gpio_ctrl[7:6] == 2'b01)? gpio_data[3]: 1'bz;
+    assign io_in[3] = gpio[3];
+    // io4
+    assign gpio[4] = (gpio_ctrl[9:8] == 2'b01)? gpio_data[4]: 1'bz;
+    assign io_in[4] = gpio[4];
+    // io5
+    assign gpio[5] = (gpio_ctrl[11:10] == 2'b01)? gpio_data[5]: 1'bz;
+    assign io_in[5] = gpio[5];
+    // io6
+    assign gpio[6] = (gpio_ctrl[13:12] == 2'b01)? gpio_data[6]: 1'bz;
+    assign io_in[6] = gpio[6];
+    // io7
+    assign gpio[7] = (gpio_ctrl[15:14] == 2'b01)? gpio_data[7]: 1'bz;
+    assign io_in[7] = gpio[7];
+    // io8
+    assign gpio[8] = (gpio_ctrl[17:16] == 2'b01)? gpio_data[8]: 1'bz;
+    assign io_in[8] = gpio[8];
+    // io9
+    assign gpio[9] = (gpio_ctrl[19:18] == 2'b01)? gpio_data[9]: 1'bz;
+    assign io_in[9] = gpio[9];
+    // io10
+    assign gpio[10] = (gpio_ctrl[21:20] == 2'b01)? gpio_data[10]: 1'bz;
+    assign io_in[10] = gpio[10];
+    // io11
+    assign gpio[11] = (gpio_ctrl[23:22] == 2'b01)? gpio_data[11]: 1'bz;
+    assign io_in[11] = gpio[11];
+    // io12
+    assign gpio[12] = (gpio_ctrl[25:24] == 2'b01)? gpio_data[12]: 1'bz;
+    assign io_in[12] = gpio[12];
+    // io13
+    assign gpio[13] = (gpio_ctrl[27:26] == 2'b01)? gpio_data[13]: 1'bz;
+    assign io_in[13] = gpio[13];
+    // io14
+    assign gpio[14] = (gpio_ctrl[29:28] == 2'b01)? gpio_data[14]: 1'bz;
+    assign io_in[14] = gpio[14];
+    // io15
+    assign gpio[15] = (gpio_ctrl[31:30] == 2'b01)? gpio_data[15]: 1'bz;
+    assign io_in[15] = gpio[15];
 
-    assign gpio_out[2] = (gpio_ctrl[5:4] == 2'b01)? gpio_data[2]: 1'bz;
-    assign io_in[2] = gpio_out[2];
-
-    assign gpio_out[3] = (gpio_ctrl[7:6] == 2'b01)? gpio_data[3]: 1'bz;
-    assign io_in[3] = gpio_out[3];
-
-    assign gpio_out[4] = (gpio_ctrl[9:8] == 2'b01)? gpio_data[4]: 1'bz;
-    assign io_in[4] = gpio_out[4];
-
-    assign gpio_out[5] = (gpio_ctrl[11:10] == 2'b01)? gpio_data[5]: 1'bz;
-    assign io_in[5] = gpio_out[5];
-
-    assign gpio_out[6] = (gpio_ctrl[13:12] == 2'b01)? gpio_data[6]: 1'bz;
-    assign io_in[6] = gpio_out[6];
-
-    assign gpio_out[7] = (gpio_ctrl[15:14] == 2'b01)? gpio_data[7]: 1'bz;
-    assign io_in[7] = gpio_out[7];
-
-    assign gpio_out[8] = (gpio_ctrl[17:16] == 2'b01)? gpio_data[8]: 1'bz;
-    assign io_in[8] = gpio_out[8];
-
-    assign gpio_out[9] = (gpio_ctrl[19:18] == 2'b01)? gpio_data[9]: 1'bz;
-    assign io_in[9] = gpio_out[9];
-
-    assign gpio_out[10] = (gpio_ctrl[21:20] == 2'b01)? gpio_data[10]: 1'bz;
-    assign io_in[10] = gpio_out[10];
-
-    assign gpio_out[11] = (gpio_ctrl[23:22] == 2'b01)? gpio_data[11]: 1'bz;
-    assign io_in[11] = gpio_out[11];
-
-    assign gpio_out[12] = (gpio_ctrl[25:24] == 2'b01)? gpio_data[12]: 1'bz;
-    assign io_in[12] = gpio_out[12];
-
-    assign gpio_out[13] = (gpio_ctrl[27:26] == 2'b01)? gpio_data[13]: 1'bz;
-    assign io_in[13] = gpio_out[13];
-
-    assign gpio_out[14] = (gpio_ctrl[29:28] == 2'b01)? gpio_data[14]: 1'bz;
-    assign io_in[14] = gpio_out[14];
-
-    assign gpio_out[15] = (gpio_ctrl[31:30] == 2'b01)? gpio_data[15]: 1'bz;
-    assign io_in[15] = gpio_out[15];
     // gpio模块例化
     gpio gpio_0(
         .clk(clk),
@@ -335,6 +324,32 @@ module tinyriscv_soc_top(
         .spi_miso(spi_miso),
         .spi_ss(spi_ss),
         .spi_clk(spi_clk)
+    );
+
+    // pwm模块例化
+    pwm pwm_0(
+        .clk(clk),
+        .rst(rst),
+        .data_i(s6_data_o),
+        .addr_i(s6_addr_o),
+        .we_i(s6_we_o),
+        .data_o(s6_data_i),
+        .pwm0_out(pwm0_out),
+        .pwm1_out(pwm1_out),
+        .pwm2_out(pwm2_out),
+        .pwm3_out(pwm3_out)
+    );
+
+    // //i2c模块例化
+    i2c_read_lm75 i2c_0(
+        .sys_clk(clk),
+        .rst_n(rst),
+        .scl(io_scl),
+        .sda(io_sda),
+        .we_i(s7_we_o),
+        .addr_i(s7_addr_o),
+        .data_i(s7_data_o),
+        .data_o(s7_data_i)
     );
 
     // rib模块例化
@@ -411,7 +426,7 @@ module tinyriscv_soc_top(
         .s6_data_o(s6_data_o),
         .s6_data_i(s6_data_i),
         .s6_we_o(s6_we_o),
-        
+
         // slave 7 interface
         .s7_addr_o(s7_addr_o),
         .s7_data_o(s7_data_o),

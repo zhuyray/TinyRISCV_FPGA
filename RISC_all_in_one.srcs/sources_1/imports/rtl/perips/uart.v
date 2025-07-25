@@ -32,7 +32,7 @@ module uart(
     );
 
 
-    // 50MHz时钟，波特率115200bps对应的分频系数
+    // 50MHz时钟，波特率115200bps对应的分频系�?
     localparam BAUD_115200 = 32'h1B8;
 
     localparam S_IDLE       = 4'b0001;
@@ -54,7 +54,7 @@ module uart(
     wire rx_negedge;
     reg rx_start;                      // RX使能
     reg[3:0] rx_clk_edge_cnt;          // clk时钟沿的个数
-    reg rx_clk_edge_level;             // clk沿电平
+    reg rx_clk_edge_level;             // clk沿电�?
     reg rx_done;
     reg[15:0] rx_clk_cnt;
     reg[15:0] rx_div_cnt;
@@ -66,6 +66,7 @@ module uart(
     localparam UART_BAUD = 8'h8;
     localparam UART_TXDATA = 8'hc;
     localparam UART_RXDATA = 8'h10;
+    localparam UART_TX_NUMBER = 8'h14;
 
     // addr: 0x00
     // rw. bit[0]: tx enable, 1 = enable, 0 = disable
@@ -86,7 +87,115 @@ module uart(
     // ro. rx data
     reg[31:0] uart_rx;
 
+    // addr: 0x14
+    reg uart_SID;
+
+    reg [2:0] sid_state;
+    reg [3:0] byte_count;
+    reg [7:0] sid_data;
+    reg       sid_done;
+    localparam SID_IDLE  = 3'b001;
+    localparam SID_SEND  = 3'b010;
+    localparam SID_STOP  = 3'b100;
+
     assign tx_pin = tx_reg;
+
+    always @ (posedge clk) begin
+        if (rst == 1'b0) begin
+            sid_state <= SID_IDLE;
+            byte_count <= 4'b0;
+            sid_data <= 8'h0;
+            sid_done <= 1'b0;
+        end else begin
+            case (sid_state)
+                SID_IDLE: begin
+                    if (uart_SID == 1'b1) begin
+                        sid_state <= SID_SEND;  
+                        sid_data <= 8'h32;
+                    end else begin
+                        sid_state <= SID_IDLE;
+                        sid_data <= 8'h0;
+                    end
+                    byte_count <= 4'b0;
+                    sid_done <= 1'b0;
+                end
+                SID_SEND: begin
+                    case (byte_count)
+                        4'd0: begin
+                            sid_data <= 8'h32;
+                            sid_state <= SID_SEND;
+                            sid_done <= 1'b0;
+                        end
+                        4'd1: begin
+                            sid_data <= 8'h30;
+                            sid_state <= SID_SEND;
+                            sid_done <= 1'b0;
+                        end
+                        4'd2: begin
+                            sid_data <= 8'h32;
+                            sid_state <= SID_SEND;
+                            sid_done <= 1'b0;
+                        end
+                        4'd3: begin
+                            sid_data <= 8'h34;
+                            sid_state <= SID_SEND;
+                            sid_done <= 1'b0;
+                        end
+                        4'd4: begin
+                            sid_data <= 8'h33;
+                            sid_state <= SID_SEND;
+                            sid_done <= 1'b0;
+                        end
+                        4'd5: begin
+                            sid_data <= 8'h31;
+                            sid_state <= SID_SEND;
+                            sid_done <= 1'b0;
+                        end
+                        4'd6: begin
+                            sid_data <= 8'h36;
+                            sid_state <= SID_SEND;
+                            sid_done <= 1'b0;
+                        end
+                        4'd7: begin
+                            sid_data <= 8'h33;
+                            sid_state <= SID_SEND;
+                            sid_done <= 1'b0;
+                        end
+                        4'd8: begin
+                            sid_data <= 8'h37;
+                            sid_state <= SID_SEND;
+                            sid_done <= 1'b0;
+                        end
+                        4'd9: begin
+                            sid_data <= 8'h35;
+                            if (tx_data_ready == 1'b1) begin
+                                sid_state <= SID_STOP;
+                            end else begin
+                                sid_state <= SID_SEND;
+                            end
+                            sid_done <= 1'b1;
+                        end
+                        default: begin
+                            sid_data <= 8'h0;
+                            sid_state <= SID_IDLE;
+                            sid_done <= 1'b0;
+                        end
+                    endcase
+                    if(tx_data_ready == 1'b1) begin
+                        byte_count <= byte_count + 1'b1;
+                    end else begin
+                        byte_count <= byte_count;
+                    end        
+                end
+                SID_STOP: begin
+                    byte_count <= 4'b0;
+                    sid_data <= 8'h0;
+                    sid_done <= 1'b0;
+                    sid_state <= SID_IDLE;
+                end
+            endcase
+        end
+    end
 
 
     // 写寄存器
@@ -116,12 +225,28 @@ module uart(
                             tx_data_valid <= 1'b1;
                         end
                     end
+                    UART_TX_NUMBER: begin
+                        uart_SID <= data_i[0];  //启动
+                    end
                 endcase
             end else begin
-                tx_data_valid <= 1'b0;
-                if (tx_data_ready == 1'b1) begin
-                    uart_status[0] <= 1'b0;
+                if (sid_done == 1'b1) begin
+                    uart_SID <= 1'b0;
+                end else begin
+                    uart_SID <=  uart_SID;
                 end
+
+                if(uart_SID == 1'b1) begin
+                    uart_status[0] <= 1'b1;
+                    tx_data_valid <= 1'b1;
+                    tx_data <= sid_data;
+                end else begin
+                    uart_status[0] <= tx_data_ready ? 1'b0 : uart_status[0];
+                    tx_data_valid <= 1'b0;
+                    tx_data <= tx_data;
+                end
+
+
                 if (uart_ctrl[1] == 1'b1) begin
                     if (rx_over == 1'b1) begin
                         uart_status[1] <= 1'b1;
@@ -157,13 +282,14 @@ module uart(
         end
     end
 
-    // *************************** TX发送 ****************************
+    // *************************** TX发�?? ****************************
 
     always @ (posedge clk) begin
         if (rst == 1'b0) begin
             state <= S_IDLE;
             cycle_cnt <= 16'd0;
-            tx_reg <= 1'b0;
+            //tx_reg <= 1'b0;
+            tx_reg <= 1'b1;
             bit_cnt <= 4'd0;
             tx_data_ready <= 1'b0;
         end else begin
@@ -208,7 +334,7 @@ module uart(
 
     // *************************** RX接收 ****************************
 
-    // 下降沿检测(检测起始信号)
+    // 下降沿检�?(�?测起始信�?)
     assign rx_negedge = rx_q1 && ~rx_q0;
 
 
@@ -222,7 +348,7 @@ module uart(
         end
     end
 
-    // 开始接收数据信号，接收期间一直有效
+    // �?始接收数据信号，接收期间�?直有�?
     always @ (posedge clk) begin
         if (rst == 1'b0) begin
             rx_start <= 1'b0;
@@ -243,7 +369,7 @@ module uart(
         if (rst == 1'b0) begin
             rx_div_cnt <= 16'h0;
         end else begin
-            // 第一个时钟沿只需波特率分频系数的一半
+            // 第一个时钟沿只需波特率分频系数的�?�?
             if (rx_start == 1'b1 && rx_clk_edge_cnt == 4'h0) begin
                 rx_div_cnt <= {1'b0, uart_baud[15:1]};
             end else begin
@@ -252,12 +378,12 @@ module uart(
         end
     end
 
-    // 对时钟进行计数
+    // 对时钟进行计�?
     always @ (posedge clk) begin
         if (rst == 1'b0) begin
             rx_clk_cnt <= 16'h0;
         end else if (rx_start == 1'b1) begin
-            // 计数达到分频值
+            // 计数达到分频�?
             if (rx_clk_cnt == rx_div_cnt) begin
                 rx_clk_cnt <= 16'h0;
             end else begin
@@ -268,22 +394,22 @@ module uart(
         end
     end
 
-    // 每当时钟计数达到分频值时产生一个上升沿脉冲
+    // 每当时钟计数达到分频值时产生�?个上升沿脉冲
     always @ (posedge clk) begin
         if (rst == 1'b0) begin
             rx_clk_edge_cnt <= 4'h0;
             rx_clk_edge_level <= 1'b0;
         end else if (rx_start == 1'b1) begin
-            // 计数达到分频值
+            // 计数达到分频�?
             if (rx_clk_cnt == rx_div_cnt) begin
-                // 时钟沿个数达到最大值
+                // 时钟沿个数达到最大�??
                 if (rx_clk_edge_cnt == 4'd9) begin
                     rx_clk_edge_cnt <= 4'h0;
                     rx_clk_edge_level <= 1'b0;
                 end else begin
                     // 时钟沿个数加1
                     rx_clk_edge_cnt <= rx_clk_edge_cnt + 1'b1;
-                    // 产生上升沿脉冲
+                    // 产生上升沿脉�?
                     rx_clk_edge_level <= 1'b1;
                 end
             end else begin
@@ -302,17 +428,17 @@ module uart(
             rx_over <= 1'b0;
         end else begin
             if (rx_start == 1'b1) begin
-                // 上升沿
+                // 上升�?
                 if (rx_clk_edge_level == 1'b1) begin
                     case (rx_clk_edge_cnt)
-                        // 起始位
+                        // 起始�?
                         1: begin
 
                         end
-                        // 数据位
+                        // 数据�?
                         2, 3, 4, 5, 6, 7, 8, 9: begin
                             rx_data <= rx_data | (rx_pin << (rx_clk_edge_cnt - 2));
-                            // 最后一位接收完成，置位接收完成标志
+                            // �?后一位接收完成，置位接收完成标志
                             if (rx_clk_edge_cnt == 4'h9) begin
                                 rx_over <= 1'b1;
                             end

@@ -18,18 +18,18 @@
 
 
 // core local interruptor module
-// æ ¸å¿ƒä¸­æ–­ç®¡ç†ã€ä»²è£æ¨¡å—
+// ºËĞÄÖĞ¶Ï¹ÜÀí¡¢ÖÙ²ÃÄ£¿é
 module clint(
 
     input wire clk,
     input wire rst,
 
     // from core
-    input wire[`INT_BUS] int_flag_i,         // ä¸­æ–­è¾“å…¥ä¿¡å·
+    input wire[`INT_BUS] int_flag_i,         // ÖĞ¶ÏÊäÈëĞÅºÅ
 
     // from id
-    input wire[`InstBus] inst_i,             // æŒ‡ä»¤å†…å®¹
-    input wire[`InstAddrBus] inst_addr_i,    // æŒ‡ä»¤åœ°å€
+    input wire[`InstBus] inst_i,             // Ö¸ÁîÄÚÈİ
+    input wire[`InstAddrBus] inst_addr_i,    // Ö¸ÁîµØÖ·
 
     // from ex
     input wire jump_flag_i,
@@ -37,39 +37,39 @@ module clint(
     input wire div_started_i,
 
     // from ctrl
-    input wire[`Hold_Flag_Bus] hold_flag_i,  // æµæ°´çº¿æš‚åœæ ‡å¿—
+    input wire[`Hold_Flag_Bus] hold_flag_i,  // Á÷Ë®ÏßÔİÍ£±êÖ¾
 
     // from csr_reg
-    input wire[`RegBus] data_i,              // CSRå¯„å­˜å™¨è¾“å…¥æ•°æ®
-    input wire[`RegBus] csr_mtvec,           // mtvecå¯„å­˜å™¨
-    input wire[`RegBus] csr_mepc,            // mepcå¯„å­˜å™¨
-    input wire[`RegBus] csr_mstatus,         // mstatuså¯„å­˜å™¨
+    input wire[`RegBus] data_i,              // CSR¼Ä´æÆ÷ÊäÈëÊı¾İ
+    input wire[`RegBus] csr_mtvec,           // mtvec¼Ä´æÆ÷
+    input wire[`RegBus] csr_mepc,            // mepc¼Ä´æÆ÷
+    input wire[`RegBus] csr_mstatus,         // mstatus¼Ä´æÆ÷
 
-    input wire global_int_en_i,              // å…¨å±€ä¸­æ–­ä½¿èƒ½æ ‡å¿—
+    input wire global_int_en_i,              // È«¾ÖÖĞ¶ÏÊ¹ÄÜ±êÖ¾
 
     // to ctrl
-    output wire hold_flag_o,                 // æµæ°´çº¿æš‚åœæ ‡å¿—
+    output wire hold_flag_o,                 // Á÷Ë®ÏßÔİÍ£±êÖ¾
 
     // to csr_reg
-    output reg we_o,                         // å†™CSRå¯„å­˜å™¨æ ‡å¿—
-    output reg[`MemAddrBus] waddr_o,         // å†™CSRå¯„å­˜å™¨åœ°å€
-    output reg[`MemAddrBus] raddr_o,         // è¯»CSRå¯„å­˜å™¨åœ°å€
-    output reg[`RegBus] data_o,              // å†™CSRå¯„å­˜å™¨æ•°æ®
+    output reg we_o,                         // Ğ´CSR¼Ä´æÆ÷±êÖ¾
+    output reg[`MemAddrBus] waddr_o,         // Ğ´CSR¼Ä´æÆ÷µØÖ·
+    output reg[`MemAddrBus] raddr_o,         // ¶ÁCSR¼Ä´æÆ÷µØÖ·
+    output reg[`RegBus] data_o,              // Ğ´CSR¼Ä´æÆ÷Êı¾İ
 
     // to ex
-    output reg[`InstAddrBus] int_addr_o,     // ä¸­æ–­å…¥å£åœ°å€
-    output reg int_assert_o                  // ä¸­æ–­æ ‡å¿—
+    output reg[`InstAddrBus] int_addr_o,     // ÖĞ¶ÏÈë¿ÚµØÖ·
+    output reg int_assert_o                  // ÖĞ¶Ï±êÖ¾
 
     );
 
 
-    // ä¸­æ–­çŠ¶æ€å®šä¹‰
+    // ÖĞ¶Ï×´Ì¬¶¨Òå
     localparam S_INT_IDLE            = 4'b0001;
     localparam S_INT_SYNC_ASSERT     = 4'b0010;
     localparam S_INT_ASYNC_ASSERT    = 4'b0100;
     localparam S_INT_MRET            = 4'b1000;
 
-    // å†™CSRå¯„å­˜å™¨çŠ¶æ€å®šä¹‰
+    // Ğ´CSR¼Ä´æÆ÷×´Ì¬¶¨Òå
     localparam S_CSR_IDLE            = 5'b00001;
     localparam S_CSR_MSTATUS         = 5'b00010;
     localparam S_CSR_MEPC            = 5'b00100;
@@ -85,13 +85,13 @@ module clint(
     assign hold_flag_o = ((int_state != S_INT_IDLE) | (csr_state != S_CSR_IDLE))? `HoldEnable: `HoldDisable;
 
 
-    // ä¸­æ–­ä»²è£é€»è¾‘
+    // ÖĞ¶ÏÖÙ²ÃÂß¼­
     always @ (*) begin
         if (rst == `RstEnable) begin
             int_state = S_INT_IDLE;
         end else begin
             if (inst_i == `INST_ECALL || inst_i == `INST_EBREAK) begin
-                // å¦‚æœæ‰§è¡Œé˜¶æ®µçš„æŒ‡ä»¤ä¸ºé™¤æ³•æŒ‡ä»¤ï¼Œåˆ™å…ˆä¸å¤„ç†åŒæ­¥ä¸­æ–­ï¼Œç­‰é™¤æ³•æŒ‡ä»¤æ‰§è¡Œå®Œå†å¤„ç†
+                // Èç¹ûÖ´ĞĞ½×¶ÎµÄÖ¸ÁîÎª³ı·¨Ö¸Áî£¬ÔòÏÈ²»´¦ÀíÍ¬²½ÖĞ¶Ï£¬µÈ³ı·¨Ö¸ÁîÖ´ĞĞÍêÔÙ´¦Àí
                 if (div_started_i == `DivStop) begin
                     int_state = S_INT_SYNC_ASSERT;
                 end else begin
@@ -107,7 +107,7 @@ module clint(
         end
     end
 
-    // å†™CSRå¯„å­˜å™¨çŠ¶æ€åˆ‡æ¢
+    // Ğ´CSR¼Ä´æÆ÷×´Ì¬ÇĞ»»
     always @ (posedge clk) begin
         if (rst == `RstEnable) begin
             csr_state <= S_CSR_IDLE;
@@ -116,10 +116,10 @@ module clint(
         end else begin
             case (csr_state)
                 S_CSR_IDLE: begin
-                    // åŒæ­¥ä¸­æ–­
+                    // Í¬²½ÖĞ¶Ï
                     if (int_state == S_INT_SYNC_ASSERT) begin
                         csr_state <= S_CSR_MEPC;
-                        // åœ¨ä¸­æ–­å¤„ç†å‡½æ•°é‡Œä¼šå°†ä¸­æ–­è¿”å›åœ°å€åŠ 4
+                        // ÔÚÖĞ¶Ï´¦Àíº¯ÊıÀï»á½«ÖĞ¶Ï·µ»ØµØÖ·¼Ó4
                         if (jump_flag_i == `JumpEnable) begin
                             inst_addr <= jump_addr_i - 4'h4;
                         end else begin
@@ -136,20 +136,20 @@ module clint(
                                 cause <= 32'd10;
                             end
                         endcase
-                    // å¼‚æ­¥ä¸­æ–­
+                    // Òì²½ÖĞ¶Ï
                     end else if (int_state == S_INT_ASYNC_ASSERT) begin
-                        // å®šæ—¶å™¨ä¸­æ–­
+                        // ¶¨Ê±Æ÷ÖĞ¶Ï
                         cause <= 32'h80000004;
                         csr_state <= S_CSR_MEPC;
                         if (jump_flag_i == `JumpEnable) begin
                             inst_addr <= jump_addr_i;
-                        // å¼‚æ­¥ä¸­æ–­å¯ä»¥ä¸­æ–­é™¤æ³•æŒ‡ä»¤çš„æ‰§è¡Œï¼Œä¸­æ–­å¤„ç†å®Œå†é‡æ–°æ‰§è¡Œé™¤æ³•æŒ‡ä»¤
+                        // Òì²½ÖĞ¶Ï¿ÉÒÔÖĞ¶Ï³ı·¨Ö¸ÁîµÄÖ´ĞĞ£¬ÖĞ¶Ï´¦ÀíÍêÔÙÖØĞÂÖ´ĞĞ³ı·¨Ö¸Áî
                         end else if (div_started_i == `DivStart) begin
                             inst_addr <= inst_addr_i - 4'h4;
                         end else begin
                             inst_addr <= inst_addr_i;
                         end
-                    // ä¸­æ–­è¿”å›
+                    // ÖĞ¶Ï·µ»Ø
                     end else if (int_state == S_INT_MRET) begin
                         csr_state <= S_CSR_MSTATUS_MRET;
                     end
@@ -173,7 +173,7 @@ module clint(
         end
     end
 
-    // å‘å‡ºä¸­æ–­ä¿¡å·å‰ï¼Œå…ˆå†™å‡ ä¸ªCSRå¯„å­˜å™¨
+    // ·¢³öÖĞ¶ÏĞÅºÅÇ°£¬ÏÈĞ´¼¸¸öCSR¼Ä´æÆ÷
     always @ (posedge clk) begin
         if (rst == `RstEnable) begin
             we_o <= `WriteDisable;
@@ -181,25 +181,25 @@ module clint(
             data_o <= `ZeroWord;
         end else begin
             case (csr_state)
-                // å°†mepcå¯„å­˜å™¨çš„å€¼è®¾ä¸ºå½“å‰æŒ‡ä»¤åœ°å€
+                // ½«mepc¼Ä´æÆ÷µÄÖµÉèÎªµ±Ç°Ö¸ÁîµØÖ·
                 S_CSR_MEPC: begin
                     we_o <= `WriteEnable;
                     waddr_o <= {20'h0, `CSR_MEPC};
                     data_o <= inst_addr;
                 end
-                // å†™ä¸­æ–­äº§ç”Ÿçš„åŸå› 
+                // Ğ´ÖĞ¶Ï²úÉúµÄÔ­Òò
                 S_CSR_MCAUSE: begin
                     we_o <= `WriteEnable;
                     waddr_o <= {20'h0, `CSR_MCAUSE};
                     data_o <= cause;
                 end
-                // å…³é—­å…¨å±€ä¸­æ–­
+                // ¹Ø±ÕÈ«¾ÖÖĞ¶Ï
                 S_CSR_MSTATUS: begin
                     we_o <= `WriteEnable;
                     waddr_o <= {20'h0, `CSR_MSTATUS};
                     data_o <= {csr_mstatus[31:4], 1'b0, csr_mstatus[2:0]};
                 end
-                // ä¸­æ–­è¿”å›
+                // ÖĞ¶Ï·µ»Ø
                 S_CSR_MSTATUS_MRET: begin
                     we_o <= `WriteEnable;
                     waddr_o <= {20'h0, `CSR_MSTATUS};
@@ -214,19 +214,19 @@ module clint(
         end
     end
 
-    // å‘å‡ºä¸­æ–­ä¿¡å·ç»™exæ¨¡å—
+    // ·¢³öÖĞ¶ÏĞÅºÅ¸øexÄ£¿é
     always @ (posedge clk) begin
         if (rst == `RstEnable) begin
             int_assert_o <= `INT_DEASSERT;
             int_addr_o <= `ZeroWord;
         end else begin
             case (csr_state)
-                // å‘å‡ºä¸­æ–­è¿›å…¥ä¿¡å·.å†™å®Œmcauseå¯„å­˜å™¨æ‰èƒ½å‘
+                // ·¢³öÖĞ¶Ï½øÈëĞÅºÅ.Ğ´Íêmcause¼Ä´æÆ÷²ÅÄÜ·¢
                 S_CSR_MCAUSE: begin
                     int_assert_o <= `INT_ASSERT;
                     int_addr_o <= csr_mtvec;
                 end
-                // å‘å‡ºä¸­æ–­è¿”å›ä¿¡å·
+                // ·¢³öÖĞ¶Ï·µ»ØĞÅºÅ
                 S_CSR_MSTATUS_MRET: begin
                     int_assert_o <= `INT_ASSERT;
                     int_addr_o <= csr_mepc;

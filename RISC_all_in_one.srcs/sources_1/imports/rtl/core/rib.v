@@ -29,6 +29,8 @@ module rib(
     output reg[`MemBus] m0_data_o,         // 主设备0读取到的数据
     input wire m0_req_i,                   // 主设备0访问请求标志
     input wire m0_we_i,                    // 主设备0写标志
+    output reg m0_busy_o,                  // i2c专用，忙标志
+    output reg m0_data_valid_o,            // i2c专用，数据有效标志
 
     // master 1 interface
     input wire[`MemAddrBus] m1_addr_i,     // 主设备1读、写地址
@@ -87,11 +89,13 @@ module rib(
     input wire[`MemBus] s5_data_i,         // 从设备5读取到的数据
     output reg s5_we_o,                    // 从设备5写标志
 
+    // slave 6 interface
     output reg[`MemAddrBus] s6_addr_o,     // 从设备6读、写地址
     output reg[`MemBus] s6_data_o,         // 从设备6写数据
     input wire[`MemBus] s6_data_i,         // 从设备6读取到的数据
     output reg s6_we_o,                    // 从设备6写标志
 
+    // slave 7 interface (I2C)
     output reg[`MemAddrBus] s7_addr_o,     // 从设备7读、写地址
     output reg[`MemBus] s7_data_o,         // 从设备7写数据
     input wire[`MemBus] s7_data_i,         // 从设备7读取到的数据
@@ -110,8 +114,8 @@ module rib(
     parameter [3:0]slave_3 = 4'b0011;
     parameter [3:0]slave_4 = 4'b0100;
     parameter [3:0]slave_5 = 4'b0101;
-    parameter [3:0]slave_6 = 4'b0110;
-    parameter [3:0]slave_7 = 4'b0111;
+    parameter [3:0]slave_6 = 4'b0110;  //添加地址为6000_0000的PWM
+    parameter [3:0]slave_7 = 4'b0111;  //添加地址为7000_0000的I2C
 
     parameter [1:0]grant0 = 2'h0;
     parameter [1:0]grant1 = 2'h1;
