@@ -11,7 +11,7 @@ set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==RISC_BD || ORIG
 # IP: bd/RISC_BD/ip/RISC_BD_tinyriscv_soc_top_jo_0_0/RISC_BD_tinyriscv_soc_top_jo_0_0.xci
 set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==RISC_BD_tinyriscv_soc_top_jo_0_0 || ORIG_REF_NAME==RISC_BD_tinyriscv_soc_top_jo_0_0} -quiet] -quiet
 
-# IP: bd/RISC_BD/ip/RISC_BD_toggle_switch_0_0/RISC_BD_toggle_switch_0_0.xci
-set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==RISC_BD_toggle_switch_0_0 || ORIG_REF_NAME==RISC_BD_toggle_switch_0_0} -quiet] -quiet
+# IP: bd/RISC_BD/ip/RISC_BD_util_vector_logic_0_0/RISC_BD_util_vector_logic_0_0.xci
+set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==RISC_BD_util_vector_logic_0_0 || ORIG_REF_NAME==RISC_BD_util_vector_logic_0_0} -quiet] -quiet
 
 # XDC: bd/RISC_BD/RISC_BD_ooc.xdc

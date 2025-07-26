@@ -47,34 +47,26 @@
 // DO NOT MODIFY THIS FILE.
 
 
-// IP VLNV: xilinx.com:module_ref:toggle_switch:1.0
+// IP VLNV: xilinx.com:ip:util_vector_logic:2.0
 // IP Revision: 1
 
-(* X_CORE_INFO = "toggle_switch,Vivado 2018.3" *)
-(* CHECK_LICENSE_TYPE = "RISC_BD_toggle_switch_0_0,toggle_switch,{}" *)
-(* CORE_GENERATION_INFO = "RISC_BD_toggle_switch_0_0,toggle_switch,{x_ipProduct=Vivado 2018.3,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=toggle_switch,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED}" *)
-(* IP_DEFINITION_SOURCE = "module_ref" *)
+`timescale 1ns/1ps
+
 (* DowngradeIPIdentifiedWarnings = "yes" *)
-module RISC_BD_toggle_switch_0_0 (
-  clk,
-  rst,
-  button_in,
-  switch_out
+module RISC_BD_util_vector_logic_0_0 (
+  Op1,
+  Res
 );
 
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_RESET rst, FREQ_HZ 100000000, PHASE 0.000, CLK_DOMAIN RISC_BD_clk, INSERT_VIP 0" *)
-(* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk CLK" *)
-input wire clk;
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
-(* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 rst RST" *)
-input wire rst;
-input wire button_in;
-output wire switch_out;
+input wire [0 : 0] Op1;
+output wire [0 : 0] Res;
 
-  toggle_switch inst (
-    .clk(clk),
-    .rst(rst),
-    .button_in(button_in),
-    .switch_out(switch_out)
+  util_vector_logic_v2_0_1_util_vector_logic #(
+    .C_OPERATION("not"),
+    .C_SIZE(1)
+  ) inst (
+    .Op1(Op1),
+    .Op2(1'B0),
+    .Res(Res)
   );
 endmodule

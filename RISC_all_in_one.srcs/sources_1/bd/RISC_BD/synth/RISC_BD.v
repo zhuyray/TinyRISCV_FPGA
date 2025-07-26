@@ -1,7 +1,7 @@
 //Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
-//Date        : Sat Jul 26 14:26:07 2025
+//Date        : Sat Jul 26 14:39:22 2025
 //Host        : DESKTOP-FPKSN1P running 64-bit major release  (build 9200)
 //Command     : generate_target RISC_BD.bd
 //Design      : RISC_BD
@@ -9,7 +9,7 @@
 //--------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CORE_GENERATION_INFO = "RISC_BD,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=RISC_BD,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=2,numReposBlks=2,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=2,numPkgbdBlks=0,bdsource=USER,synth_mode=Global}" *) (* HW_HANDOFF = "RISC_BD.hwdef" *) 
+(* CORE_GENERATION_INFO = "RISC_BD,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=RISC_BD,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=2,numReposBlks=2,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,synth_mode=Global}" *) (* HW_HANDOFF = "RISC_BD.hwdef" *) 
 module RISC_BD
    (chip_sel,
     clk,
@@ -49,9 +49,9 @@ module RISC_BD
   wire tinyriscv_soc_top_jo_0_pwm_out2;
   wire tinyriscv_soc_top_jo_0_succ;
   wire tinyriscv_soc_top_jo_0_uart_tx_pin;
-  wire toggle_switch_0_switch_out;
   wire uart_debug_pin_1;
   wire uart_rx_pin_1;
+  wire [0:0]util_vector_logic_0_Res;
 
   assign chip_sel_1 = chip_sel;
   assign clk_1 = clk;
@@ -65,7 +65,7 @@ module RISC_BD
   assign uart_rx_pin_1 = uart_rx_pin;
   assign uart_tx_pin = tinyriscv_soc_top_jo_0_uart_tx_pin;
   RISC_BD_tinyriscv_soc_top_jo_0_0 tinyriscv_soc_top_jo_0
-       (.chip_sel(toggle_switch_0_switch_out),
+       (.chip_sel(util_vector_logic_0_Res),
         .clk(clk_1),
         .gpio_core(gpio_out[15:0]),
         .io_scl(tinyriscv_soc_top_jo_0_io_scl),
@@ -78,9 +78,7 @@ module RISC_BD
         .uart_debug_pin(uart_debug_pin_1),
         .uart_rx_pin(uart_rx_pin_1),
         .uart_tx_pin(tinyriscv_soc_top_jo_0_uart_tx_pin));
-  RISC_BD_toggle_switch_0_0 toggle_switch_0
-       (.button_in(chip_sel_1),
-        .clk(clk_1),
-        .rst(rst_1),
-        .switch_out(toggle_switch_0_switch_out));
+  RISC_BD_util_vector_logic_0_0 util_vector_logic_0
+       (.Op1(chip_sel_1),
+        .Res(util_vector_logic_0_Res));
 endmodule
