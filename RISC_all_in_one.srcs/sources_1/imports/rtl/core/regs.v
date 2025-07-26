@@ -14,7 +14,7 @@
  limitations under the License.                                          
  */
 
-`include "defines.v"
+`include "../../risc-rtl/core/defines.v"
 
 // 通用寄存器模块
 module regs(

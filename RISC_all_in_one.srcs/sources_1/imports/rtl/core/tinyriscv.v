@@ -14,7 +14,7 @@
  limitations under the License.                                          
  */
 
-`include "defines.v"
+`include "../../risc-rtl/core/defines.v"
 
 // tinyriscv处理器核顶层模块
 module tinyriscv(

@@ -14,7 +14,7 @@
  limitations under the License.                                          
  */
 
-`include "defines.v"
+`include "../../risc-rtl/core/defines.v"
 
 
 // RIB总线模块

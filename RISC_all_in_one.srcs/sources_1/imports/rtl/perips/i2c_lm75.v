@@ -1,3 +1,4 @@
+`include "../../risc-rtl/core/defines.v"
 `define     SCL_POS          (cnt==3'd0)      
 `define     SCL_HIG          (cnt==3'd1)
 `define     SCL_NEG          (cnt==3'd2)     
@@ -25,8 +26,8 @@ reg[15:0] data;
 always @(posedge sys_clk)           
     begin                                        
         if(rst_n == `RstEnable) begin
-            addr = `ZeroWord;
-            wdata = `ZeroWord;
+            addr <= `ZeroWord;
+            wdata <= `ZeroWord;
         end                                                                  
         else if(we_i == 1'b1) begin
             case(addr_i[19:16])
@@ -41,7 +42,7 @@ always @(posedge sys_clk)
 //read i2c reg
 always @(*)begin
     if(rst_n == `RstEnable) begin
-        data_o = `ZeroWord;
+        data_o <= `ZeroWord;
     end                                                                  
     else  begin
         case(addr_i[19:16])

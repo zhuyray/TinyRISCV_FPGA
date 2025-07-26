@@ -14,7 +14,7 @@
  limitations under the License.                                          
  */
 
-`include "defines.v"
+`include "../../risc-rtl/core/defines.v"
 
 // 译码模块
 // 纯组合逻辑电路
@@ -308,7 +308,7 @@ module id(
                         reg_we_o = `WriteEnable;
                         reg_waddr_o = rd;   //写
                         reg1_raddr_o = rs1; //读
-                        reg2_raddr_o = 5'hffff;
+                        reg2_raddr_o = 5'b11111;
                     end
                     default: begin
                         reg_we_o = `WriteDisable;

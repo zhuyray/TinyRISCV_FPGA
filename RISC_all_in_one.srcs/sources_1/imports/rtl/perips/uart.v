@@ -14,7 +14,7 @@
  limitations under the License.                                          
  */
 
-
+`include "../../risc-rtl/core/defines.v"
 // 串口模块(默认: 115200, 8 N 1)
 module uart(
 

@@ -1,4 +1,4 @@
-`include "defines.v"
+`include "../core/defines.v"
 
 module IIC
 #(parameter [31:0] clk_interval=3200)

@@ -14,7 +14,7 @@
  limitations under the License.                                          
  */
 
-`include "defines.v"
+`include "../../risc-rtl/core/defines.v"
 
 
 // core local interruptor module

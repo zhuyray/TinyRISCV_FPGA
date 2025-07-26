@@ -1,225 +1,673 @@
+ /*                                                                      
+ Copyright 2020 Blue Liang, liangkangnan@163.com
+                                                                         
+ Licensed under the Apache License, Version 2.0 (the "License");         
+ you may not use this file except in compliance with the License.        
+ You may obtain a copy of the License at                                 
+                                                                         
+     http://www.apache.org/licenses/LICENSE-2.0                          
+                                                                         
+ Unless required by applicable law or agreed to in writing, software    
+ distributed under the License is distributed on an "AS IS" BASIS,       
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and     
+ limitations under the License.                                          
+ */
+
+`include "../core/defines.v"
+
+// tinyriscv soc椤跺眰妯″潡
 module tinyriscv_top_IO(
+
     input wire clk,
     input wire rst,
 
-    output wire over,         // 测试是否完成信号
-    output wire succ,         // 测试是否成功信号
+    output wire over,         // 娴嬭瘯鏄惁瀹屾垚淇″彿
+    output wire succ,         // 娴嬭瘯鏄惁鎴愬姛淇″彿
 
-    output wire halted_ind,  // jtag是否已经halt住CPU信号
+    output wire halted_ind,  // jtag鏄惁宸茬粡halt浣廋PU淇″彿
 
-    input wire uart_debug_pin, // 串口下载使能引脚
+    input wire uart_debug_pin, // 涓插彛涓嬭浇浣胯兘寮曡剼
 
-    output wire uart_tx_pin, // UART发送引脚
-    input wire uart_rx_pin,  // UART接收引脚
-    inout wire[15:0] gpio,    // GPIO引脚
+    output wire uart_tx_pin, // UART鍙戦?佸紩鑴?
+    input wire uart_rx_pin,  // UART鎺ユ敹寮曡剼
+    inout wire[15:0] gpio,    // GPIO寮曡剼
 
-    inout wire io_sda,     //I2C引脚（改为双向）
-	output wire io_scl,     //I2C引脚（改为双向）
-	
-    output wire pwm_out0,       // PWM 输出引脚0
-    output wire pwm_out1,       // PWM 输出引脚1
-    output wire pwm_out2,       // PWM 输出引脚2
-    output wire pwm_out3,        // PWM 输出引脚3
+    output wire pwm_out0,  // PWM 寮曡剼
+    output wire pwm_out1,  // PWM 寮曡剼
+    output wire pwm_out2,  // PWM 寮曡剼
+    output wire pwm_out3,  // PWM 寮曡剼
 
-    input wire jtag_TCK,     // JTAG TCK引脚
-    input wire jtag_TMS,     // JTAG TMS引脚
-    input wire jtag_TDI,     // JTAG TDI引脚
-    output wire jtag_TDO,    // JTAG TDO引脚
+	output wire io_scl,      // IIC SCL寮曡剼
+    inout wire io_sda,         // IIC SDA寮曡剼
+    // inout io_sda_wzx, 
 
-    input wire spi_miso,     // SPI MISO引脚
-    output wire spi_mosi,    // SPI MOSI引脚
-    output wire spi_ss,      // SPI SS引脚
-    output wire spi_clk,     // SPI CLK引脚
-	
-	input wire	chip_sel
-);
+    input wire	chip_sel    //core select signal
+    );
+
+    wire	clk_core, rst_core, halted_ind_core, uart_debug_pin_core;
+	wire	uart_rx_pin_core, uart_tx_pin_core;
+	// wire	jtag_TCK_core, jtag_TMS_core, jtag_TDI_core, jtag_TDO_core;
+	// wire	spi_miso_core, spi_mosi_core, spi_ss_core, spi_clk_core;
+	wire	[15:0]	gpio_in_core;
+	wire	[31:0]	gpio_out_core ,gpio_io_ctrl;
+	reg		OEN_inout, IE_inout, DS_inout;
+    //core signal
+    reg     succ_core,over_core;
+
+    //PWM output
+	wire pwm_out0_core,pwm_out1_core,pwm_out2_core,pwm_out3_core;
+    wire chip_sel_core;
+
+    	// I2C SDA信号添加（类似GPIO控制）
+	wire iic_sda_out;     // SDA输出数据（来自核心）
+	wire iic_sda_in;      // SDA输入数据（到核心）
+	wire iic_sda_ctrl;    // SDA方向控制（来自核心）
+	reg  iic_sda_oen, iic_sda_ie, iic_sda_ds;  // SDA控制信号
+	// wire iic_scl;
+
+    // // Input Ports	
+PDDW0204CDG 	mclk		(.OEN(1'b1),.I(1'b0),.PAD(clk),				.C(clk_core),				.DS(1'b0),.PE(1'b0),.IE(1'b1));
+PDDW0204CDG 	mrst		(.OEN(1'b1),.I(1'b0),.PAD(rst),				.C(rst_core),				.DS(1'b0),.PE(1'b0),.IE(1'b1));
+PDDW0204CDG 	muart_d		(.OEN(1'b1),.I(1'b0),.PAD(uart_debug_pin),	.C(uart_debug_pin_core),	.DS(1'b0),.PE(1'b0),.IE(1'b1));
+PDDW0204CDG 	muart_rx	(.OEN(1'b1),.I(1'b0),.PAD(uart_rx_pin),		.C(uart_rx_pin_core),		.DS(1'b0),.PE(1'b0),.IE(1'b1));
+// PDDW0204CDG 	mjtag_TCK	(.OEN(1'b1),.I(1'b0),.PAD(jtag_TCK),		.C(jtag_TCK_core),			.DS(1'b0),.PE(1'b0),.IE(1'b1));
+// PDDW0204CDG 	mjtag_TMS	(.OEN(1'b1),.I(1'b0),.PAD(jtag_TMS),		.C(jtag_TMS_core),			.DS(1'b0),.PE(1'b0),.IE(1'b1));
+// PDDW0204CDG 	mjtag_TDI	(.OEN(1'b1),.I(1'b0),.PAD(jtag_TDI),		.C(jtag_TDI_core),			.DS(1'b0),.PE(1'b0),.IE(1'b1));
+// PDDW0204CDG 	mspi_miso	(.OEN(1'b1),.I(1'b0),.PAD(spi_miso),		.C(spi_miso_core),			.DS(1'b0),.PE(1'b0),.IE(1'b1));
+PDDW0204CDG 	mchip_sel	(.OEN(1'b1),.I(1'b0),.PAD(chip_sel),		.C(chip_sel_core),			.DS(1'b0),.PE(1'b0),.IE(1'b1));
+
+// Output Ports	
+PDDW0204CDG 	mover		(.OEN(1'b0),.I(over_core),			.PAD(over),			.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
+PDDW0204CDG 	msucc		(.OEN(1'b0),.I(succ_core),			.PAD(succ),			.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
+PDDW0204CDG 	mhalt		(.OEN(1'b0),.I(halted_ind_core),	.PAD(halted_ind),	.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
+PDDW0204CDG 	muart_tx	(.OEN(1'b0),.I(uart_tx_pin_core),	.PAD(uart_tx_pin),	.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
+// PDDW0204CDG 	mjtag_TDO	(.OEN(1'b0),.I(jtag_TDO_core),		.PAD(jtag_TDO),		.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
+// PDDW0204CDG 	mspi_mosi	(.OEN(1'b0),.I(spi_mosi_core),		.PAD(spi_mosi),		.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
+// PDDW0204CDG 	mspi_ss		(.OEN(1'b0),.I(spi_ss_core),		.PAD(spi_ss),		.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
+// PDDW0204CDG 	mspi_clk	(.OEN(1'b0),.I(spi_clk_core),		.PAD(spi_clk),		.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
     
-    // wire jtag_TCK;     // JTAG TCK引脚
-    // wire jtag_TMS;     // JTAG TMS引脚
-    // wire jtag_TDI;     // JTAG TDI引脚
-    // wire spi_miso;     // SPI MISO引脚
-    
-// 	wire	clk, rst, over, succ, halted_ind, uart_debug_pin;
-// 	wire	uart_rx_pin, uart_tx_pin;
-// 	wire	jtag_TCK, jtag_TMS, jtag_TDI, jtag_TDO;
-// 	wire	spi_miso, spi_mosi, spi_ss, spi_clk;
-// 	wire	[15:0]	gpio_out, gpio_in;
-// 	wire	[31:0]	gpio_io_ctrl;
-// 	reg		OEN_inout, IE_inout, DS_inout;
-	
-// 	// I2C SDA信号添加（类似GPIO控制）
-// 	wire iic_sda_out;     // SDA输出数据（来自核心）
-// 	wire iic_sda_in;      // SDA输入数据（到核心）
-// 	wire iic_sda_ctrl;    // SDA方向控制（来自核心）
-// 	reg  iic_sda_oen, iic_sda_ie, iic_sda_ds;  // SDA控制信号
-// 	// wire iic_scl;
-	
-// 	//PWM output
-// 	wire pwm_out0,pwm_out1,pwm_out2,pwm_out3;
+    //iic_scl output
+PDDW0204CDG 	miic_clk	(.OEN(1'b0),.I(io_scl_core),		.PAD(io_scl),		.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
 
-// 	//chipsel
-// 	wire chip_sel;
+// PWM输出端口
+PDDW0204CDG 	mpwm_out0	(.OEN(1'b0),.I(pwm_out0_core), .PAD(pwm_out0), .C(), .DS(1'b1), .PE(1'b0), .IE(1'b0));
+PDDW0204CDG 	mpwm_out1	(.OEN(1'b0),.I(pwm_out1_core), .PAD(pwm_out1), .C(), .DS(1'b1), .PE(1'b0), .IE(1'b0));
+PDDW0204CDG 	mpwm_out2	(.OEN(1'b0),.I(pwm_out2_core), .PAD(pwm_out2), .C(), .DS(1'b1), .PE(1'b0), .IE(1'b0));
+PDDW0204CDG 	mpwm_out3	(.OEN(1'b0),.I(pwm_out3_core), .PAD(pwm_out3), .C(), .DS(1'b1), .PE(1'b0), .IE(1'b0));
+    // core 1 interface
+    wire[`MemAddrBus] m0_addr_i_wzx;
+    wire[`MemBus] m0_data_i_wzx;
+    wire[`MemBus] m0_data_o_wzx;
+    wire m0_req_i_wzx;
+    wire m0_we_i_wzx;
+    wire[`MemAddrBus] m1_addr_i_wzx;
+    wire[`MemBus] m1_data_o_wzx;
+    wire[`RegBus] jtag_reg_data_i_wzx;
 
-// // Input Ports	
-// PDDW0204CDG 	mclk		(.OEN(1'b1),.I(1'b0),.PAD(clk),				.C(clk),				.DS(1'b0),.PE(1'b0),.IE(1'b1));
-// PDDW0204CDG 	mrst		(.OEN(1'b1),.I(1'b0),.PAD(rst),				.C(rst),				.DS(1'b0),.PE(1'b0),.IE(1'b1));
-// PDDW0204CDG 	muart_d		(.OEN(1'b1),.I(1'b0),.PAD(uart_debug_pin),	.C(uart_debug_pin),	.DS(1'b0),.PE(1'b0),.IE(1'b1));
-// PDDW0204CDG 	muart_rx	(.OEN(1'b1),.I(1'b0),.PAD(uart_rx_pin),		.C(uart_rx_pin),		.DS(1'b0),.PE(1'b0),.IE(1'b1));
-// PDDW0204CDG 	mjtag_TCK	(.OEN(1'b1),.I(1'b0),.PAD(jtag_TCK),		.C(jtag_TCK),			.DS(1'b0),.PE(1'b0),.IE(1'b1));
-// PDDW0204CDG 	mjtag_TMS	(.OEN(1'b1),.I(1'b0),.PAD(jtag_TMS),		.C(jtag_TMS),			.DS(1'b0),.PE(1'b0),.IE(1'b1));
-// PDDW0204CDG 	mjtag_TDI	(.OEN(1'b1),.I(1'b0),.PAD(jtag_TDI),		.C(jtag_TDI),			.DS(1'b0),.PE(1'b0),.IE(1'b1));
-// PDDW0204CDG 	mspi_miso	(.OEN(1'b1),.I(1'b0),.PAD(spi_miso),		.C(spi_miso),			.DS(1'b0),.PE(1'b0),.IE(1'b1));
-// PDDW0204CDG 	mchip_sel	(.OEN(1'b1),.I(1'b0),.PAD(chip_sel),		.C(chip_sel),			.DS(1'b0),.PE(1'b0),.IE(1'b1));
+    // core 0 interface
+    wire[`MemAddrBus] m0_addr_i_zb;
+    wire[`MemBus] m0_data_i_zb;
+    wire[`MemBus] m0_data_o_zb;
+    wire m0_req_i_zb;
+    wire m0_we_i_zb;
+    wire[`MemAddrBus] m1_addr_i_zb;
+    wire[`MemBus] m1_data_o_zb;
+    wire[`RegBus] jtag_reg_data_i_zb;
 
-// // Output Ports	
-// PDDW0204CDG 	mover		(.OEN(1'b0),.I(over),			.PAD(over),			.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
-// PDDW0204CDG 	msucc		(.OEN(1'b0),.I(succ),			.PAD(succ),			.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
-// PDDW0204CDG 	mhalt		(.OEN(1'b0),.I(halted_ind),	.PAD(halted_ind),	.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
-// PDDW0204CDG 	muart_tx	(.OEN(1'b0),.I(uart_tx_pin),	.PAD(uart_tx_pin),	.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
-// PDDW0204CDG 	mjtag_TDO	(.OEN(1'b0),.I(jtag_TDO),		.PAD(jtag_TDO),		.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
-// PDDW0204CDG 	mspi_mosi	(.OEN(1'b0),.I(spi_mosi),		.PAD(spi_mosi),		.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
-// PDDW0204CDG 	mspi_ss		(.OEN(1'b0),.I(spi_ss),		.PAD(spi_ss),		.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
-// PDDW0204CDG 	mspi_clk	(.OEN(1'b0),.I(spi_clk),		.PAD(spi_clk),		.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
+    // master 0 interface
+    wire[`MemAddrBus] m0_addr_i;
+    wire[`MemBus] m0_data_i;
+    wire[`MemBus] m0_data_o;
+    wire m0_req_i;
+    wire m0_we_i;
 
-// //iic_scl output
-// //PDDW0204CDG 	miic_clk	(.OEN(1'b0),.I(iic_scl),		.PAD(iic_scl),		.C(),.DS(1'b1),.PE(1'b0),.IE(1'b0));
+    // master 1 interface
+    wire[`MemAddrBus] m1_addr_i;
+    wire[`MemBus] m1_data_i;
+    wire[`MemBus] m1_data_o;
+    wire m1_req_i;
+    wire m1_we_i;
 
-// // PWM输出端口
-// PDDW0204CDG 	mpwm_out0	(.OEN(1'b0),.I(pwm_out0), .PAD(pwm_out0), .C(), .DS(1'b1), .PE(1'b0), .IE(1'b0));
-// PDDW0204CDG 	mpwm_out1	(.OEN(1'b0),.I(pwm_out1), .PAD(pwm_out1), .C(), .DS(1'b1), .PE(1'b0), .IE(1'b0));
-// PDDW0204CDG 	mpwm_out2	(.OEN(1'b0),.I(pwm_out2), .PAD(pwm_out2), .C(), .DS(1'b1), .PE(1'b0), .IE(1'b0));
-// PDDW0204CDG 	mpwm_out3	(.OEN(1'b0),.I(pwm_out3), .PAD(pwm_out3), .C(), .DS(1'b1), .PE(1'b0), .IE(1'b0));
+    // master 2 interface
+    wire[`MemAddrBus] m2_addr_i;
+    wire[`MemBus] m2_data_i;
+    wire[`MemBus] m2_data_o;
+    wire m2_req_i;
+    wire m2_we_i;
 
-// // InOut Ports	
-// 	// GPIO方向控制逻辑
-// 	always@ (*) begin
-// 	case(gpio_io_ctrl[1:0])
-// 		2'b00:	begin //高阻
-// 				OEN_inout = 1;
-// 				IE_inout  = 0;
-// 				DS_inout  = 1;
-// 				end
-// 		2'b01:	begin //输出
-// 				OEN_inout = 0;
-// 				IE_inout  = 0;
-// 				DS_inout  = 1;
-// 				end
-// 		2'b10:	begin //输入
-// 				OEN_inout = 1;
-// 				IE_inout  = 1;
-// 				DS_inout  = 0;
-// 				end
-// 		2'b11:	begin //无效(高阻)
-// 				OEN_inout = 1;
-// 				IE_inout  = 0;
-// 				DS_inout  = 1;
-// 				end
-// 	endcase
-// 	end
-	
-// 	// I2C SDA方向控制逻辑
-// 	always@ (*) begin
-// 		case(iic_sda_ctrl)
-// 			1'b0:	begin //输入
-// 					iic_sda_oen = 1;
-// 					iic_sda_ie  = 1;
-// 					iic_sda_ds  = 0;
-// 					end
-// 			1'b1:	begin //输出
-// 					iic_sda_oen = 0;
-// 					iic_sda_ie  = 0;
-// 					iic_sda_ds  = 1;
-// 					end
-// 		endcase
-// 	end
+    // master 3 interface
+    wire[`MemAddrBus] m3_addr_i;
+    wire[`MemBus] m3_data_i;
+    wire[`MemBus] m3_data_o;
+    wire m3_req_i;
+    wire m3_we_i;
 
-// // GPIO实例化
-// PDDW0204CDG 	mgpio0 	(.OEN(OEN_inout), .I(gpio_out[0 ]), .PAD(gpio[0 ]), .C(gpio_in[0 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
-// PDDW0204CDG 	mgpio1 	(.OEN(OEN_inout), .I(gpio_out[1 ]), .PAD(gpio[1 ]), .C(gpio_in[1 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
-// PDDW0204CDG 	mgpio2 	(.OEN(OEN_inout), .I(gpio_out[2 ]), .PAD(gpio[2 ]), .C(gpio_in[2 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
-// PDDW0204CDG 	mgpio3 	(.OEN(OEN_inout), .I(gpio_out[3 ]), .PAD(gpio[3 ]), .C(gpio_in[3 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
-// PDDW0204CDG 	mgpio4 	(.OEN(OEN_inout), .I(gpio_out[4 ]), .PAD(gpio[4 ]), .C(gpio_in[4 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
-// PDDW0204CDG 	mgpio5 	(.OEN(OEN_inout), .I(gpio_out[5 ]), .PAD(gpio[5 ]), .C(gpio_in[5 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
-// PDDW0204CDG 	mgpio6 	(.OEN(OEN_inout), .I(gpio_out[6 ]), .PAD(gpio[6 ]), .C(gpio_in[6 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
-// PDDW0204CDG 	mgpio7 	(.OEN(OEN_inout), .I(gpio_out[7 ]), .PAD(gpio[7 ]), .C(gpio_in[7 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
-// PDDW0204CDG 	mgpio8 	(.OEN(OEN_inout), .I(gpio_out[8 ]), .PAD(gpio[8 ]), .C(gpio_in[8 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
-// PDDW0204CDG 	mgpio9 	(.OEN(OEN_inout), .I(gpio_out[9 ]), .PAD(gpio[9 ]), .C(gpio_in[9 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
-// PDDW0204CDG 	mgpioA 	(.OEN(OEN_inout), .I(gpio_out[10]), .PAD(gpio[10]), .C(gpio_in[10]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
-// PDDW0204CDG 	mgpioB 	(.OEN(OEN_inout), .I(gpio_out[11]), .PAD(gpio[11]), .C(gpio_in[11]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
-// PDDW0204CDG 	mgpioC 	(.OEN(OEN_inout), .I(gpio_out[12]), .PAD(gpio[12]), .C(gpio_in[12]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
-// PDDW0204CDG 	mgpioD 	(.OEN(OEN_inout), .I(gpio_out[13]), .PAD(gpio[13]), .C(gpio_in[13]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
-// PDDW0204CDG 	mgpioE 	(.OEN(OEN_inout), .I(gpio_out[14]), .PAD(gpio[14]), .C(gpio_in[14]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
-// PDDW0204CDG 	mgpioF 	(.OEN(OEN_inout), .I(gpio_out[15]), .PAD(gpio[15]), .C(gpio_in[15]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+    // slave 0 interface
+    wire[`MemAddrBus] s0_addr_o;
+    wire[`MemBus] s0_data_o;
+    wire[`MemBus] s0_data_i;
+    wire s0_we_o;
 
-// // I2C SDA实例化
-// PDDW0204CDG 	miic_sda (
-// 	.OEN(iic_sda_oen), 
-// 	.I(iic_sda_out), 
-// 	.PAD(io_sda_zb), 
-// 	.C(iic_sda_in),
-// 	.DS(iic_sda_ds), 
-// 	.PE(1'b0), 
-// 	.IE(iic_sda_ie)
-// );
-    //i2c zb
+    // slave 1 interface
+    wire[`MemAddrBus] s1_addr_o;
+    wire[`MemBus] s1_data_o;
+    wire[`MemBus] s1_data_i;
+    wire s1_we_o;
+
+    // slave 2 interface
+    wire[`MemAddrBus] s2_addr_o;
+    wire[`MemBus] s2_data_o;
+    wire[`MemBus] s2_data_i;
+    wire s2_we_o;
+
+    // slave 3 interface
+    wire[`MemAddrBus] s3_addr_o;
+    wire[`MemBus] s3_data_o;
+    wire[`MemBus] s3_data_i;
+    wire s3_we_o;
+
+    // slave 4 interface
+    wire[`MemAddrBus] s4_addr_o;
+    wire[`MemBus] s4_data_o;
+    wire[`MemBus] s4_data_i;
+    wire s4_we_o;
+
+    // slave 5 interface
+    wire[`MemAddrBus] s5_addr_o;
+    wire[`MemBus] s5_data_o;
+    wire[`MemBus] s5_data_i;
+    wire s5_we_o;
+
+    // slave 6 interface
+    wire[`MemAddrBus] s6_addr_o;
+    wire[`MemBus] s6_data_o;
+    wire[`MemBus] s6_data_i;
+    wire s6_we_o;
+
+    // slave 7 interface
+    wire[`MemAddrBus] s7_addr_o;
+    wire[`MemBus] s7_data_o;
+    wire[`MemBus] s7_data_i;
+    wire s7_we_o;
+
+
+    // rib
+    wire rib_hold_flag_o;
+
+    // jtag
+    wire jtag_halt_req_o;
+    wire jtag_reset_req_o;
+    wire[`RegAddrBus] jtag_reg_addr_o;
+    wire[`RegBus] jtag_reg_data_o;
+    wire jtag_reg_we_o;
+    wire[`RegBus] jtag_reg_data_i;
+
+    // tinyriscv
+    wire[`INT_BUS] int_flag;
+
+    // timer0
+    wire timer0_int;
+
+    // // gpio
+    // wire[15:0] io_in;
+    // wire[31:0] gpio_ctrl;
+    // wire[31:0] gpio_data;
+
+    // i2c
+    wire iic_sda_in_zb;
     wire iic_sda_ctrl_zb;
     wire iic_sda_out_zb;
 
-    //i2c wzx
+    // i2c wzx
+    wire iic_sda_in_wzx;
     wire iic_sda_ctrl_wzx;
     wire iic_sda_out_wzx;
 
-    wire iic_sda_in;
-    
-// assign iic_sda_in = io_sda_zb;
-// assign io_sda_zb = iic_sda_ctrl ? iic_sda_out : 1'bz;
-assign io_sda  = ((chip_sel && iic_sda_ctrl_wzx)||(!chip_sel && iic_sda_ctrl_zb))? ((chip_sel)?iic_sda_out_wzx:iic_sda_out_zb):1'bz;
-assign iic_sda_in = io_sda;
-tinyriscv_soc_top_joint		tinyriscv_joint(
-    .clk(clk),
-    .rst(rst),
+    assign int_flag = {7'h0, timer0_int};
 
-    .over(over),         // 测试是否完成信号
-    .succ(succ),         // 测试是否成功信号
+    // 浣庣數骞崇偣浜甃ED
+    // 浣庣數骞宠〃绀哄凡缁廻alt浣廋PU
+    assign halted_ind_core = ~jtag_halt_req_o;
 
-    .halted_ind(halted_ind),  // jtag是否已经halt住CPU信号
 
-    .uart_debug_pin(uart_debug_pin), // 串口下载使能引脚
+    wire[`RegBus] reg26_zb,reg27_zb;
+    wire[`RegBus] reg26_wzx,reg27_wzx;
 
-    .uart_tx_pin(uart_tx_pin), // UART发送引脚
-    .uart_rx_pin(uart_rx_pin),  // UART接收引脚
-    // .gpio_io_ctrl(gpio_io_ctrl),    // GPIO引脚控制，每2位控制1个IO的模式，0: 高阻，1：输出，2：输入
-    // .gpio_out(gpio_out),    // GPIO引脚输出数据
-    // .gpio_in(gpio_in),    // GPIO引脚输入数据
-	.gpio_out(gpio), 
+    always @ (posedge clk) begin
+        if (rst == `RstEnable) begin
+            over_core <= 1'b1;
+            succ_core <= 1'b1;
+        end else begin
+            if(chip_sel_core==1'b0) begin
+                over_core <= ~reg26_zb;  // when = 1, run over_core
+                succ_core <= ~reg27_zb;  // when = 1, run succ_core, otherwise fail
+            end
+            else begin
+            over_core <= ~reg26_wzx;  // when = 1, run over_core
+            succ_core <= ~reg27_wzx;  // when = 1, run succ_core, otherwise fail
+            end
+        end
+    end
 
-    .jtag_TCK(jtag_TCK),     // JTAG TCK引脚
-    .jtag_TMS(jtag_TMS),     // JTAG TMS引脚
-    .jtag_TDI(jtag_TDI),     // JTAG TDI引脚
-    .jtag_TDO(jtag_TDO),    // JTAG TDO引脚
+    // s7 selected wire
+    assign m0_addr_i=(chip_sel_core)?(m0_addr_i_wzx):(m0_addr_i_zb);
+    assign m0_data_i=(chip_sel_core)?(m0_data_i_wzx):(m0_data_i_zb);
+    assign m0_req_i=(chip_sel_core)?(m0_req_i_wzx):(m0_req_i_zb);
+    assign m0_we_i=(chip_sel_core)?(m0_we_i_wzx):(m0_we_i_zb);
+    assign m1_addr_i=(chip_sel_core)?(m1_addr_i_wzx):(m1_addr_i_zb);
+    assign jtag_reg_data_i=(chip_sel_core)?(jtag_reg_data_i_wzx):(jtag_reg_data_i_zb);
+    assign m0_data_o_wzx=m0_data_o;
+    assign m0_data_o_zb=m0_data_o;
+    assign m1_data_o_wzx=m1_data_o;
+    assign m1_data_o_zb=m1_data_o;
 
-    .spi_miso(spi_miso),     // SPI MISO引脚
-    .spi_mosi(spi_mosi),    // SPI MOSI引脚
-    .spi_ss(spi_ss),      // SPI SS引脚
-    .spi_clk(spi_clk),      // SPI CLK引脚
-    
-    // I2C信号（补充完整）
-    .io_scl(io_scl),     // IIC SCL引脚（输出）
-	//.io_sda(io_sda),
-	// .io_sda_wzx(io_sda_wzx),
-   	.iic_sda_in(iic_sda_in), // SDA输入数据
-  	.iic_sda_ctrl_wzx(iic_sda_ctrl_wzx), // SDA方向控制
-   	.iic_sda_out_wzx(iic_sda_out_wzx), // SDA输出数据
-    .iic_sda_ctrl_zb(iic_sda_ctrl_zb), // SDA方向控制
-   	.iic_sda_out_zb(iic_sda_out_zb), // SDA输出数据
 
-    // PWM信号（补充完整）
-    .pwm_out0(pwm_out0),       // PWM 输出引脚0
-    .pwm_out1(pwm_out1),       // PWM 输出引脚1
-    .pwm_out2(pwm_out2),       // PWM 输出引脚2
-    .pwm_out3(pwm_out3),        // PWM 输出引脚3
+    // tinyriscv澶勭悊鍣ㄦ牳妯″潡渚嬪寲
+    tinyriscv_zb u_tinyriscv_zb(
+        .clk(clk),
+        .rst(rst),
+        .rib_ex_addr_o(m0_addr_i_zb),
+        .rib_ex_data_i(m0_data_o_zb),
+        .rib_ex_data_o(m0_data_i_zb),
+        .rib_ex_req_o(m0_req_i_zb),
+        .rib_ex_we_o(m0_we_i_zb),
 
-	.chip_sel(chip_sel)
+        .rib_pc_addr_o(m1_addr_i_zb),
+        .rib_pc_data_i(m1_data_o_zb),
+
+        .jtag_reg_addr_i(jtag_reg_addr_o),
+        .jtag_reg_data_i(jtag_reg_data_o),
+        .jtag_reg_we_i(jtag_reg_we_o),
+        .jtag_reg_data_o(jtag_reg_data_i_zb),
+
+        .rib_hold_flag_i(rib_hold_flag_o),
+        .jtag_halt_flag_i(jtag_halt_req_o),
+        .jtag_reset_flag_i(jtag_reset_req_o),
+
+        .int_i(int_flag),
+        .reg26_zb(reg26_zb),
+        .reg27_zb(reg27_zb)
+    );
+
+    // tinyriscv澶勭悊鍣ㄦ牳妯″潡渚嬪寲 wzx
+    tinyriscv u_tinyriscv(
+        .clk(clk),
+        .rst(rst),
+        .rib_ex_addr_o(m0_addr_i_wzx),  //璇汇?佸啓澶栬鐨勫湴鍧?
+        .rib_ex_data_i(m0_data_o_wzx),
+        .rib_ex_data_o(m0_data_i_wzx),
+        .rib_ex_req_o(m0_req_i_wzx),
+        .rib_ex_we_o(m0_we_i_wzx),
+
+        .rib_pc_addr_o(m1_addr_i_wzx),  //鍙栨寚鍦板潃
+        .rib_pc_data_i(m1_data_o_wzx),
+
+        .jtag_reg_addr_i(jtag_reg_addr_o),
+        .jtag_reg_data_i(jtag_reg_data_o),
+        .jtag_reg_we_i(jtag_reg_we_o),
+        .jtag_reg_data_o(jtag_reg_data_i_wzx),
+
+        .rib_hold_flag_i(rib_hold_flag_o),
+        .jtag_halt_flag_i(jtag_halt_req_o),
+        .jtag_reset_flag_i(jtag_reset_req_o),
+
+        .int_i(int_flag),
+        .reg26_wzx(reg26_wzx),
+        .reg27_wzx(reg27_wzx)
+    );
+
+    // rom妯″潡渚嬪寲
+    rom u_rom(
+        .clk(clk),
+        .rst(rst),
+        .we_i(s0_we_o),
+        .addr_i(s0_addr_o),
+        .data_i(s0_data_o),
+        .data_o(s0_data_i)
+    );
+
+    // ram妯″潡渚嬪寲
+    ram u_ram(
+        .clk(clk),
+        .rst(rst),
+        .we_i(s1_we_o),
+        .addr_i(s1_addr_o),
+        .data_i(s1_data_o),
+        .data_o(s1_data_i)
+    );
+
+    // timer妯″潡渚嬪寲
+    timer timer_0(
+        .clk(clk),
+        .rst(rst),
+        .data_i(s2_data_o),
+        .addr_i(s2_addr_o),
+        .we_i(s2_we_o),
+        .data_o(s2_data_i),
+        .int_sig_o(timer0_int)
+    );
+
+    wire[`MemBus] s3_data_i_wzx,s3_data_i_zb;
+    wire uart_tx_pin_wzx , uart_tx_pin_zb;
+    wire uart_rx_pin_core_wzx , uart_rx_pin_core_zb;
+    assign  uart_rx_pin_core_wzx = uart_rx_pin_core ;
+    assign  uart_rx_pin_core_zb = uart_rx_pin_core ;
+
+    assign  s3_data_i = chip_sel_core ? s3_data_i_wzx : s3_data_i_zb;
+    assign  uart_tx_pin_core = chip_sel_core ? uart_tx_pin_wzx : uart_tx_pin_zb;
+
+    // uart妯″潡渚嬪寲
+    uart_zb uart_0(
+        .clk(clk),
+        .rst(rst),
+        .we_i(s3_we_o),
+        .addr_i(s3_addr_o),
+        .data_i(s3_data_o),
+        .data_o(s3_data_i_zb),
+        .tx_pin(uart_tx_pin_zb),
+        .rx_pin(uart_rx_pin_core_zb)
+    );
+
+
+    uart uart_1(
+        .clk(clk),
+        .rst(rst),
+        .we_i(s3_we_o),
+        .addr_i(s3_addr_o),
+        .data_i(s3_data_o),
+        .data_o(s3_data_i_wzx),
+        .tx_pin(uart_tx_pin_wzx),
+        .rx_pin(uart_rx_pin_core_wzx)
+    );
+
+    wire[`MemBus] s7_data_i_zb,s7_data_i_wzx;
+    wire io_scl_zb;
+    wire io_scl_wzx;
+    assign  io_scl_core = chip_sel_core ? io_scl_wzx : io_scl_zb;
+    // assign  io_sda = io_sda_zb;
+    assign  s7_data_i = chip_sel_core ? s7_data_i_wzx : s7_data_i_zb;
+
+    //assign io_sda  = (chip_sel_core)? ((iic_sda_ctrl_wzx)? iic_sda_out_wzx: 1'bz):((iic_sda_ctrl_zb)? iic_sda_out_zb: 1'bz);
+    //assign io_sda  = ((chip_sel_core && iic_sda_ctrl_wzx)||(!chip_sel_core && iic_sda_ctrl_zb))? ((chip_sel_core)?iic_sda_out_wzx:iic_sda_out_zb):1'bz;
+    assign iic_sda_in_zb = iic_sda_in;
+    //assign io_sda_wzx  = (iic_sda_ctrl_wzx)? iic_sda_out_wzx: 1'bz;
+    assign iic_sda_in_wzx = iic_sda_in;
+
+    // I2C SDA方向控制逻辑
+
+    assign iic_sda_ctrl = (chip_sel_core && iic_sda_ctrl_wzx)||(!chip_sel_core && iic_sda_ctrl_zb);
+	always@ (*) begin
+		case(iic_sda_ctrl)
+			1'b0:	begin //输入
+					iic_sda_oen = 1;
+					iic_sda_ie  = 1;
+					iic_sda_ds  = 0;
+					end
+			1'b1:	begin //输出
+					iic_sda_oen = 0;
+					iic_sda_ie  = 0;
+					iic_sda_ds  = 1;
+					end
+		endcase
+	end
+
+    // I2C SDA实例化
+    assign iic_sda_out = (chip_sel_core)?iic_sda_out_wzx:iic_sda_out_zb;
+PDDW0204CDG 	miic_sda (
+	.OEN(iic_sda_oen), 
+	.I(iic_sda_out), 
+	.PAD(io_sda), 
+	.C(iic_sda_in),
+	.DS(iic_sda_ds), 
+	.PE(1'b0), 
+	.IE(iic_sda_ie)
 );
+
+    // IIC妯″潡渚嬪寲
+    IIC iic_0
+    (
+        .clk(clk),
+        .rst(rst),
+        .we_i(s7_we_o),
+        .addr_i(s7_addr_o),
+        .data_i(s7_data_o),
+        .data_o(s7_data_i_zb),
+        .i2c_sda_o(iic_sda_out_zb),
+        .i2c_sda_t(iic_sda_ctrl_zb),
+        .iic_sda_in(iic_sda_in_zb),
+        .i2c_scl(io_scl_zb)
+    );
+
+
+    i2c_read_lm75 iic_1(
+        .sys_clk(clk),
+        .rst_n(rst),
+        .we_i(s7_we_o),
+        .addr_i(s7_addr_o),
+        .data_i(s7_data_o),
+        .data_o(s7_data_i_wzx),
+        .sda_r(iic_sda_out_wzx),
+        .sda_link(iic_sda_ctrl_wzx),
+        .iic_sda_in(iic_sda_in_wzx),
+        .scl(io_scl_wzx)
+    );
+    PWM pwm_0
+    (
+        .clk(clk),
+        .rst(rst),
+        .we_i(s6_we_o),
+        .addr_i(s6_addr_o),
+        .data_i(s6_data_o),
+        .data_o(s6_data_i),
+        .PWM_0_o(pwm_out0_core),
+        .PWM_1_o(pwm_out1_core),
+        .PWM_2_o(pwm_out2_core),
+        .PWM_3_o(pwm_out3_core)
+    );
+
+
+    // InOut Ports	
+	// GPIO方向控制逻辑
+	always@ (*) begin
+	case(gpio_io_ctrl[1:0])
+		2'b00:	begin //高阻
+				OEN_inout = 1;
+				IE_inout  = 0;
+				DS_inout  = 1;
+				end
+		2'b01:	begin //输出
+				OEN_inout = 0;
+				IE_inout  = 0;
+				DS_inout  = 1;
+				end
+		2'b10:	begin //输入
+				OEN_inout = 1;
+				IE_inout  = 1;
+				DS_inout  = 0;
+				end
+		2'b11:	begin //无效(高阻)
+				OEN_inout = 1;
+				IE_inout  = 0;
+				DS_inout  = 1;
+				end
+	endcase
+	end
+
+    // GPIO实例化
+PDDW0204CDG 	mgpio0 	(.OEN(OEN_inout), .I(gpio_out_core[0 ]), .PAD(gpio[0 ]), .C(gpio_in_core[0 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio1 	(.OEN(OEN_inout), .I(gpio_out_core[1 ]), .PAD(gpio[1 ]), .C(gpio_in_core[1 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio2 	(.OEN(OEN_inout), .I(gpio_out_core[2 ]), .PAD(gpio[2 ]), .C(gpio_in_core[2 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio3 	(.OEN(OEN_inout), .I(gpio_out_core[3 ]), .PAD(gpio[3 ]), .C(gpio_in_core[3 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio4 	(.OEN(OEN_inout), .I(gpio_out_core[4 ]), .PAD(gpio[4 ]), .C(gpio_in_core[4 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio5 	(.OEN(OEN_inout), .I(gpio_out_core[5 ]), .PAD(gpio[5 ]), .C(gpio_in_core[5 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio6 	(.OEN(OEN_inout), .I(gpio_out_core[6 ]), .PAD(gpio[6 ]), .C(gpio_in_core[6 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio7 	(.OEN(OEN_inout), .I(gpio_out_core[7 ]), .PAD(gpio[7 ]), .C(gpio_in_core[7 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio8 	(.OEN(OEN_inout), .I(gpio_out_core[8 ]), .PAD(gpio[8 ]), .C(gpio_in_core[8 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio9 	(.OEN(OEN_inout), .I(gpio_out_core[9 ]), .PAD(gpio[9 ]), .C(gpio_in_core[9 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpioA 	(.OEN(OEN_inout), .I(gpio_out_core[10]), .PAD(gpio[10]), .C(gpio_in_core[10]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpioB 	(.OEN(OEN_inout), .I(gpio_out_core[11]), .PAD(gpio[11]), .C(gpio_in_core[11]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpioC 	(.OEN(OEN_inout), .I(gpio_out_core[12]), .PAD(gpio[12]), .C(gpio_in_core[12]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpioD 	(.OEN(OEN_inout), .I(gpio_out_core[13]), .PAD(gpio[13]), .C(gpio_in_core[13]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpioE 	(.OEN(OEN_inout), .I(gpio_out_core[14]), .PAD(gpio[14]), .C(gpio_in_core[14]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpioF 	(.OEN(OEN_inout), .I(gpio_out_core[15]), .PAD(gpio[15]), .C(gpio_in_core[15]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+
+    // gpio妯″潡渚嬪寲
+    gpio gpio_0(
+        .clk(clk),
+        .rst(rst),
+        .we_i(s4_we_o),
+        .addr_i(s4_addr_o),
+        .data_i(s4_data_o),
+        .data_o(s4_data_i),
+        .io_pin_i(gpio_in_core),
+        .reg_ctrl(gpio_io_ctrl),
+        .reg_data(gpio_out_core)
+    );
+
+    assign s5_data_i = 32'h0000;
+    // // spi妯″潡渚嬪寲
+    // spi spi_0(
+    //     .clk(clk),
+    //     .rst(rst),
+    //     .data_i(s5_data_o),
+    //     .addr_i(s5_addr_o),
+    //     .we_i(s5_we_o),
+    //     .data_o(s5_data_i),
+    //     .spi_mosi(spi_mosi_core),
+    //     .spi_miso(spi_miso_core),
+    //     .spi_ss(spi_ss_core),
+    //     .spi_clk(spi_clk_core)
+    // );
+
+    // rib妯″潡渚嬪寲
+    rib_zb u_rib(
+        .clk(clk),
+        .rst(rst),
+
+        // master 0 interface
+        .m0_addr_i(m0_addr_i),
+        .m0_data_i(m0_data_i),
+        .m0_data_o(m0_data_o),
+        .m0_req_i(m0_req_i),
+        .m0_we_i(m0_we_i),
+
+        // master 1 interface
+        .m1_addr_i(m1_addr_i),
+        .m1_data_i(`ZeroWord),
+        .m1_data_o(m1_data_o),
+        .m1_req_i(`RIB_REQ),
+        .m1_we_i(`WriteDisable),
+
+        // master 2 interface
+        .m2_addr_i(m2_addr_i),
+        .m2_data_i(m2_data_i),
+        .m2_data_o(m2_data_o),
+        .m2_req_i(m2_req_i),
+        .m2_we_i(m2_we_i),
+
+        // master 3 interface
+        .m3_addr_i(m3_addr_i),
+        .m3_data_i(m3_data_i),
+        .m3_data_o(m3_data_o),
+        .m3_req_i(m3_req_i),
+        .m3_we_i(m3_we_i),
+
+        // slave 0 interface
+        .s0_addr_o(s0_addr_o),
+        .s0_data_o(s0_data_o),
+        .s0_data_i(s0_data_i),
+        .s0_we_o(s0_we_o),
+
+        // slave 1 interface
+        .s1_addr_o(s1_addr_o),
+        .s1_data_o(s1_data_o),
+        .s1_data_i(s1_data_i),
+        .s1_we_o(s1_we_o),
+
+        // slave 2 interface
+        .s2_addr_o(s2_addr_o),
+        .s2_data_o(s2_data_o),
+        .s2_data_i(s2_data_i),
+        .s2_we_o(s2_we_o),
+
+        // slave 3 interface
+        .s3_addr_o(s3_addr_o),
+        .s3_data_o(s3_data_o),
+        .s3_data_i(s3_data_i),
+        .s3_we_o(s3_we_o),
+
+        // slave 4 interface
+        .s4_addr_o(s4_addr_o),
+        .s4_data_o(s4_data_o),
+        .s4_data_i(s4_data_i),
+        .s4_we_o(s4_we_o),
+
+        // slave 5 interface
+        .s5_addr_o(s5_addr_o),
+        .s5_data_o(s5_data_o),
+        .s5_data_i(s5_data_i),
+        .s5_we_o(s5_we_o),
+
+        // slave 6 interface
+        .s6_addr_o(s6_addr_o),
+        .s6_data_o(s6_data_o),
+        .s6_data_i(s6_data_i),
+        .s6_we_o(s6_we_o),
+        
+        // slave 7 interface
+        .s7_addr_o(s7_addr_o),
+        .s7_data_o(s7_data_o),
+        .s7_data_i(s7_data_i),
+        .s7_we_o(s7_we_o),
+
+        .hold_flag_o(rib_hold_flag_o)
+    );
+
+    // 涓插彛涓嬭浇妯″潡渚嬪寲
+    uart_debug u_uart_debug(
+        .clk(clk),
+        .rst(rst),
+        .debug_en_i(uart_debug_pin_core),
+        .req_o(m3_req_i),
+        .mem_we_o(m3_we_i),
+        .mem_addr_o(m3_addr_i),
+        .mem_wdata_o(m3_data_i),
+        .mem_rdata_i(m3_data_o)
+    );
+
+    assign jtag_reg_we_o=1'b0;
+    assign jtag_reg_addr_o=5'b00000;
+    assign jtag_reg_data_o=32'h0000;
+    assign m2_we_i=1'b0;
+    assign m2_addr_i=32'h0000;
+    assign m2_data_o=32'h0000;
+    assign m2_req_i=1'b0;
+    assign jtag_halt_req_o=1'b0;
+    assign jtag_reset_req_o=1'b0;
+    // // jtag妯″潡渚嬪寲
+    // jtag_top #(
+    //     .DMI_ADDR_BITS(6),
+    //     .DMI_DATA_BITS(32),
+    //     .DMI_OP_BITS(2)
+    // ) u_jtag_top(
+    //     .clk(clk),
+    //     .jtag_rst_n(rst),
+    //     .jtag_pin_TCK(jtag_TCK_core),
+    //     .jtag_pin_TMS(jtag_TMS_core),
+    //     .jtag_pin_TDI(jtag_TDI_core),
+    //     .jtag_pin_TDO(jtag_TDO_core),
+    //     .reg_we_o(jtag_reg_we_o),
+    //     .reg_addr_o(jtag_reg_addr_o),
+    //     .reg_wdata_o(jtag_reg_data_o),
+    //     .reg_rdata_i(jtag_reg_data_i),
+    //     .mem_we_o(m2_we_i),
+    //     .mem_addr_o(m2_addr_i),
+    //     .mem_wdata_o(m2_data_i),
+    //     .mem_rdata_i(m2_data_o),
+    //     .op_req_o(m2_req_i),
+    //     .halt_req_o(jtag_halt_req_o),
+    //     .reset_req_o(jtag_reset_req_o)
+    // );
 
 endmodule
