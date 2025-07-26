@@ -47,70 +47,26 @@
 // DO NOT MODIFY THIS FILE.
 
 
-// IP VLNV: xilinx.com:module_ref:tinyriscv_soc_top_joint:1.0
+// IP VLNV: xilinx.com:ip:util_vector_logic:2.0
 // IP Revision: 1
 
-(* X_CORE_INFO = "tinyriscv_soc_top_joint,Vivado 2018.3" *)
-(* CHECK_LICENSE_TYPE = "RISC_BD_tinyriscv_soc_top_jo_0_0,tinyriscv_soc_top_joint,{}" *)
-(* CORE_GENERATION_INFO = "RISC_BD_tinyriscv_soc_top_jo_0_0,tinyriscv_soc_top_joint,{x_ipProduct=Vivado 2018.3,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=tinyriscv_soc_top_joint,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED}" *)
-(* IP_DEFINITION_SOURCE = "module_ref" *)
+`timescale 1ns/1ps
+
 (* DowngradeIPIdentifiedWarnings = "yes" *)
-module RISC_BD_tinyriscv_soc_top_jo_0_0 (
-  clk,
-  rst,
-  over,
-  succ,
-  halted_ind,
-  uart_debug_pin,
-  uart_tx_pin,
-  uart_rx_pin,
-  gpio,
-  pwm_out0,
-  pwm_out1,
-  pwm_out2,
-  pwm_out3,
-  io_scl,
-  io_sda,
-  chip_sel
+module design_1_util_vector_logic_0_0 (
+  Op1,
+  Res
 );
 
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_RESET rst, FREQ_HZ 100000000, PHASE 0.000, CLK_DOMAIN RISC_BD_clk, INSERT_VIP 0" *)
-(* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk CLK" *)
-input wire clk;
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
-(* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 rst RST" *)
-input wire rst;
-output wire over;
-output wire succ;
-output wire halted_ind;
-input wire uart_debug_pin;
-output wire uart_tx_pin;
-input wire uart_rx_pin;
-inout wire [15 : 0] gpio;
-output wire pwm_out0;
-output wire pwm_out1;
-output wire pwm_out2;
-output wire pwm_out3;
-output wire io_scl;
-inout wire io_sda;
-input wire chip_sel;
+input wire [0 : 0] Op1;
+output wire [0 : 0] Res;
 
-  tinyriscv_soc_top_joint inst (
-    .clk(clk),
-    .rst(rst),
-    .over(over),
-    .succ(succ),
-    .halted_ind(halted_ind),
-    .uart_debug_pin(uart_debug_pin),
-    .uart_tx_pin(uart_tx_pin),
-    .uart_rx_pin(uart_rx_pin),
-    .gpio(gpio),
-    .pwm_out0(pwm_out0),
-    .pwm_out1(pwm_out1),
-    .pwm_out2(pwm_out2),
-    .pwm_out3(pwm_out3),
-    .io_scl(io_scl),
-    .io_sda(io_sda),
-    .chip_sel(chip_sel)
+  util_vector_logic_v2_0_1_util_vector_logic #(
+    .C_OPERATION("not"),
+    .C_SIZE(1)
+  ) inst (
+    .Op1(Op1),
+    .Op2(1'B0),
+    .Res(Res)
   );
 endmodule

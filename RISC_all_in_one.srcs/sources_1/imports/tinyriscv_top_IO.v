@@ -58,6 +58,7 @@ module tinyriscv_top_IO(
     //PWM output
 	wire pwm_out0_core,pwm_out1_core,pwm_out2_core,pwm_out3_core;
     wire chip_sel_core;
+    wire io_scl_core;
 
     	// I2C SDA信号添加（类似GPIO控制）
 	wire iic_sda_out;     // SDA输出数据（来自核心）

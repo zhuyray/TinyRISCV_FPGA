@@ -47,23 +47,70 @@
 // DO NOT MODIFY THIS FILE.
 
 
-// IP VLNV: xilinx.com:ip:xlconstant:1.1
-// IP Revision: 5
+// IP VLNV: xilinx.com:module_ref:tinyriscv_top_IO:1.0
+// IP Revision: 1
 
-(* X_CORE_INFO = "xlconstant_v1_1_5_xlconstant,Vivado 2018.3" *)
-(* CHECK_LICENSE_TYPE = "design_1_xlconstant_0_1,xlconstant_v1_1_5_xlconstant,{}" *)
-(* CORE_GENERATION_INFO = "design_1_xlconstant_0_1,xlconstant_v1_1_5_xlconstant,{x_ipProduct=Vivado 2018.3,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=xlconstant,x_ipVersion=1.1,x_ipCoreRevision=5,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,CONST_WIDTH=1,CONST_VAL=0x0}" *)
+(* X_CORE_INFO = "tinyriscv_top_IO,Vivado 2018.3" *)
+(* CHECK_LICENSE_TYPE = "design_1_tinyriscv_top_IO_0_0,tinyriscv_top_IO,{}" *)
+(* CORE_GENERATION_INFO = "design_1_tinyriscv_top_IO_0_0,tinyriscv_top_IO,{x_ipProduct=Vivado 2018.3,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=tinyriscv_top_IO,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED}" *)
+(* IP_DEFINITION_SOURCE = "module_ref" *)
 (* DowngradeIPIdentifiedWarnings = "yes" *)
-module design_1_xlconstant_0_1 (
-  dout
+module design_1_tinyriscv_top_IO_0_0 (
+  clk,
+  rst,
+  over,
+  succ,
+  halted_ind,
+  uart_debug_pin,
+  uart_tx_pin,
+  uart_rx_pin,
+  gpio,
+  pwm_out0,
+  pwm_out1,
+  pwm_out2,
+  pwm_out3,
+  io_scl,
+  io_sda,
+  chip_sel
 );
 
-output wire [0 : 0] dout;
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_RESET rst, FREQ_HZ 100000000, PHASE 0.000, CLK_DOMAIN design_1_clk, INSERT_VIP 0" *)
+(* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk CLK" *)
+input wire clk;
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
+(* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 rst RST" *)
+input wire rst;
+output wire over;
+output wire succ;
+output wire halted_ind;
+input wire uart_debug_pin;
+output wire uart_tx_pin;
+input wire uart_rx_pin;
+inout wire [15 : 0] gpio;
+output wire pwm_out0;
+output wire pwm_out1;
+output wire pwm_out2;
+output wire pwm_out3;
+output wire io_scl;
+inout wire io_sda;
+input wire chip_sel;
 
-  xlconstant_v1_1_5_xlconstant #(
-    .CONST_WIDTH(1),
-    .CONST_VAL('H0)
-  ) inst (
-    .dout(dout)
+  tinyriscv_top_IO inst (
+    .clk(clk),
+    .rst(rst),
+    .over(over),
+    .succ(succ),
+    .halted_ind(halted_ind),
+    .uart_debug_pin(uart_debug_pin),
+    .uart_tx_pin(uart_tx_pin),
+    .uart_rx_pin(uart_rx_pin),
+    .gpio(gpio),
+    .pwm_out0(pwm_out0),
+    .pwm_out1(pwm_out1),
+    .pwm_out2(pwm_out2),
+    .pwm_out3(pwm_out3),
+    .io_scl(io_scl),
+    .io_sda(io_sda),
+    .chip_sel(chip_sel)
   );
 endmodule

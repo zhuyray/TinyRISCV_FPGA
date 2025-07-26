@@ -47,14 +47,14 @@
 // DO NOT MODIFY THIS FILE.
 
 
-// IP VLNV: xilinx.com:module_ref:tinyriscv_soc_top_joint:1.0
+// IP VLNV: xilinx.com:module_ref:tinyriscv_top_IO:1.0
 // IP Revision: 1
 
 `timescale 1ns/1ps
 
 (* IP_DEFINITION_SOURCE = "module_ref" *)
 (* DowngradeIPIdentifiedWarnings = "yes" *)
-module RISC_BD_tinyriscv_soc_top_jo_0_0 (
+module design_1_tinyriscv_top_IO_0_0 (
   clk,
   rst,
   over,
@@ -73,7 +73,7 @@ module RISC_BD_tinyriscv_soc_top_jo_0_0 (
   chip_sel
 );
 
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_RESET rst, FREQ_HZ 100000000, PHASE 0.000, CLK_DOMAIN RISC_BD_clk, INSERT_VIP 0" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_RESET rst, FREQ_HZ 100000000, PHASE 0.000, CLK_DOMAIN design_1_clk, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk CLK" *)
 input wire clk;
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
@@ -94,7 +94,7 @@ output wire io_scl;
 inout wire io_sda;
 input wire chip_sel;
 
-  tinyriscv_soc_top_joint inst (
+  tinyriscv_top_IO inst (
     .clk(clk),
     .rst(rst),
     .over(over),

@@ -47,23 +47,27 @@
 // DO NOT MODIFY THIS FILE.
 
 
-// IP VLNV: xilinx.com:ip:xlconstant:1.1
-// IP Revision: 5
+// IP VLNV: xilinx.com:ip:util_vector_logic:2.0
+// IP Revision: 1
 
-(* X_CORE_INFO = "xlconstant_v1_1_5_xlconstant,Vivado 2018.3" *)
-(* CHECK_LICENSE_TYPE = "design_1_xlconstant_1_1,xlconstant_v1_1_5_xlconstant,{}" *)
-(* CORE_GENERATION_INFO = "design_1_xlconstant_1_1,xlconstant_v1_1_5_xlconstant,{x_ipProduct=Vivado 2018.3,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=xlconstant,x_ipVersion=1.1,x_ipCoreRevision=5,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,CONST_WIDTH=1,CONST_VAL=0x1}" *)
+(* X_CORE_INFO = "util_vector_logic_v2_0_1_util_vector_logic,Vivado 2018.3" *)
+(* CHECK_LICENSE_TYPE = "design_1_util_vector_logic_0_0,util_vector_logic_v2_0_1_util_vector_logic,{}" *)
+(* CORE_GENERATION_INFO = "design_1_util_vector_logic_0_0,util_vector_logic_v2_0_1_util_vector_logic,{x_ipProduct=Vivado 2018.3,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=util_vector_logic,x_ipVersion=2.0,x_ipCoreRevision=1,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,C_OPERATION=not,C_SIZE=1}" *)
 (* DowngradeIPIdentifiedWarnings = "yes" *)
-module design_1_xlconstant_1_1 (
-  dout
+module design_1_util_vector_logic_0_0 (
+  Op1,
+  Res
 );
 
-output wire [0 : 0] dout;
+input wire [0 : 0] Op1;
+output wire [0 : 0] Res;
 
-  xlconstant_v1_1_5_xlconstant #(
-    .CONST_WIDTH(1),
-    .CONST_VAL('H1)
+  util_vector_logic_v2_0_1_util_vector_logic #(
+    .C_OPERATION("not"),
+    .C_SIZE(1)
   ) inst (
-    .dout(dout)
+    .Op1(Op1),
+    .Op2(1'B0),
+    .Res(Res)
   );
 endmodule
