@@ -236,7 +236,7 @@ PDDW0204CDG 	mpwm_out3	(.OEN(1'b0),.I(pwm_out3_core), .PAD(pwm_out3), .C(), .DS(
     wire[`RegBus] reg26_wzx,reg27_wzx;
 
     always @ (posedge clk) begin
-        if (rst == `RstEnable) begin
+        if (rst_core == `RstEnable) begin
             over_core <= 1'b1;
             succ_core <= 1'b1;
         end else begin
@@ -266,8 +266,8 @@ PDDW0204CDG 	mpwm_out3	(.OEN(1'b0),.I(pwm_out3_core), .PAD(pwm_out3), .C(), .DS(
 
     // tinyriscv处理器核模块例化
     tinyriscv_zb u_tinyriscv_zb(
-        .clk(clk),
-        .rst(rst),
+        .clk(clk_core),
+        .rst(rst_core),
         .rib_ex_addr_o(m0_addr_i_zb),
         .rib_ex_data_i(m0_data_o_zb),
         .rib_ex_data_o(m0_data_i_zb),
@@ -293,8 +293,8 @@ PDDW0204CDG 	mpwm_out3	(.OEN(1'b0),.I(pwm_out3_core), .PAD(pwm_out3), .C(), .DS(
 
     // tinyriscv处理器核模块例化 wzx
     tinyriscv u_tinyriscv(
-        .clk(clk),
-        .rst(rst),
+        .clk(clk_core),
+        .rst(rst_core),
         .rib_ex_addr_o(m0_addr_i_wzx),  //读�?�写外设的地�?
         .rib_ex_data_i(m0_data_o_wzx),
         .rib_ex_data_o(m0_data_i_wzx),
@@ -320,8 +320,8 @@ PDDW0204CDG 	mpwm_out3	(.OEN(1'b0),.I(pwm_out3_core), .PAD(pwm_out3), .C(), .DS(
 
     // rom模块例化
     rom u_rom(
-        .clk(clk),
-        .rst(rst),
+        .clk(clk_core),
+        .rst(rst_core),
         .we_i(s0_we_o),
         .addr_i(s0_addr_o),
         .data_i(s0_data_o),
@@ -330,8 +330,8 @@ PDDW0204CDG 	mpwm_out3	(.OEN(1'b0),.I(pwm_out3_core), .PAD(pwm_out3), .C(), .DS(
 
     // ram模块例化
     ram u_ram(
-        .clk(clk),
-        .rst(rst),
+        .clk(clk_core),
+        .rst(rst_core),
         .we_i(s1_we_o),
         .addr_i(s1_addr_o),
         .data_i(s1_data_o),
@@ -340,8 +340,8 @@ PDDW0204CDG 	mpwm_out3	(.OEN(1'b0),.I(pwm_out3_core), .PAD(pwm_out3), .C(), .DS(
 
     // timer模块例化
     timer timer_0(
-        .clk(clk),
-        .rst(rst),
+        .clk(clk_core),
+        .rst(rst_core),
         .data_i(s2_data_o),
         .addr_i(s2_addr_o),
         .we_i(s2_we_o),
@@ -360,8 +360,8 @@ PDDW0204CDG 	mpwm_out3	(.OEN(1'b0),.I(pwm_out3_core), .PAD(pwm_out3), .C(), .DS(
 
     // uart模块例化
     uart_zb uart_0(
-        .clk(clk),
-        .rst(rst),
+        .clk(clk_core),
+        .rst(rst_core),
         .we_i(s3_we_o),
         .addr_i(s3_addr_o),
         .data_i(s3_data_o),
@@ -372,8 +372,8 @@ PDDW0204CDG 	mpwm_out3	(.OEN(1'b0),.I(pwm_out3_core), .PAD(pwm_out3), .C(), .DS(
 
 
     uart uart_1(
-        .clk(clk),
-        .rst(rst),
+        .clk(clk_core),
+        .rst(rst_core),
         .we_i(s3_we_o),
         .addr_i(s3_addr_o),
         .data_i(s3_data_o),
@@ -428,8 +428,8 @@ PDDW0204CDG 	miic_sda (
     // IIC模块例化
     IIC iic_0
     (
-        .clk(clk),
-        .rst(rst),
+        .clk(clk_core),
+        .rst(rst_core),
         .we_i(s7_we_o),
         .addr_i(s7_addr_o),
         .data_i(s7_data_o),
@@ -442,8 +442,8 @@ PDDW0204CDG 	miic_sda (
 
 
     i2c_read_lm75 iic_1(
-        .sys_clk(clk),
-        .rst_n(rst),
+        .sys_clk(clk_core),
+        .rst_n(rst_core),
         .we_i(s7_we_o),
         .addr_i(s7_addr_o),
         .data_i(s7_data_o),
@@ -455,8 +455,8 @@ PDDW0204CDG 	miic_sda (
     );
     PWM pwm_0
     (
-        .clk(clk),
-        .rst(rst),
+        .clk(clk_core),
+        .rst(rst_core),
         .we_i(s6_we_o),
         .addr_i(s6_addr_o),
         .data_i(s6_data_o),
@@ -515,8 +515,8 @@ PDDW0204CDG 	mgpioF 	(.OEN(OEN_inout), .I(gpio_out_core[15]), .PAD(gpio[15]), .C
 
     // gpio模块例化
     gpio gpio_0(
-        .clk(clk),
-        .rst(rst),
+        .clk(clk_core),
+        .rst(rst_core),
         .we_i(s4_we_o),
         .addr_i(s4_addr_o),
         .data_i(s4_data_o),
@@ -543,8 +543,8 @@ PDDW0204CDG 	mgpioF 	(.OEN(OEN_inout), .I(gpio_out_core[15]), .PAD(gpio[15]), .C
 
     // rib模块例化
     rib_zb u_rib(
-        .clk(clk),
-        .rst(rst),
+        .clk(clk_core),
+        .rst(rst_core),
 
         // master 0 interface
         .m0_addr_i(m0_addr_i),
@@ -627,8 +627,8 @@ PDDW0204CDG 	mgpioF 	(.OEN(OEN_inout), .I(gpio_out_core[15]), .PAD(gpio[15]), .C
 
     // 串口下载模块例化
     uart_debug u_uart_debug(
-        .clk(clk),
-        .rst(rst),
+        .clk(clk_core),
+        .rst(rst_core),
         .debug_en_i(uart_debug_pin_core),
         .req_o(m3_req_i),
         .mem_we_o(m3_we_i),
@@ -652,7 +652,7 @@ PDDW0204CDG 	mgpioF 	(.OEN(OEN_inout), .I(gpio_out_core[15]), .PAD(gpio[15]), .C
     //     .DMI_DATA_BITS(32),
     //     .DMI_OP_BITS(2)
     // ) u_jtag_top(
-    //     .clk(clk),
+    //     .clk(clk_core),
     //     .jtag_rst_n(rst),
     //     .jtag_pin_TCK(jtag_TCK_core),
     //     .jtag_pin_TMS(jtag_TMS_core),

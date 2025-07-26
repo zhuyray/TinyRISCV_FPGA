@@ -46,9 +46,9 @@ always @(*)begin
     end                                                                  
     else  begin
         case(addr_i[19:16])
-            4'h1: data_o = addr; // I2C address reg
-            4'h2: data_o = data[14:7];
-            4'h3: data_o = wdata;
+            4'h1: data_o <= addr; // I2C address reg
+            4'h2: data_o <= data[14:7];
+            4'h3: data_o <= wdata;
             default: ;//nop
         endcase
     end 
@@ -275,7 +275,7 @@ begin
 // assign data_conv = read_data[15] ? ~read_data[15:0]+1'b1 : read_data[15:0];
 // assign data_conv1=data_conv*125;
 // assign data_conv2=data_conv1/3200;//100*32
-//   //sign+ת���������
+//   //sign+??????????
 // always @ (posedge sys_clk or negedge rst_n)
 // begin 
 //     if(!rst_n) 
