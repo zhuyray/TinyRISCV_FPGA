@@ -31,7 +31,7 @@ module tinyriscv_soc_top_joint(
 
     output wire uart_tx_pin, // UART鍙戦?佸紩鑴?
     input wire uart_rx_pin,  // UART鎺ユ敹寮曡剼
-    inout wire[15:0] gpio_core,    // GPIO寮曡剼
+    inout wire[15:0] gpio,    // GPIO寮曡剼
 
     output wire pwm_out0,  // PWM 寮曡剼
     output wire pwm_out1,  // PWM 寮曡剼
@@ -49,9 +49,9 @@ module tinyriscv_soc_top_joint(
 	wire	uart_rx_pin_core, uart_tx_pin_core;
 	// wire	jtag_TCK_core, jtag_TMS_core, jtag_TDI_core, jtag_TDO_core;
 	// wire	spi_miso_core, spi_mosi_core, spi_ss_core, spi_clk_core;
-	// wire	[15:0]	gpio_out_core, gpio_in_core;
-	// wire	[31:0]	gpio_io_ctrl;
-	// reg		OEN_inout, IE_inout, DS_inout;
+	wire	[15:0]	gpio_in_core;
+	wire	[31:0]	gpio_out_core ,gpio_io_ctrl;
+	reg		OEN_inout, IE_inout, DS_inout;
     //core signal
     reg     succ_core,over_core;
 
@@ -209,10 +209,10 @@ PDDW0204CDG 	mpwm_out3	(.OEN(1'b0),.I(pwm_out3_core), .PAD(pwm_out3), .C(), .DS(
     // timer0
     wire timer0_int;
 
-    // gpio
-    wire[15:0] io_in;
-    wire[31:0] gpio_ctrl;
-    wire[31:0] gpio_data;
+    // // gpio
+    // wire[15:0] io_in;
+    // wire[31:0] gpio_ctrl;
+    // wire[31:0] gpio_data;
 
     // i2c
     wire iic_sda_in_zb;
@@ -467,54 +467,51 @@ PDDW0204CDG 	miic_sda (
     );
 
 
-    // io0
-    assign gpio_core[0] = (gpio_ctrl[1:0] == 2'b01)? gpio_data[0]: 1'bz;
-    assign io_in[0] = gpio_core[0];
-    // io1
-    assign gpio_core[1] = (gpio_ctrl[3:2] == 2'b01)? gpio_data[1]: 1'bz;
-    assign io_in[1] = gpio_core[1];
+    // InOut Ports	
+	// GPIO方向控制逻辑
+	always@ (*) begin
+	case(gpio_io_ctrl[1:0])
+		2'b00:	begin //高阻
+				OEN_inout = 1;
+				IE_inout  = 0;
+				DS_inout  = 1;
+				end
+		2'b01:	begin //输出
+				OEN_inout = 0;
+				IE_inout  = 0;
+				DS_inout  = 1;
+				end
+		2'b10:	begin //输入
+				OEN_inout = 1;
+				IE_inout  = 1;
+				DS_inout  = 0;
+				end
+		2'b11:	begin //无效(高阻)
+				OEN_inout = 1;
+				IE_inout  = 0;
+				DS_inout  = 1;
+				end
+	endcase
+	end
 
-    assign gpio_core[2] = (gpio_ctrl[5:4] == 2'b01)? gpio_data[2]: 1'bz;
-    assign io_in[2] = gpio_core[2];
+    // GPIO实例化
+PDDW0204CDG 	mgpio0 	(.OEN(OEN_inout), .I(gpio_out_core[0 ]), .PAD(gpio[0 ]), .C(gpio_in_core[0 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio1 	(.OEN(OEN_inout), .I(gpio_out_core[1 ]), .PAD(gpio[1 ]), .C(gpio_in_core[1 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio2 	(.OEN(OEN_inout), .I(gpio_out_core[2 ]), .PAD(gpio[2 ]), .C(gpio_in_core[2 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio3 	(.OEN(OEN_inout), .I(gpio_out_core[3 ]), .PAD(gpio[3 ]), .C(gpio_in_core[3 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio4 	(.OEN(OEN_inout), .I(gpio_out_core[4 ]), .PAD(gpio[4 ]), .C(gpio_in_core[4 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio5 	(.OEN(OEN_inout), .I(gpio_out_core[5 ]), .PAD(gpio[5 ]), .C(gpio_in_core[5 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio6 	(.OEN(OEN_inout), .I(gpio_out_core[6 ]), .PAD(gpio[6 ]), .C(gpio_in_core[6 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio7 	(.OEN(OEN_inout), .I(gpio_out_core[7 ]), .PAD(gpio[7 ]), .C(gpio_in_core[7 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio8 	(.OEN(OEN_inout), .I(gpio_out_core[8 ]), .PAD(gpio[8 ]), .C(gpio_in_core[8 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio9 	(.OEN(OEN_inout), .I(gpio_out_core[9 ]), .PAD(gpio[9 ]), .C(gpio_in_core[9 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpioA 	(.OEN(OEN_inout), .I(gpio_out_core[10]), .PAD(gpio[10]), .C(gpio_in_core[10]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpioB 	(.OEN(OEN_inout), .I(gpio_out_core[11]), .PAD(gpio[11]), .C(gpio_in_core[11]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpioC 	(.OEN(OEN_inout), .I(gpio_out_core[12]), .PAD(gpio[12]), .C(gpio_in_core[12]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpioD 	(.OEN(OEN_inout), .I(gpio_out_core[13]), .PAD(gpio[13]), .C(gpio_in_core[13]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpioE 	(.OEN(OEN_inout), .I(gpio_out_core[14]), .PAD(gpio[14]), .C(gpio_in_core[14]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpioF 	(.OEN(OEN_inout), .I(gpio_out_core[15]), .PAD(gpio[15]), .C(gpio_in_core[15]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
 
-    assign gpio_core[3] = (gpio_ctrl[7:6] == 2'b01)? gpio_data[3]: 1'bz;
-    assign io_in[3] = gpio_core[3];
-
-    assign gpio_core[4] = (gpio_ctrl[9:8] == 2'b01)? gpio_data[4]: 1'bz;
-    assign io_in[4] = gpio_core[4];
-
-    assign gpio_core[5] = (gpio_ctrl[11:10] == 2'b01)? gpio_data[5]: 1'bz;
-    assign io_in[5] = gpio_core[5];
-
-    assign gpio_core[6] = (gpio_ctrl[13:12] == 2'b01)? gpio_data[6]: 1'bz;
-    assign io_in[6] = gpio_core[6];
-
-    assign gpio_core[7] = (gpio_ctrl[15:14] == 2'b01)? gpio_data[7]: 1'bz;
-    assign io_in[7] = gpio_core[7];
-
-    assign gpio_core[8] = (gpio_ctrl[17:16] == 2'b01)? gpio_data[8]: 1'bz;
-    assign io_in[8] = gpio_core[8];
-
-    assign gpio_core[9] = (gpio_ctrl[19:18] == 2'b01)? gpio_data[9]: 1'bz;
-    assign io_in[9] = gpio_core[9];
-
-    assign gpio_core[10] = (gpio_ctrl[21:20] == 2'b01)? gpio_data[10]: 1'bz;
-    assign io_in[10] = gpio_core[10];
-
-    assign gpio_core[11] = (gpio_ctrl[23:22] == 2'b01)? gpio_data[11]: 1'bz;
-    assign io_in[11] = gpio_core[11];
-
-    assign gpio_core[12] = (gpio_ctrl[25:24] == 2'b01)? gpio_data[12]: 1'bz;
-    assign io_in[12] = gpio_core[12];
-
-    assign gpio_core[13] = (gpio_ctrl[27:26] == 2'b01)? gpio_data[13]: 1'bz;
-    assign io_in[13] = gpio_core[13];
-
-    assign gpio_core[14] = (gpio_ctrl[29:28] == 2'b01)? gpio_data[14]: 1'bz;
-    assign io_in[14] = gpio_core[14];
-
-    assign gpio_core[15] = (gpio_ctrl[31:30] == 2'b01)? gpio_data[15]: 1'bz;
-    assign io_in[15] = gpio_core[15];
     // gpio妯″潡渚嬪寲
     gpio gpio_0(
         .clk(clk),
@@ -523,9 +520,9 @@ PDDW0204CDG 	miic_sda (
         .addr_i(s4_addr_o),
         .data_i(s4_data_o),
         .data_o(s4_data_i),
-        .io_pin_i(io_in),
-        .reg_ctrl(gpio_ctrl),
-        .reg_data(gpio_data)
+        .io_pin_i(gpio_in_core),
+        .reg_ctrl(gpio_io_ctrl),
+        .reg_data(gpio_out_core)
     );
 
     assign s5_data_i = 32'h0000;

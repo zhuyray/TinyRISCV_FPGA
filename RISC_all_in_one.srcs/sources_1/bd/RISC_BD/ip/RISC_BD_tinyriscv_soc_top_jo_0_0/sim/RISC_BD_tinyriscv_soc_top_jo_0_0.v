@@ -63,7 +63,7 @@ module RISC_BD_tinyriscv_soc_top_jo_0_0 (
   uart_debug_pin,
   uart_tx_pin,
   uart_rx_pin,
-  gpio_core,
+  gpio,
   pwm_out0,
   pwm_out1,
   pwm_out2,
@@ -85,7 +85,7 @@ output wire halted_ind;
 input wire uart_debug_pin;
 output wire uart_tx_pin;
 input wire uart_rx_pin;
-inout wire [15 : 0] gpio_core;
+inout wire [15 : 0] gpio;
 output wire pwm_out0;
 output wire pwm_out1;
 output wire pwm_out2;
@@ -103,7 +103,7 @@ input wire chip_sel;
     .uart_debug_pin(uart_debug_pin),
     .uart_tx_pin(uart_tx_pin),
     .uart_rx_pin(uart_rx_pin),
-    .gpio_core(gpio_core),
+    .gpio(gpio),
     .pwm_out0(pwm_out0),
     .pwm_out1(pwm_out1),
     .pwm_out2(pwm_out2),
