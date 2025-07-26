@@ -20,15 +20,15 @@ set_property PACKAGE_PIN G16 [get_ports uart_tx_pin]
 set_property IOSTANDARD LVCMOS33 [get_ports uart_rx_pin]
 set_property PACKAGE_PIN G15 [get_ports uart_rx_pin]
 
-## PWM 引脚
-#set_property IOSTANDARD LVCMOS33 [get_ports {pwm_out0}]
-#set_property PACKAGE_PIN E21 [get_ports {pwm_out0}]
+# PWM 引脚
+set_property IOSTANDARD LVCMOS33 [get_ports {pwm_out0}]
+set_property PACKAGE_PIN E21 [get_ports {pwm_out0}]
 
-#set_property IOSTANDARD LVCMOS33 [get_ports {pwm_out1}]
-#set_property PACKAGE_PIN D20 [get_ports {pwm_out1}]
+set_property IOSTANDARD LVCMOS33 [get_ports {pwm_out1}]
+set_property PACKAGE_PIN D20 [get_ports {pwm_out1}]
 
-#set_property IOSTANDARD LVCMOS33 [get_ports {pwm_out2}]
-#set_property PACKAGE_PIN C20 [get_ports {pwm_out2}]
+set_property IOSTANDARD LVCMOS33 [get_ports {pwm_out2}]
+set_property PACKAGE_PIN C20 [get_ports {pwm_out2}]
 
 # GPIO引脚
 set_property IOSTANDARD LVCMOS33 [get_ports {gpio_out[*]}]
@@ -61,4 +61,8 @@ set_property PULLUP true [get_ports io_sda]
 # Debug 引脚
 set_property IOSTANDARD LVCMOS33 [get_ports {uart_debug_pin}]
 set_property PACKAGE_PIN M13 [get_ports {uart_debug_pin}]
+
+# chipsel 引脚
+set_property IOSTANDARD LVCMOS33 [get_ports {chip_sel}]
+set_property PACKAGE_PIN L13 [get_ports {chip_sel}]
 

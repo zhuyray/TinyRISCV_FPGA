@@ -47,23 +47,33 @@
 // DO NOT MODIFY THIS FILE.
 
 
-// IP VLNV: xilinx.com:ip:xlconstant:1.1
-// IP Revision: 5
+// IP VLNV: xilinx.com:module_ref:toggle_switch:1.0
+// IP Revision: 1
 
-(* X_CORE_INFO = "xlconstant_v1_1_5_xlconstant,Vivado 2018.3" *)
-(* CHECK_LICENSE_TYPE = "RISC_BD_xlconstant_0_1,xlconstant_v1_1_5_xlconstant,{}" *)
-(* CORE_GENERATION_INFO = "RISC_BD_xlconstant_0_1,xlconstant_v1_1_5_xlconstant,{x_ipProduct=Vivado 2018.3,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=xlconstant,x_ipVersion=1.1,x_ipCoreRevision=5,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,CONST_WIDTH=1,CONST_VAL=0x0}" *)
+`timescale 1ns/1ps
+
+(* IP_DEFINITION_SOURCE = "module_ref" *)
 (* DowngradeIPIdentifiedWarnings = "yes" *)
-module RISC_BD_xlconstant_0_1 (
-  dout
+module RISC_BD_toggle_switch_0_0 (
+  clk,
+  rst,
+  button_in,
+  switch_out
 );
 
-output wire [0 : 0] dout;
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_RESET rst, FREQ_HZ 100000000, PHASE 0.000, CLK_DOMAIN RISC_BD_clk, INSERT_VIP 0" *)
+(* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk CLK" *)
+input wire clk;
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
+(* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 rst RST" *)
+input wire rst;
+input wire button_in;
+output wire switch_out;
 
-  xlconstant_v1_1_5_xlconstant #(
-    .CONST_WIDTH(1),
-    .CONST_VAL('H0)
-  ) inst (
-    .dout(dout)
+  toggle_switch inst (
+    .clk(clk),
+    .rst(rst),
+    .button_in(button_in),
+    .switch_out(switch_out)
   );
 endmodule
