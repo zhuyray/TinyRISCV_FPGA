@@ -180,8 +180,8 @@ module tinyriscv_soc_top_joint(
     // 低电平点亮LED
     assign halted_ind = ~jtag_halt_req_o;
 
-    wire[`RegBus] reg26_zb,reg27_zb;
-    wire[`RegBus] reg26_wzx,reg27_wzx;
+    wire reg26_zb,reg27_zb;
+    wire reg26_wzx,reg27_wzx;
 
     always @ (posedge clk) begin
         if (rst == `RstEnable) begin

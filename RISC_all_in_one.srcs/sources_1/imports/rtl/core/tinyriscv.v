@@ -41,8 +41,8 @@ module tinyriscv(
     input wire jtag_reset_flag_i,              // jtag复位PC标志
 
     input wire[`INT_BUS] int_i,                 // 中断信号
-    output wire[`RegBus] reg26_wzx,
-    output wire[`RegBus] reg27_wzx
+    output wire reg26_wzx,
+    output wire reg27_wzx
     );
 
     // pc_reg模块输出信号
