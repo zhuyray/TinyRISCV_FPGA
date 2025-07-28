@@ -183,12 +183,31 @@ module tinyriscv_soc_top_joint(
     wire reg26_zb,reg27_zb;
     wire reg26_wzx,reg27_wzx;
 
+    reg chip_sel_reg;
+    reg chip_sel_reg_mid;
+
+    always @(posedge clk) begin
+        if (rst == `RstEnable) begin
+            chip_sel_reg_mid <= 1'b0;
+            chip_sel_reg <= 1'b0;
+        end else begin
+            chip_sel_reg_mid <= chip_sel;   // 第一级同步
+            chip_sel_reg <= chip_sel_reg_mid; // 第二级同步
+        end
+    end
+
+    // always @(posedge clk)           
+    // begin
+    //     if(chip_sel_reg != chip_sel)                                 
+    //         chip_sel_reg <= chip_sel;
+    //     else chip_sel_reg <= chip_sel_reg;                            
+    // end                                          
     always @ (posedge clk) begin
         if (rst == `RstEnable) begin
             over <= 1'b1;
             succ <= 1'b1;
         end else begin
-            if(chip_sel==1'b0) begin
+            if(chip_sel_reg==1'b0) begin
                 over <= ~reg26_zb;  // when = 1, run over
                 succ <= ~reg27_zb;  // when = 1, run succ, otherwise fail
             end
@@ -200,12 +219,12 @@ module tinyriscv_soc_top_joint(
     end
 
     // s7 selected wire
-    assign m0_addr_i=(chip_sel)?(m0_addr_i_wzx):(m0_addr_i_zb);
-    assign m0_data_i=(chip_sel)?(m0_data_i_wzx):(m0_data_i_zb);
-    assign m0_req_i=(chip_sel)?(m0_req_i_wzx):(m0_req_i_zb);
-    assign m0_we_i=(chip_sel)?(m0_we_i_wzx):(m0_we_i_zb);
-    assign m1_addr_i=(chip_sel)?(m1_addr_i_wzx):(m1_addr_i_zb);
-    assign jtag_reg_data_i=(chip_sel)?(jtag_reg_data_i_wzx):(jtag_reg_data_i_zb);
+    assign m0_addr_i=(chip_sel_reg)?(m0_addr_i_wzx):(m0_addr_i_zb);
+    assign m0_data_i=(chip_sel_reg)?(m0_data_i_wzx):(m0_data_i_zb);
+    assign m0_req_i=(chip_sel_reg)?(m0_req_i_wzx):(m0_req_i_zb);
+    assign m0_we_i=(chip_sel_reg)?(m0_we_i_wzx):(m0_we_i_zb);
+    assign m1_addr_i=(chip_sel_reg)?(m1_addr_i_wzx):(m1_addr_i_zb);
+    assign jtag_reg_data_i=(chip_sel_reg)?(jtag_reg_data_i_wzx):(jtag_reg_data_i_zb);
     assign m0_data_o_wzx=m0_data_o;
     assign m0_data_o_zb=m0_data_o;
     assign m1_data_o_wzx=m1_data_o;
@@ -303,8 +322,8 @@ module tinyriscv_soc_top_joint(
     assign  uart_rx_pin_wzx = uart_rx_pin ;
     assign  uart_rx_pin_zb = uart_rx_pin ;
 
-    assign  s3_data_i = chip_sel ? s3_data_i_wzx : s3_data_i_zb;
-    assign  uart_tx_pin = chip_sel ? uart_tx_pin_wzx : uart_tx_pin_zb;
+    assign  s3_data_i = chip_sel_reg ? s3_data_i_wzx : s3_data_i_zb;
+    assign  uart_tx_pin = chip_sel_reg ? uart_tx_pin_wzx : uart_tx_pin_zb;
 
     // uart妯″潡渚嬪寲
     uart_zb uart_0(
@@ -333,17 +352,17 @@ module tinyriscv_soc_top_joint(
     wire[`MemBus] s7_data_i_zb,s7_data_i_wzx;
     wire io_scl_zb;
     wire io_scl_wzx;
-    assign  io_scl = chip_sel ? io_scl_wzx : io_scl_zb;
-    assign  s7_data_i = chip_sel ? s7_data_i_wzx : s7_data_i_zb;
+    assign  io_scl = chip_sel_reg ? io_scl_wzx : io_scl_zb;
+    assign  s7_data_i = chip_sel_reg ? s7_data_i_wzx : s7_data_i_zb;
 
     assign iic_sda_in_zb = iic_sda_in;
     assign iic_sda_in_wzx = iic_sda_in;
 
     // I2C SDA方向控制逻辑
-    assign iic_sda_ctrl = (chip_sel && iic_sda_ctrl_wzx)||(!chip_sel && iic_sda_ctrl_zb);
+    assign iic_sda_ctrl = (chip_sel_reg && iic_sda_ctrl_wzx)||(!chip_sel_reg && iic_sda_ctrl_zb);
 
     // I2C SDA实例化
-    assign iic_sda_out = (chip_sel)?iic_sda_out_wzx:iic_sda_out_zb;
+    assign iic_sda_out = (chip_sel_reg)?iic_sda_out_wzx:iic_sda_out_zb;
 
 
     // IIC妯″潡渚嬪寲

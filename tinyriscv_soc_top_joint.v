@@ -1,69 +1,57 @@
-/*                                                                      
-Copyright 2020 Blue Liang, liangkangnan@163.com
-                                                                        
-Licensed under the Apache License, Version 2.0 (the "License");         
-you may not use this file except in compliance with the License.        
-You may obtain a copy of the License at                                 
-                                                                        
-    http://www.apache.org/licenses/LICENSE-2.0                          
-                                                                        
-Unless required by applicable law or agreed to in writing, software    
-distributed under the License is distributed on an "AS IS" BASIS,       
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and     
-limitations under the License.                                          
-*/
+ /*                                                                      
+ Copyright 2020 Blue Liang, liangkangnan@163.com
+                                                                         
+ Licensed under the Apache License, Version 2.0 (the "License");         
+ you may not use this file except in compliance with the License.        
+ You may obtain a copy of the License at                                 
+                                                                         
+     http://www.apache.org/licenses/LICENSE-2.0                          
+                                                                         
+ Unless required by applicable law or agreed to in writing, software    
+ distributed under the License is distributed on an "AS IS" BASIS,       
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and     
+ limitations under the License.                                          
+ */
 
 `include "../core/defines.v"
 
-// tinyriscv soc顶层模块
+// tinyriscv soc椤跺眰妯″潡
 module tinyriscv_soc_top_joint(
 
     input wire clk,
     input wire rst,
 
-    output reg over,         // 测试是否完成信号
-    output reg succ,         // 测试是否成功信号
+    output reg over,         // 娴嬭瘯鏄惁瀹屾垚淇″彿
+    output reg succ,         // 娴嬭瘯鏄惁鎴愬姛淇″彿
 
-    output wire halted_ind,  // jtag是否已经halt住CPU信号
+    output wire halted_ind,  // jtag鏄惁宸茬粡halt浣廋PU淇″彿
 
-    input wire uart_debug_pin, // 串口下载使能引脚
+    input wire uart_debug_pin, // 涓插彛涓嬭浇浣胯兘寮曡剼
 
-    output wire uart_tx_pin, // UART发送引脚
-    input wire uart_rx_pin,  // UART接收引脚
-    // inout wire[15:0] gpio,    // GPIO引脚
+    output wire uart_tx_pin, // UART鍙戦?佸紩鑴?
+    input wire uart_rx_pin,  // UART鎺ユ敹寮曡剼
 
-    input wire jtag_TCK,     // JTAG TCK引脚
-    input wire jtag_TMS,     // JTAG TMS引脚
-    input wire jtag_TDI,     // JTAG TDI引脚
-    output wire jtag_TDO,    // JTAG TDO引脚
+    output wire pwm_out0,  // PWM 寮曡剼
+    output wire pwm_out1,  // PWM 寮曡剼
+    output wire pwm_out2,  // PWM 寮曡剼
+    output wire pwm_out3,  // PWM 寮曡剼
 
-    input wire spi_miso,     // SPI MISO引脚
-    output wire spi_mosi,    // SPI MOSI引脚
-    output wire spi_ss,      // SPI SS引脚
-    output wire spi_clk,     // SPI CLK引脚
-    
-    output wire iic_scl,     // IIC SCL引脚
-    inout  wire sda,     // IIC SDA引脚
-    // input  wire iic_sda_in,
-    // output wire iic_sda_ctrl,
-    // output wire iic_sda_out,
+    input  wire	[15:0]	gpio_in,
+	output wire	[31:0]	gpio_out,
+    output wire [31:0]  gpio_io_ctrl,
 
-    output wire pwm_out0,       // PWM 输出引脚0
-    output wire pwm_out1,       // PWM 输出引脚1
-    output wire pwm_out2,       // PWM 输出引脚2
-    output wire pwm_out3,        // PWM 输出引脚3
+    output wire io_scl,      // IIC SCL寮曡剼
+    output    wire iic_sda_out,     // SDA输出数据（来自核心）
+	input    wire iic_sda_in,      // SDA输入数据（到核心）
+	output    wire iic_sda_ctrl,    // SDA方向控制（来自核心）
 
-    // gpio
-    input wire[15:0] gpio_in,
-    output wire[31:0] gpio_io_ctrl,
-    output wire[15:0] gpio_out,
-
-    input wire	chip_sel
-
+    input wire	chip_sel    //core select signal
     );
+    // I2C SDA信号添加（类似GPIO控制）
+	
 
-        // core 0 interface
+    // core 1 interface
     wire[`MemAddrBus] m0_addr_i_wzx;
     wire[`MemBus] m0_data_i_wzx;
     wire[`MemBus] m0_data_o_wzx;
@@ -73,7 +61,7 @@ module tinyriscv_soc_top_joint(
     wire[`MemBus] m1_data_o_wzx;
     wire[`RegBus] jtag_reg_data_i_wzx;
 
-    // core 1 interface
+    // core 0 interface
     wire[`MemAddrBus] m0_addr_i_zb;
     wire[`MemBus] m0_data_i_zb;
     wire[`MemBus] m0_data_o_zb;
@@ -147,17 +135,18 @@ module tinyriscv_soc_top_joint(
     wire[`MemBus] s5_data_i;
     wire s5_we_o;
 
-    // slave 6 interface      PWM
+    // slave 6 interface
     wire[`MemAddrBus] s6_addr_o;
     wire[`MemBus] s6_data_o;
     wire[`MemBus] s6_data_i;
     wire s6_we_o;
 
-    // slave 7 interface      IIC
+    // slave 7 interface
     wire[`MemAddrBus] s7_addr_o;
     wire[`MemBus] s7_data_o;
     wire[`MemBus] s7_data_i;
     wire s7_we_o;
+
 
     // rib
     wire rib_hold_flag_o;
@@ -176,15 +165,23 @@ module tinyriscv_soc_top_joint(
     // timer0
     wire timer0_int;
 
+    // i2c
+    wire iic_sda_in_zb;
+    wire iic_sda_ctrl_zb;
+    wire iic_sda_out_zb;
+
+    // i2c wzx
+    wire iic_sda_in_wzx;
+    wire iic_sda_ctrl_wzx;
+    wire iic_sda_out_wzx;
+
     assign int_flag = {7'h0, timer0_int};
 
-    // 低电平点亮LED
-    // 低电平表示已经halt住CPU
+    // 浣庣數骞崇偣浜甃ED
     assign halted_ind = ~jtag_halt_req_o;
 
-
-    wire[`RegBus] reg26_zb,reg27_zb;
-    wire[`RegBus] reg26_wzx,reg27_wzx;
+    wire reg26_zb,reg27_zb;
+    wire reg26_wzx,reg27_wzx;
 
     always @ (posedge clk) begin
         if (rst == `RstEnable) begin
@@ -215,34 +212,7 @@ module tinyriscv_soc_top_joint(
     assign m1_data_o_zb=m1_data_o;
 
 
-    // tinyriscv处理器核模块例化
-    tinyriscv u_tinyriscv(
-        .clk(clk),
-        .rst(rst),
-        .rib_ex_addr_o(m0_addr_i_wzx),  //读、写外设的地址
-        .rib_ex_data_i(m0_data_o_wzx),
-        .rib_ex_data_o(m0_data_i_wzx),
-        .rib_ex_req_o(m0_req_i_wzx),
-        .rib_ex_we_o(m0_we_i_wzx),
-
-        .rib_pc_addr_o(m1_addr_i_wzx),  //取指地址
-        .rib_pc_data_i(m1_data_o_wzx),
-
-        .jtag_reg_addr_i(jtag_reg_addr_o),
-        .jtag_reg_data_i(jtag_reg_data_o),
-        .jtag_reg_we_i(jtag_reg_we_o),
-        .jtag_reg_data_o(jtag_reg_data_i_wzx),
-
-        .rib_hold_flag_i(rib_hold_flag_o),
-        .jtag_halt_flag_i(jtag_halt_req_o),
-        .jtag_reset_flag_i(jtag_reset_req_o),
-
-        .int_i(int_flag),
-        .reg26_wzx(reg26_wzx),
-        .reg27_wzx(reg27_wzx)
-    );
-
-        // tinyriscv处理器核模块例化
+    // tinyriscv澶勭悊鍣ㄦ牳妯″潡渚嬪寲
     tinyriscv_zb u_tinyriscv_zb(
         .clk(clk),
         .rst(rst),
@@ -269,7 +239,34 @@ module tinyriscv_soc_top_joint(
         .reg27_zb(reg27_zb)
     );
 
-    // rom模块例化
+    // tinyriscv澶勭悊鍣ㄦ牳妯″潡渚嬪寲 wzx
+    tinyriscv u_tinyriscv(
+        .clk(clk),
+        .rst(rst),
+        .rib_ex_addr_o(m0_addr_i_wzx),  //璇汇?佸啓澶栬鐨勫湴鍧?
+        .rib_ex_data_i(m0_data_o_wzx),
+        .rib_ex_data_o(m0_data_i_wzx),
+        .rib_ex_req_o(m0_req_i_wzx),
+        .rib_ex_we_o(m0_we_i_wzx),
+
+        .rib_pc_addr_o(m1_addr_i_wzx),  //鍙栨寚鍦板潃
+        .rib_pc_data_i(m1_data_o_wzx),
+
+        .jtag_reg_addr_i(jtag_reg_addr_o),
+        .jtag_reg_data_i(jtag_reg_data_o),
+        .jtag_reg_we_i(jtag_reg_we_o),
+        .jtag_reg_data_o(jtag_reg_data_i_wzx),
+
+        .rib_hold_flag_i(rib_hold_flag_o),
+        .jtag_halt_flag_i(jtag_halt_req_o),
+        .jtag_reset_flag_i(jtag_reset_req_o),
+
+        .int_i(int_flag),
+        .reg26_wzx(reg26_wzx),
+        .reg27_wzx(reg27_wzx)
+    );
+
+    // rom妯″潡渚嬪寲
     rom u_rom(
         .clk(clk),
         .rst(rst),
@@ -279,7 +276,7 @@ module tinyriscv_soc_top_joint(
         .data_o(s0_data_i)
     );
 
-    // ram模块例化
+    // ram妯″潡渚嬪寲
     ram u_ram(
         .clk(clk),
         .rst(rst),
@@ -289,7 +286,7 @@ module tinyriscv_soc_top_joint(
         .data_o(s1_data_i)
     );
 
-    // timer模块例化
+    // timer妯″潡渚嬪寲
     timer timer_0(
         .clk(clk),
         .rst(rst),
@@ -302,12 +299,15 @@ module tinyriscv_soc_top_joint(
 
     wire[`MemBus] s3_data_i_wzx,s3_data_i_zb;
     wire uart_tx_pin_wzx , uart_tx_pin_zb;
-    
+    wire uart_rx_pin_wzx , uart_rx_pin_zb;
+    assign  uart_rx_pin_wzx = uart_rx_pin ;
+    assign  uart_rx_pin_zb = uart_rx_pin ;
+
     assign  s3_data_i = chip_sel ? s3_data_i_wzx : s3_data_i_zb;
     assign  uart_tx_pin = chip_sel ? uart_tx_pin_wzx : uart_tx_pin_zb;
 
-    // uart模块例化
-    uart uart_0(
+    // uart妯″潡渚嬪寲
+    uart_zb uart_0(
         .clk(clk),
         .rst(rst),
         .we_i(s3_we_o),
@@ -315,11 +315,11 @@ module tinyriscv_soc_top_joint(
         .data_i(s3_data_o),
         .data_o(s3_data_i_zb),
         .tx_pin(uart_tx_pin_zb),
-        .rx_pin(uart_rx_pin)
+        .rx_pin(uart_rx_pin_zb)
     );
 
-    // uart模块例化
-    uart_wzx uart_1(
+
+    uart uart_1(
         .clk(clk),
         .rst(rst),
         .we_i(s3_we_o),
@@ -327,46 +327,55 @@ module tinyriscv_soc_top_joint(
         .data_i(s3_data_o),
         .data_o(s3_data_i_wzx),
         .tx_pin(uart_tx_pin_wzx),
-        .rx_pin(uart_rx_pin)
+        .rx_pin(uart_rx_pin_wzx)
     );
 
-    // wire[`MemBus] s7_data_i_wzx,s7_data_i_zb;
-    // wire iic_scl_wzx , iic_scl_zb;
-    // wire iic_sda_out_wzx , iic_sda_out_zb;
-    // wire iic_sda_ctrl_wzx, iic_sda_ctrl_zb;
-    // assign  iic_scl = iic_scl_zb;
-    // assign  iic_sda_out = chip_sel ? iic_sda_out_wzx : iic_sda_out_zb;
-    // assign  iic_sda_ctrl = chip_sel ? iic_sda_ctrl_wzx : iic_sda_ctrl_zb;
-    // assign  s7_data_i = chip_sel ? s7_data_i_wzx : s7_data_i_zb;
-    // assign  s7_data_i = s7_data_i_zb;
-    // iic模块例化
-    iic iic_0(
+    wire[`MemBus] s7_data_i_zb,s7_data_i_wzx;
+    wire io_scl_zb;
+    wire io_scl_wzx;
+    assign  io_scl = chip_sel ? io_scl_wzx : io_scl_zb;
+    assign  s7_data_i = chip_sel ? s7_data_i_wzx : s7_data_i_zb;
+
+    assign iic_sda_in_zb = iic_sda_in;
+    assign iic_sda_in_wzx = iic_sda_in;
+
+    // I2C SDA方向控制逻辑
+    assign iic_sda_ctrl = (chip_sel && iic_sda_ctrl_wzx)||(!chip_sel && iic_sda_ctrl_zb);
+
+    // I2C SDA实例化
+    assign iic_sda_out = (chip_sel)?iic_sda_out_wzx:iic_sda_out_zb;
+
+
+    // IIC妯″潡渚嬪寲
+    IIC iic_0
+    (
         .clk(clk),
         .rst(rst),
         .we_i(s7_we_o),
         .addr_i(s7_addr_o),
         .data_i(s7_data_o),
-        .data_o(s7_data_i),
-        .i2c_sda(sda),
-        .i2c_scl(iic_scl)
+        .data_o(s7_data_i_zb),
+        .i2c_sda_o(iic_sda_out_zb),
+        .i2c_sda_t(iic_sda_ctrl_zb),
+        .iic_sda_in(iic_sda_in_zb),
+        .i2c_scl(io_scl_zb)
     );
 
-    // //wzx_i2c模块例化
-    // i2c_read_lm75 iic_1(
-    //     .sys_clk(clk),
-    //     .rst_n(rst),
-    //     .we_i(s7_we_o),
-    //     .addr_i(s7_addr_o),
-    //     .data_i(s7_data_o),
-    //     .data_o(s7_data_i_wzx),
-    //     .iic_sda_ctrl(iic_sda_ctrl_wzx),
-    //     .iic_sda_out(iic_sda_out_wzx),
-    //     .iic_sda_in(iic_sda_in),
-    //     .scl(iic_scl_wzx)
-    // );
 
-        //pwm模块例化
-    pwm u_pwm(
+    i2c_read_lm75 iic_1(
+        .sys_clk(clk),
+        .rst_n(rst),
+        .we_i(s7_we_o),
+        .addr_i(s7_addr_o),
+        .data_i(s7_data_o),
+        .data_o(s7_data_i_wzx),
+        .sda_r(iic_sda_out_wzx),
+        .sda_link(iic_sda_ctrl_wzx),
+        .iic_sda_in(iic_sda_in_wzx),
+        .scl(io_scl_wzx)
+    );
+    PWM pwm_0
+    (
         .clk(clk),
         .rst(rst),
         .we_i(s6_we_o),
@@ -379,7 +388,7 @@ module tinyriscv_soc_top_joint(
         .PWM_3_o(pwm_out3)
     );
 
-    // gpio模块例化
+    // gpio妯″潡渚嬪寲
     gpio gpio_0(
         .clk(clk),
         .rst(rst),
@@ -392,22 +401,9 @@ module tinyriscv_soc_top_joint(
         .reg_data(gpio_out)
     );
 
-    // spi模块例化
-    spi spi_0(
-        .clk(clk),
-        .rst(rst),
-        .data_i(s5_data_o),
-        .addr_i(s5_addr_o),
-        .we_i(s5_we_o),
-        .data_o(s5_data_i),
-        .spi_mosi(spi_mosi),
-        .spi_miso(spi_miso),
-        .spi_ss(spi_ss),
-        .spi_clk(spi_clk)
-    );
+    assign s5_data_i = 32'h0000;
 
-    
-    // rib模块例化
+    // rib妯″潡渚嬪寲
     rib_zb u_rib(
         .clk(clk),
         .rst(rst),
@@ -481,18 +477,17 @@ module tinyriscv_soc_top_joint(
         .s6_data_o(s6_data_o),
         .s6_data_i(s6_data_i),
         .s6_we_o(s6_we_o),
-
+        
         // slave 7 interface
         .s7_addr_o(s7_addr_o),
         .s7_data_o(s7_data_o),
         .s7_data_i(s7_data_i),
         .s7_we_o(s7_we_o),
 
-        .chip_sel(chip_sel),
         .hold_flag_o(rib_hold_flag_o)
     );
 
-    // 串口下载模块例化
+    // 涓插彛涓嬭浇妯″潡渚嬪寲
     uart_debug u_uart_debug(
         .clk(clk),
         .rst(rst),
@@ -504,29 +499,14 @@ module tinyriscv_soc_top_joint(
         .mem_rdata_i(m3_data_o)
     );
 
-    // jtag模块例化
-    jtag_top #(
-        .DMI_ADDR_BITS(6),
-        .DMI_DATA_BITS(32),
-        .DMI_OP_BITS(2)
-    ) u_jtag_top(
-        .clk(clk),
-        .jtag_rst_n(rst),
-        .jtag_pin_TCK(jtag_TCK),
-        .jtag_pin_TMS(jtag_TMS),
-        .jtag_pin_TDI(jtag_TDI),
-        .jtag_pin_TDO(jtag_TDO),
-        .reg_we_o(jtag_reg_we_o),
-        .reg_addr_o(jtag_reg_addr_o),
-        .reg_wdata_o(jtag_reg_data_o),
-        .reg_rdata_i(jtag_reg_data_i),
-        .mem_we_o(m2_we_i),
-        .mem_addr_o(m2_addr_i),
-        .mem_wdata_o(m2_data_i),
-        .mem_rdata_i(m2_data_o),
-        .op_req_o(m2_req_i),
-        .halt_req_o(jtag_halt_req_o),
-        .reset_req_o(jtag_reset_req_o)
-    );
-
+    assign jtag_reg_we_o=1'b0;
+    assign jtag_reg_addr_o=5'b00000;
+    assign jtag_reg_data_o=32'h0000;
+    assign m2_we_i=1'b0;
+    assign m2_addr_i=32'h0000;
+    assign m2_data_o=32'h0000;
+    assign m2_req_i=1'b0;
+    assign jtag_halt_req_o=1'b0;
+    assign jtag_reset_req_o=1'b0;
+    
 endmodule
