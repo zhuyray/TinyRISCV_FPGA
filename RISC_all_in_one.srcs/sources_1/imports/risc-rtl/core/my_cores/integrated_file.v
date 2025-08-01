@@ -72,7 +72,7 @@ always @(posedge clk) begin
                 end
                 else begin
                     reg_we_o<=`WriteEnable;
-                    reg_wdata_o<=rs1_i+$signed(imm_i[11:0]);
+                    reg_wdata_o<=rs1_i+{{20{imm_i[11]}},imm_i[11:0]};
                     reg_waddr_o<=reg_waddr_i;
                 end
             end

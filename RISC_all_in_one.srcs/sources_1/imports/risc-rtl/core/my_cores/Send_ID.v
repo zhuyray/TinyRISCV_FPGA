@@ -113,17 +113,17 @@ end
 
 function [`MemBus] return_id(input [3:0] index);
     case(index)
-    4'd0:return_id=48+2;
-    4'd1:return_id=48+0;
-    4'd2:return_id=48+2;
-    4'd3:return_id=48+4;
-    4'd4:return_id=48+2;
-    4'd5:return_id=48+1;
-    4'd6:return_id=48+1;
-    4'd7:return_id=48+0;
-    4'd8:return_id=48+9;
-    4'd9:return_id=48+9;
-    default:return_id=0;
+    4'd0:return_id=32'd48+32'd2;
+    4'd1:return_id=32'd48+32'd0;
+    4'd2:return_id=32'd48+32'd2;
+    4'd3:return_id=32'd48+32'd4;
+    4'd4:return_id=32'd48+32'd2;
+    4'd5:return_id=32'd48+32'd1;
+    4'd6:return_id=32'd48+32'd1;
+    4'd7:return_id=32'd48+32'd0;
+    4'd8:return_id=32'd48+32'd9;
+    4'd9:return_id=32'd48+32'd9;
+    default:return_id=32'd0;
     endcase
 endfunction
 
