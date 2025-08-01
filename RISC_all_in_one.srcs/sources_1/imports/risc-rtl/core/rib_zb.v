@@ -37,12 +37,12 @@ module rib_zb(
     input wire m1_req_i,                   // 主设备1访问请求标志
     input wire m1_we_i,                    // 主设备1写标志
 
-    // master 2 interface
-    input wire[`MemAddrBus] m2_addr_i,     // 主设备2读、写地址
-    input wire[`MemBus] m2_data_i,         // 主设备2写数据
-    output reg[`MemBus] m2_data_o,         // 主设备2读取到的数据
-    input wire m2_req_i,                   // 主设备2访问请求标志
-    input wire m2_we_i,                    // 主设备2写标志
+    // // master 2 interface
+    // input wire[`MemAddrBus] m2_addr_i,     // 主设备2读、写地址
+    // input wire[`MemBus] m2_data_i,         // 主设备2写数据
+    // output reg[`MemBus] m2_data_o,         // 主设备2读取到的数据
+    // input wire m2_req_i,                   // 主设备2访问请求标志
+    // input wire m2_we_i,                    // 主设备2写标志
 
     // master 3 interface
     input wire[`MemAddrBus] m3_addr_i,     // 主设备3读、写地址
@@ -115,7 +115,7 @@ module rib_zb(
 
     parameter [1:0]grant0 = 2'h0;
     parameter [1:0]grant1 = 2'h1;
-    parameter [1:0]grant2 = 2'h2;
+    // parameter [1:0]grant2 = 2'h2;
     parameter [1:0]grant3 = 2'h3;
 
     wire[3:0] req;
@@ -123,7 +123,7 @@ module rib_zb(
 
 
     // 主设备请求信号
-    assign req = {m3_req_i, m2_req_i, m1_req_i, m0_req_i};
+    assign req = {m3_req_i, 1'b0, m1_req_i, m0_req_i};
 
     // 仲裁逻辑
     // 固定优先级仲裁机制
@@ -135,9 +135,9 @@ module rib_zb(
         end else if (req[0]) begin
             grant = grant0;
             hold_flag_o = `HoldEnable;
-        end else if (req[2]) begin
-            grant = grant2;
-            hold_flag_o = `HoldEnable;
+        // end else if (req[2]) begin
+        //     grant = grant2;
+        //     hold_flag_o = `HoldEnable;
         end else begin
             grant = grant1;
             hold_flag_o = `HoldDisable;
@@ -148,7 +148,7 @@ module rib_zb(
     always @ (*) begin
         m0_data_o = `ZeroWord;
         m1_data_o = `INST_NOP;
-        m2_data_o = `ZeroWord;
+        // m2_data_o = `ZeroWord;
         m3_data_o = `ZeroWord;
 
         s0_addr_o = `ZeroWord;
@@ -289,61 +289,61 @@ module rib_zb(
                     end
                 endcase
             end
-            grant2: begin
-                case (m2_addr_i[31:28])
-                    slave_0: begin
-                        s0_we_o = m2_we_i;
-                        s0_addr_o = {{4'h0}, {m2_addr_i[27:0]}};
-                        s0_data_o = m2_data_i;
-                        m2_data_o = s0_data_i;
-                    end
-                    slave_1: begin
-                        s1_we_o = m2_we_i;
-                        s1_addr_o = {{4'h0}, {m2_addr_i[27:0]}};
-                        s1_data_o = m2_data_i;
-                        m2_data_o = s1_data_i;
-                    end
-                    slave_2: begin
-                        s2_we_o = m2_we_i;
-                        s2_addr_o = {{4'h0}, {m2_addr_i[27:0]}};
-                        s2_data_o = m2_data_i;
-                        m2_data_o = s2_data_i;
-                    end
-                    slave_3: begin
-                        s3_we_o = m2_we_i;
-                        s3_addr_o = {{4'h0}, {m2_addr_i[27:0]}};
-                        s3_data_o = m2_data_i;
-                        m2_data_o = s3_data_i;
-                    end
-                    slave_4: begin
-                        s4_we_o = m2_we_i;
-                        s4_addr_o = {{4'h0}, {m2_addr_i[27:0]}};
-                        s4_data_o = m2_data_i;
-                        m2_data_o = s4_data_i;
-                    end
-                    slave_5: begin
-                        s5_we_o = m2_we_i;
-                        s5_addr_o = {{4'h0}, {m2_addr_i[27:0]}};
-                        s5_data_o = m2_data_i;
-                        m2_data_o = s5_data_i;
-                    end
-                    slave_6: begin
-                        s6_we_o = m2_we_i;
-                        s6_addr_o = {{4'h0}, {m2_addr_i[27:0]}};
-                        s6_data_o = m2_data_i;
-                        m2_data_o = s6_data_i;
-                    end
-                    slave_7: begin
-                        s7_we_o = m2_we_i;
-                        s7_addr_o = {{4'h0}, {m2_addr_i[27:0]}};
-                        s7_data_o = m2_data_i;
-                        m2_data_o = s7_data_i;
-                    end
-                    default: begin
+            // grant2: begin
+            //     case (m2_addr_i[31:28])
+            //         slave_0: begin
+            //             s0_we_o = m2_we_i;
+            //             s0_addr_o = {{4'h0}, {m2_addr_i[27:0]}};
+            //             s0_data_o = m2_data_i;
+            //             m2_data_o = s0_data_i;
+            //         end
+            //         slave_1: begin
+            //             s1_we_o = m2_we_i;
+            //             s1_addr_o = {{4'h0}, {m2_addr_i[27:0]}};
+            //             s1_data_o = m2_data_i;
+            //             m2_data_o = s1_data_i;
+            //         end
+            //         slave_2: begin
+            //             s2_we_o = m2_we_i;
+            //             s2_addr_o = {{4'h0}, {m2_addr_i[27:0]}};
+            //             s2_data_o = m2_data_i;
+            //             m2_data_o = s2_data_i;
+            //         end
+            //         slave_3: begin
+            //             s3_we_o = m2_we_i;
+            //             s3_addr_o = {{4'h0}, {m2_addr_i[27:0]}};
+            //             s3_data_o = m2_data_i;
+            //             m2_data_o = s3_data_i;
+            //         end
+            //         slave_4: begin
+            //             s4_we_o = m2_we_i;
+            //             s4_addr_o = {{4'h0}, {m2_addr_i[27:0]}};
+            //             s4_data_o = m2_data_i;
+            //             m2_data_o = s4_data_i;
+            //         end
+            //         slave_5: begin
+            //             s5_we_o = m2_we_i;
+            //             s5_addr_o = {{4'h0}, {m2_addr_i[27:0]}};
+            //             s5_data_o = m2_data_i;
+            //             m2_data_o = s5_data_i;
+            //         end
+            //         slave_6: begin
+            //             s6_we_o = m2_we_i;
+            //             s6_addr_o = {{4'h0}, {m2_addr_i[27:0]}};
+            //             s6_data_o = m2_data_i;
+            //             m2_data_o = s6_data_i;
+            //         end
+            //         slave_7: begin
+            //             s7_we_o = m2_we_i;
+            //             s7_addr_o = {{4'h0}, {m2_addr_i[27:0]}};
+            //             s7_data_o = m2_data_i;
+            //             m2_data_o = s7_data_i;
+            //         end
+            //         default: begin
 
-                    end
-                endcase
-            end
+            //         end
+            //     endcase
+            // end
             grant3: begin
                 case (m3_addr_i[31:28])
                     slave_0: begin

@@ -59,7 +59,7 @@ module tinyriscv_soc_top_joint(
     wire m0_we_i_wzx;
     wire[`MemAddrBus] m1_addr_i_wzx;
     wire[`MemBus] m1_data_o_wzx;
-    wire[`RegBus] jtag_reg_data_i_wzx;
+    // wire[`RegBus] jtag_reg_data_i_wzx;
 
     // core 0 interface
     wire[`MemAddrBus] m0_addr_i_zb;
@@ -69,7 +69,7 @@ module tinyriscv_soc_top_joint(
     wire m0_we_i_zb;
     wire[`MemAddrBus] m1_addr_i_zb;
     wire[`MemBus] m1_data_o_zb;
-    wire[`RegBus] jtag_reg_data_i_zb;
+    // wire[`RegBus] jtag_reg_data_i_zb;
 
     // master 0 interface
     wire[`MemAddrBus] m0_addr_i;
@@ -85,12 +85,12 @@ module tinyriscv_soc_top_joint(
     wire m1_req_i;
     wire m1_we_i;
 
-    // master 2 interface
-    wire[`MemAddrBus] m2_addr_i;
-    wire[`MemBus] m2_data_i;
-    wire[`MemBus] m2_data_o;
-    wire m2_req_i;
-    wire m2_we_i;
+    // // master 2 interface
+    // wire[`MemAddrBus] m2_addr_i;
+    // wire[`MemBus] m2_data_i;
+    // wire[`MemBus] m2_data_o;
+    // wire m2_req_i;
+    // wire m2_we_i;
 
     // master 3 interface
     wire[`MemAddrBus] m3_addr_i;
@@ -151,13 +151,13 @@ module tinyriscv_soc_top_joint(
     // rib
     wire rib_hold_flag_o;
 
-    // jtag
+    // // jtag
     wire jtag_halt_req_o;
-    wire jtag_reset_req_o;
-    wire[`RegAddrBus] jtag_reg_addr_o;
-    wire[`RegBus] jtag_reg_data_o;
-    wire jtag_reg_we_o;
-    wire[`RegBus] jtag_reg_data_i;
+    // wire jtag_reset_req_o;
+    // wire[`RegAddrBus] jtag_reg_addr_o;
+    // wire[`RegBus] jtag_reg_data_o;
+    // wire jtag_reg_we_o;
+    // wire[`RegBus] jtag_reg_data_i;
 
     // tinyriscv
     wire[`INT_BUS] int_flag;
@@ -224,7 +224,7 @@ module tinyriscv_soc_top_joint(
     assign m0_req_i=(chip_sel_reg)?(m0_req_i_wzx):(m0_req_i_zb);
     assign m0_we_i=(chip_sel_reg)?(m0_we_i_wzx):(m0_we_i_zb);
     assign m1_addr_i=(chip_sel_reg)?(m1_addr_i_wzx):(m1_addr_i_zb);
-    assign jtag_reg_data_i=(chip_sel_reg)?(jtag_reg_data_i_wzx):(jtag_reg_data_i_zb);
+    // assign jtag_reg_data_i=(chip_sel_reg)?(jtag_reg_data_i_wzx):(jtag_reg_data_i_zb);
     assign m0_data_o_wzx=m0_data_o;
     assign m0_data_o_zb=m0_data_o;
     assign m1_data_o_wzx=m1_data_o;
@@ -244,14 +244,14 @@ module tinyriscv_soc_top_joint(
         .rib_pc_addr_o(m1_addr_i_zb),
         .rib_pc_data_i(m1_data_o_zb),
 
-        .jtag_reg_addr_i(jtag_reg_addr_o),
-        .jtag_reg_data_i(jtag_reg_data_o),
-        .jtag_reg_we_i(jtag_reg_we_o),
-        .jtag_reg_data_o(jtag_reg_data_i_zb),
+        // .jtag_reg_addr_i(jtag_reg_addr_o),
+        // .jtag_reg_data_i(jtag_reg_data_o),
+        // .jtag_reg_we_i(jtag_reg_we_o),
+        // .jtag_reg_data_o(jtag_reg_data_i_zb),
 
         .rib_hold_flag_i(rib_hold_flag_o),
-        .jtag_halt_flag_i(jtag_halt_req_o),
-        .jtag_reset_flag_i(jtag_reset_req_o),
+        // .jtag_halt_flag_i(jtag_halt_req_o),
+        // .jtag_reset_flag_i(jtag_reset_req_o),
 
         .int_i(int_flag),
         .reg26_zb(reg26_zb),
@@ -271,14 +271,14 @@ module tinyriscv_soc_top_joint(
         .rib_pc_addr_o(m1_addr_i_wzx),  //取指地址
         .rib_pc_data_i(m1_data_o_wzx),
 
-        .jtag_reg_addr_i(jtag_reg_addr_o),
-        .jtag_reg_data_i(jtag_reg_data_o),
-        .jtag_reg_we_i(jtag_reg_we_o),
-        .jtag_reg_data_o(jtag_reg_data_i_wzx),
+        // .jtag_reg_addr_i(jtag_reg_addr_o),
+        // .jtag_reg_data_i(jtag_reg_data_o),
+        // .jtag_reg_we_i(jtag_reg_we_o),
+        // .jtag_reg_data_o(jtag_reg_data_i_wzx),
 
         .rib_hold_flag_i(rib_hold_flag_o),
-        .jtag_halt_flag_i(jtag_halt_req_o),
-        .jtag_reset_flag_i(jtag_reset_req_o),
+        // .jtag_halt_flag_i(jtag_halt_req_o),
+        // .jtag_reset_flag_i(jtag_reset_req_o),
 
         .int_i(int_flag),
         .reg26_wzx(reg26_wzx),
@@ -441,12 +441,12 @@ module tinyriscv_soc_top_joint(
         .m1_req_i(`RIB_REQ),
         .m1_we_i(`WriteDisable),
 
-        // master 2 interface
-        .m2_addr_i(m2_addr_i),
-        .m2_data_i(m2_data_i),
-        .m2_data_o(m2_data_o),
-        .m2_req_i(m2_req_i),
-        .m2_we_i(m2_we_i),
+//        // master 2 interface
+//        .m2_addr_i(m2_addr_i),
+//        .m2_data_i(m2_data_i),
+//        .m2_data_o(m2_data_o),
+//        .m2_req_i(m2_req_i),
+//        .m2_we_i(m2_we_i),
 
         // master 3 interface
         .m3_addr_i(m3_addr_i),
@@ -518,14 +518,14 @@ module tinyriscv_soc_top_joint(
         .mem_rdata_i(m3_data_o)
     );
 
-    assign jtag_reg_we_o=1'b0;
-    assign jtag_reg_addr_o=5'b00000;
-    assign jtag_reg_data_o=32'h0000;
-    assign m2_we_i=1'b0;
-    assign m2_addr_i=32'h0000;
-    assign m2_data_o=32'h0000;
-    assign m2_req_i=1'b0;
+    // assign jtag_reg_we_o=1'b0;
+    // assign jtag_reg_addr_o=5'b00000;
+    // assign jtag_reg_data_o=32'h0000;
+    // assign m2_we_i=1'b0;
+    // assign m2_addr_i=32'h0000;
+    // assign m2_data_o=32'h0000;
+    // assign m2_req_i=1'b0;
     assign jtag_halt_req_o=1'b0;
-    assign jtag_reset_req_o=1'b0;
+    // assign jtag_reset_req_o=1'b0;
     
 endmodule

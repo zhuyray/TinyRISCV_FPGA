@@ -31,10 +31,10 @@ module tinyriscv(
     output wire[`MemAddrBus] rib_pc_addr_o,    // 取指地址
     input wire[`MemBus] rib_pc_data_i,         // 取到的指令内�??
 
-    input wire[`RegAddrBus] jtag_reg_addr_i,   // jtag模块读�?�写寄存器的地址
-    input wire[`RegBus] jtag_reg_data_i,       // jtag模块写寄存器数据
-    input wire jtag_reg_we_i,                  // jtag模块写寄存器标志
-    output wire[`RegBus] jtag_reg_data_o,      // jtag模块读取到的寄存器数�??
+    // input wire[`RegAddrBus] jtag_reg_addr_i,   // jtag模块读�?�写寄存器的地址
+    // input wire[`RegBus] jtag_reg_data_i,       // jtag模块写寄存器数据
+    // input wire jtag_reg_we_i,                  // jtag模块写寄存器标志
+    // output wire[`RegBus] jtag_reg_data_o,      // jtag模块读取到的寄存器数�??
 
     input wire rib_hold_flag_i,                // 总线暂停标志
     input wire jtag_halt_flag_i,               // jtag暂停标志
@@ -152,7 +152,7 @@ module tinyriscv(
     pc_reg u_pc_reg(
         .clk(clk),
         .rst(rst),
-        .jtag_reset_flag_i(jtag_reset_flag_i),
+        // .jtag_reset_flag_i(jtag_reset_flag_i),
         .pc_o(pc_pc_o),
         .hold_flag_i(ctrl_hold_flag_o),
         .jump_flag_i(ctrl_jump_flag_o),
@@ -169,8 +169,8 @@ module tinyriscv(
         .hold_flag_o(ctrl_hold_flag_o),
         .hold_flag_clint_i(clint_hold_flag_o),
         .jump_flag_o(ctrl_jump_flag_o),
-        .jump_addr_o(ctrl_jump_addr_o),
-        .jtag_halt_flag_i(jtag_halt_flag_i)
+        .jump_addr_o(ctrl_jump_addr_o)
+        // .jtag_halt_flag_i(jtag_halt_flag_i)
     );
 
     // regs模块例化
@@ -184,10 +184,10 @@ module tinyriscv(
         .rdata1_o(regs_rdata1_o),
         .raddr2_i(id_reg2_raddr_o),
         .rdata2_o(regs_rdata2_o),
-        .jtag_we_i(jtag_reg_we_i),
-        .jtag_addr_i(jtag_reg_addr_i),
-        .jtag_data_i(jtag_reg_data_i),
-        .jtag_data_o(jtag_reg_data_o),
+        // .jtag_we_i(jtag_reg_we_i),
+        // .jtag_addr_i(jtag_reg_addr_i),
+        // .jtag_data_i(jtag_reg_data_i),
+        // .jtag_data_o(jtag_reg_data_o),
         .reg26(reg26_wzx),
         .reg27(reg27_wzx)
     );
