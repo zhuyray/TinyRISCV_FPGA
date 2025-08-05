@@ -37,44 +37,44 @@ set_property PACKAGE_PIN N18 [get_ports pwm_out1]
 
 # GPIO引脚  数码�?
 set_property IOSTANDARD LVCMOS33 [get_ports {gpio[*]}]
-set_property PACKAGE_PIN J5 [get_ports {gpio[0]}]
-set_property PACKAGE_PIN M3 [get_ports {gpio[1]}]
-set_property PACKAGE_PIN J6 [get_ports {gpio[2]}]
-set_property PACKAGE_PIN H5 [get_ports {gpio[3]}]
-set_property PACKAGE_PIN G4 [get_ports {gpio[4]}]
-set_property PACKAGE_PIN K6 [get_ports {gpio[5]}]
-set_property PACKAGE_PIN K3 [get_ports {gpio[6]}]
-set_property PACKAGE_PIN H4 [get_ports {gpio[7]}]
-set_property PACKAGE_PIN M2 [get_ports {gpio[8]}]
-set_property PACKAGE_PIN N4 [get_ports {gpio[9]}]
-set_property PACKAGE_PIN L5 [get_ports {gpio[10]}]
-set_property PACKAGE_PIN L4 [get_ports {gpio[11]}]
-#set_property PACKAGE_PIN M16 [get_ports {gpio[12]}]
-#set_property PACKAGE_PIN M17 [get_ports {gpio[13]}]
-#set_property PACKAGE_PIN B20 [get_ports {gpio[14]}]
-#set_property PACKAGE_PIN D17 [get_ports {gpio[15]}]
+# set_property PACKAGE_PIN J5 [get_ports {gpio[0]}]
+# set_property PACKAGE_PIN M3 [get_ports {gpio[1]}]
+# set_property PACKAGE_PIN J6 [get_ports {gpio[2]}]
+# set_property PACKAGE_PIN H5 [get_ports {gpio[3]}]
+# set_property PACKAGE_PIN G4 [get_ports {gpio[4]}]
+# set_property PACKAGE_PIN K6 [get_ports {gpio[5]}]
+# set_property PACKAGE_PIN K3 [get_ports {gpio[6]}]
+# set_property PACKAGE_PIN H4 [get_ports {gpio[7]}]
+# set_property PACKAGE_PIN M2 [get_ports {gpio[8]}]
+# set_property PACKAGE_PIN N4 [get_ports {gpio[9]}]
+# set_property PACKAGE_PIN L5 [get_ports {gpio[10]}]
+# set_property PACKAGE_PIN L4 [get_ports {gpio[11]}]
+set_property PACKAGE_PIN B20 [get_ports {gpio[12]}]
+set_property PACKAGE_PIN F19 [get_ports {gpio[13]}]
+set_property PACKAGE_PIN E19 [get_ports {gpio[14]}]
+set_property PACKAGE_PIN C18 [get_ports {gpio[15]}]
 
 # 左侧奇数引脚（GPIO奇数）约束
-set_property IOSTANDARD LVCMOS33 [get_ports LEDSEG_CH1]
-set_property PACKAGE_PIN W21 [get_ports LEDSEG_CH1]  # 左侧引脚1 → GPIO1
+set_property IOSTANDARD LVCMOS33 [get_ports {gpio[8]}]
+set_property PACKAGE_PIN W21 [get_ports {gpio[8]}]  # 左侧引脚1 → GPIO1
 
-set_property IOSTANDARD LVCMOS33 [get_ports LEDSEG_A]
-set_property PACKAGE_PIN N17 [get_ports LEDSEG_A]  # 左侧引脚3 → GPIO3
+set_property IOSTANDARD LVCMOS33 [get_ports {gpio[0]}]
+set_property PACKAGE_PIN N17 [get_ports {gpio[0]}]  # 左侧引脚3 → GPIO3
 
-set_property IOSTANDARD LVCMOS33 [get_ports LEDSEG_DOT]
-set_property PACKAGE_PIN P19 [get_ports LEDSEG_DOT]  # 左侧引脚5 → GPIO5
+set_property IOSTANDARD LVCMOS33 [get_ports {gpio[7]}]
+set_property PACKAGE_PIN P19 [get_ports {gpio[7]}]  # 左侧引脚5 → GPIO5
 
-set_property IOSTANDARD LVCMOS33 [get_ports LEDSEG_C]
-set_property PACKAGE_PIN R18 [get_ports LEDSEG_C]  # 左侧引脚7 → GPIO7
+set_property IOSTANDARD LVCMOS33 [get_ports {gpio[2]}]
+set_property PACKAGE_PIN R18 [get_ports {gpio[2]}]  # 左侧引脚7 → GPIO7
 
-set_property IOSTANDARD LVCMOS33 [get_ports LEDSEG_G]
-set_property PACKAGE_PIN T21 [get_ports LEDSEG_G]  # 左侧引脚9 → GPIO9
+set_property IOSTANDARD LVCMOS33 [get_ports {gpio[6]}]
+set_property PACKAGE_PIN T21 [get_ports {gpio[6]}]  # 左侧引脚9 → GPIO9
 
-set_property IOSTANDARD LVCMOS33 [get_ports LEDSEG_B]
-set_property PACKAGE_PIN U22 [get_ports LEDSEG_B]  # 左侧引脚11 → GPIO13（11无，用13替代）
+set_property IOSTANDARD LVCMOS33 [get_ports {gpio[1]}]
+set_property PACKAGE_PIN U22 [get_ports {gpio[1]}]  # 左侧引脚11 → GPIO13（11无，用13替代）
 
-set_property IOSTANDARD LVCMOS33 [get_ports LED0]
-set_property PACKAGE_PIN Y21 [get_ports LED0]  # 左侧引脚13 → GPIO15
+set_property IOSTANDARD LVCMOS33 [get_ports pwm_out2]
+set_property PACKAGE_PIN Y21 [get_ports pwm_out2]  # 左侧引脚13 → GPIO15
 
 set_property IOSTANDARD LVCMOS33 [get_ports LED2]
 set_property PACKAGE_PIN AA20 [get_ports LED2]  # 左侧引脚15 → GPIO17
@@ -85,8 +85,8 @@ set_property PACKAGE_PIN AB21 [get_ports LED4]  # 左侧引脚17 → GPIO19
 set_property IOSTANDARD LVCMOS33 [get_ports LED6]
 set_property PACKAGE_PIN AA19 [get_ports LED6]  # 左侧引脚19 → GPIO21
 
-set_property IOSTANDARD LVCMOS33 [get_ports SW7]
-set_property PACKAGE_PIN U20 [get_ports SW7]  # 左侧引脚21 → GPIO23
+set_property IOSTANDARD LVCMOS33 [get_ports chip_sel]
+set_property PACKAGE_PIN U20 [get_ports chip_sel]  # 左侧引脚21 → GPIO23
 
 set_property IOSTANDARD LVCMOS33 [get_ports SW5]
 set_property PACKAGE_PIN Y18 [get_ports SW5]  # 左侧引脚23 → GPIO25
@@ -111,23 +111,23 @@ set_property PACKAGE_PIN P14 [get_ports COL1]  # 左侧引脚35 → GPIO39
 
 
 # 右侧偶数引脚（GPIO偶数）约束
-set_property IOSTANDARD LVCMOS33 [get_ports LEDSEG_E]
-set_property PACKAGE_PIN W22 [get_ports LEDSEG_E]  # 右侧引脚2 → GPIO2
+set_property IOSTANDARD LVCMOS33 [get_ports {gpio[4]}]
+set_property PACKAGE_PIN W22 [get_ports {gpio[4]}]  # 右侧引脚2 → GPIO2
 
-set_property IOSTANDARD LVCMOS33 [get_ports LEDSEG_D]
-set_property PACKAGE_PIN P17 [get_ports LEDSEG_D]  # 右侧引脚4 → GPIO4
+set_property IOSTANDARD LVCMOS33 [get_ports {gpio[3]}]
+set_property PACKAGE_PIN P17 [get_ports {gpio[3]}]  # 右侧引脚4 → GPIO4
 
-set_property IOSTANDARD LVCMOS33 [get_ports LEDSEG_F]
-set_property PACKAGE_PIN R19 [get_ports LEDSEG_F]  # 右侧引脚6 → GPIO6
+set_property IOSTANDARD LVCMOS33 [get_ports {gpio[5]}]
+set_property PACKAGE_PIN R19 [get_ports {gpio[5]}]  # 右侧引脚6 → GPIO6
 
-set_property IOSTANDARD LVCMOS33 [get_ports LEDSEG_CH2]
-set_property PACKAGE_PIN T18 [get_ports LEDSEG_CH2]  # 右侧引脚8 → GPIO8
+set_property IOSTANDARD LVCMOS33 [get_ports {gpio[9]}]
+set_property PACKAGE_PIN T18 [get_ports {gpio[9]}]  # 右侧引脚8 → GPIO8
 
-set_property IOSTANDARD LVCMOS33 [get_ports LEDSEG_CH3]
-set_property PACKAGE_PIN U21 [get_ports LEDSEG_CH3]  # 右侧引脚10 → GPIO10
+set_property IOSTANDARD LVCMOS33 [get_ports {gpio[10]}]
+set_property PACKAGE_PIN U21 [get_ports {gpio[10]}]  # 右侧引脚10 → GPIO10
 
-set_property IOSTANDARD LVCMOS33 [get_ports LEDSEG_CH4]
-set_property PACKAGE_PIN V22 [get_ports LEDSEG_CH4]  # 右侧引脚12 → GPIO14（12无，用14替代）
+set_property IOSTANDARD LVCMOS33 [get_ports {gpio[11]}]
+set_property PACKAGE_PIN V22 [get_ports {gpio[11]}]  # 右侧引脚12 → GPIO14（12无，用14替代）
 
 set_property IOSTANDARD LVCMOS33 [get_ports LED1]
 set_property PACKAGE_PIN Y22 [get_ports LED1]  # 右侧引脚14 → GPIO16
