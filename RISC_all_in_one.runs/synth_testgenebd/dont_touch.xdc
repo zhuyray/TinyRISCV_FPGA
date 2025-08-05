@@ -13,7 +13,10 @@ set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==design_2 || ORI
 # IP: bd/design_2/ip/design_2_tinyriscv_top_IO_0_0/design_2_tinyriscv_top_IO_0_0.xci
 set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==design_2_tinyriscv_top_IO_0_0 || ORIG_REF_NAME==design_2_tinyriscv_top_IO_0_0} -quiet] -quiet
 
-# IP: bd/design_2/ip/design_2_xlconstant_0_0/design_2_xlconstant_0_0.xci
-set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==design_2_xlconstant_0_0 || ORIG_REF_NAME==design_2_xlconstant_0_0} -quiet] -quiet
+# IP: bd/design_2/ip/design_2_util_vector_logic_0_0/design_2_util_vector_logic_0_0.xci
+set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==design_2_util_vector_logic_0_0 || ORIG_REF_NAME==design_2_util_vector_logic_0_0} -quiet] -quiet
+
+# IP: bd/design_2/ip/design_2_xlconstant_0_1/design_2_xlconstant_0_1.xci
+set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==design_2_xlconstant_0_1 || ORIG_REF_NAME==design_2_xlconstant_0_1} -quiet] -quiet
 
 # XDC: bd/design_2/design_2_ooc.xdc

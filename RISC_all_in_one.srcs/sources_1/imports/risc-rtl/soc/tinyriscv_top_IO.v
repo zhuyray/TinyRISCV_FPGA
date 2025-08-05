@@ -15,7 +15,7 @@
  */
 
 `include "../core/defines.v"
-
+`define IOextend
 // tinyriscv soc椤跺眰妯″潡
 module tinyriscv_top_IO(
 
@@ -81,7 +81,13 @@ PDDW0204CDG 	miic_clk	(.OEN(1'b0),.I(io_scl_core),		.PAD(io_scl),		.C(),.DS(1'b1
 // PWM输出端口
 PDDW0204CDG 	mpwm_out0	(.OEN(1'b0),.I(pwm_out0_core), .PAD(pwm_out0), .C(), .DS(1'b1), .PE(1'b0), .IE(1'b0));
 PDDW0204CDG 	mpwm_out1	(.OEN(1'b0),.I(pwm_out1_core), .PAD(pwm_out1), .C(), .DS(1'b1), .PE(1'b0), .IE(1'b0));
+
+`ifdef IOextend
+PDDW0204CDG 	mpwm_out2	(.OEN(1'b0),.I(!pwm_out2_core), .PAD(pwm_out2), .C(), .DS(1'b1), .PE(1'b0), .IE(1'b0));
+`else
 PDDW0204CDG 	mpwm_out2	(.OEN(1'b0),.I(pwm_out2_core), .PAD(pwm_out2), .C(), .DS(1'b1), .PE(1'b0), .IE(1'b0));
+`endif
+
 PDDW0204CDG 	mpwm_out3	(.OEN(1'b0),.I(pwm_out3_core), .PAD(pwm_out3), .C(), .DS(1'b1), .PE(1'b0), .IE(1'b0));
 
     // I2C SDA方向控制逻辑
@@ -139,6 +145,24 @@ PDDW0204CDG 	miic_sda (
 	end
 
     // GPIO实例化
+`ifdef IOextend
+PDDW0204CDG 	mgpio0 	(.OEN(OEN_inout), .I(!gpio_out_core[0 ]), .PAD(gpio[0 ]), .C(gpio_in_core[0 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio1 	(.OEN(OEN_inout), .I(!gpio_out_core[1 ]), .PAD(gpio[1 ]), .C(gpio_in_core[1 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio2 	(.OEN(OEN_inout), .I(!gpio_out_core[2 ]), .PAD(gpio[2 ]), .C(gpio_in_core[2 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio3 	(.OEN(OEN_inout), .I(!gpio_out_core[3 ]), .PAD(gpio[3 ]), .C(gpio_in_core[3 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio4 	(.OEN(OEN_inout), .I(!gpio_out_core[4 ]), .PAD(gpio[4 ]), .C(gpio_in_core[4 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio5 	(.OEN(OEN_inout), .I(!gpio_out_core[5 ]), .PAD(gpio[5 ]), .C(gpio_in_core[5 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio6 	(.OEN(OEN_inout), .I(!gpio_out_core[6 ]), .PAD(gpio[6 ]), .C(gpio_in_core[6 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio7 	(.OEN(OEN_inout), .I(!gpio_out_core[7 ]), .PAD(gpio[7 ]), .C(gpio_in_core[7 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio8 	(.OEN(OEN_inout), .I(!gpio_out_core[8 ]), .PAD(gpio[8 ]), .C(gpio_in_core[8 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpio9 	(.OEN(OEN_inout), .I(!gpio_out_core[9 ]), .PAD(gpio[9 ]), .C(gpio_in_core[9 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpioA 	(.OEN(OEN_inout), .I(!gpio_out_core[10]), .PAD(gpio[10]), .C(gpio_in_core[10]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpioB 	(.OEN(OEN_inout), .I(!gpio_out_core[11]), .PAD(gpio[11]), .C(gpio_in_core[11]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpioC 	(.OEN(OEN_inout), .I(!gpio_out_core[12]), .PAD(gpio[12]), .C(gpio_in_core[12]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpioD 	(.OEN(OEN_inout), .I(!gpio_out_core[13]), .PAD(gpio[13]), .C(gpio_in_core[13]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpioE 	(.OEN(OEN_inout), .I(!gpio_out_core[14]), .PAD(gpio[14]), .C(gpio_in_core[14]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+PDDW0204CDG 	mgpioF 	(.OEN(OEN_inout), .I(!gpio_out_core[15]), .PAD(gpio[15]), .C(gpio_in_core[15]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+`else
 PDDW0204CDG 	mgpio0 	(.OEN(OEN_inout), .I(gpio_out_core[0 ]), .PAD(gpio[0 ]), .C(gpio_in_core[0 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
 PDDW0204CDG 	mgpio1 	(.OEN(OEN_inout), .I(gpio_out_core[1 ]), .PAD(gpio[1 ]), .C(gpio_in_core[1 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
 PDDW0204CDG 	mgpio2 	(.OEN(OEN_inout), .I(gpio_out_core[2 ]), .PAD(gpio[2 ]), .C(gpio_in_core[2 ]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
@@ -155,6 +179,7 @@ PDDW0204CDG 	mgpioC 	(.OEN(OEN_inout), .I(gpio_out_core[12]), .PAD(gpio[12]), .C
 PDDW0204CDG 	mgpioD 	(.OEN(OEN_inout), .I(gpio_out_core[13]), .PAD(gpio[13]), .C(gpio_in_core[13]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
 PDDW0204CDG 	mgpioE 	(.OEN(OEN_inout), .I(gpio_out_core[14]), .PAD(gpio[14]), .C(gpio_in_core[14]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
 PDDW0204CDG 	mgpioF 	(.OEN(OEN_inout), .I(gpio_out_core[15]), .PAD(gpio[15]), .C(gpio_in_core[15]),.DS(DS_inout),.PE(1'b0),.IE(IE_inout));
+`endif
 
 tinyriscv_soc_top_joint		tinyriscv_joint(
     .clk(clk_core),
