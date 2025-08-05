@@ -37,8 +37,8 @@ module tinyriscv(
     // output wire[`RegBus] jtag_reg_data_o,      // jtag模块读取到的寄存器数�??
 
     input wire rib_hold_flag_i,                // 总线暂停标志
-    input wire jtag_halt_flag_i,               // jtag暂停标志
-    input wire jtag_reset_flag_i,              // jtag复位PC标志
+    // input wire jtag_halt_flag_i,               // jtag暂停标志
+    // input wire jtag_reset_flag_i,              // jtag复位PC标志
 
     input wire[`INT_BUS] int_i,                 // 中断信号
     output wire reg26_wzx,
